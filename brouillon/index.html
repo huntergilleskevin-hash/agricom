@@ -9370,20 +9370,148 @@ function ftUnitesTache(k) {
   else ACT_PARCELLE.forEach(kk => ftUnitesDe(kk).forEach(u => { if (out.indexOf(u) < 0) out.push(u); }));
   return out;
 }
-/* met à jour les listes de la feuille tâche quand le domaine change */
+/* met à jour « Unité liée » et « Paramètres avancés » quand le domaine change.
+   v2.96.0 — trois choses, et rien d'autre :
+     1. la liste des unités est reconstruite sur celles du domaine choisi,
+        avec le libellé « aucune unité » qui lui est propre (Sans bassin,
+        Sans lot, Sans rucher…) ;
+     2. la sélection repart proprement sur ce libellé ;
+     3. l'exemple d'action et les champs experts suivent le domaine. */
 function ftMajUnitesTache() {
   const k = ftCleDepuisLabel((($('#nt-dom') || {}).value));
   const sel = document.getElementById('nt-parc');
   if (sel) {
     const liste = ftUnitesTache(k);
-    const vide = (TXT_NOPLOT)();
-    sel.innerHTML = [vide].concat(liste.length ? liste : [])
+    const vide = ftVideUnite(k);
+    const choix = [vide].concat(liste);
+    sel.innerHTML = choix
       .map(x => `<option value="${esc(x)}" style="background:#0E120F">${esc(x)}</option>`).join('');
+    /* la sélection ne peut plus rester sur une unité d'un autre domaine */
+    sel.value = vide;
+    if (sel.selectedIndex < 0) sel.selectedIndex = 0;
   }
-  const desc = document.getElementById('nt-desc');
-  if (desc && !desc.value) desc.placeholder = (ACT[k] || {}).label ? 'Ex. ' + (ACT[k].label) + ' : relever le lot' : 'Ex. Épandage de 50 kg';
+  const titre = document.getElementById('nt-titre');
+  if (titre && !titre.value) titre.placeholder = ftExempleAction(k);
+  ftMajAdvTache(k);
+}
+/* reconstruit le bloc « Paramètres avancés » pour le domaine choisi.
+   Un champ déjà rempli n'est jamais perdu : la valeur saisie est reprise si
+   le même champ existe encore dans le nouveau domaine. */
+function ftMajAdvTache(k) {
+  const box = document.getElementById('nt-adv');
+  if (!box) return;
+  const bouton = document.querySelector('[onclick="addTache()"]') ||
+                 document.querySelector('[onclick="ftEnregistrerTache()"]');
+  const deja = {};
+  box.querySelectorAll('input').forEach(i => { if (i.id) deja[i.id] = i.value; });
+  /* mêmes intitulés de bloc que la feuille : le style ne change pas */
+  const rows = ftAdvTache(k).map(([lab, suffixe, icone, val, unite, mode]) => [lab, 'nt-' + suffixe, icone, val, unite, mode]);
+  const ancetre = box.closest('.adv');
+  const neuf = document.createElement('div');
+  neuf.innerHTML = advBlock('nt', 'Tâche', rows);
+  const remplacant = neuf.firstElementChild;
+  if (ancetre) {
+    /* on conserve l'état ouvert/fermé choisi par l'utilisateur */
+    if (ancetre.open) remplacant.open = true;
+    ancetre.replaceWith(remplacant);
+  } else {
+    box.replaceWith(remplacant.querySelector('.adv-body'));
+  }
+  /* restitution des valeurs saisies qui existent encore dans ce domaine */
+  Object.keys(deja).forEach(id => {
+    const el = document.getElementById(id);
+    if (el && deja[id]) el.value = deja[id];
+  });
+  void bouton;
 }
 const TXT_NOPLOT = () => (typeof TX === 'function' ? TX('rec.noplot') : 'Sans parcelle');
+
+/* ============================================================
+   v2.96.0 — MODALE « NOUVELLE TÂCHE » : 10 DOMAINES
+   ------------------------------------------------------------
+   Un seul endroit décrit, pour chaque domaine :
+     · vide   : le libellé « aucune unité » propre au domaine
+     · exemple: l'exemple d'action affiché dans « Action & échéance »
+     · adv    : les champs de « Paramètres avancés »
+   Les 5 filières végétales gardent EXACTEMENT les 4 relevés
+   agronomiques déjà en place (dose, N, micro-irrigation, hygrométrie).
+   Les 5 filières animales / aquatiques / apicoles reçoivent des
+   relevés métier facultatifs, sans toucher au reste de la modale.
+   ============================================================ */
+const NT_ADV_VEGETAL = [
+  ['Dose d’intrant', 'dose', 'bag', '120', 'kg/ha', 'decimal'],
+  ['Azote (N)', 'n', 'leaf', '46', '%', 'decimal'],
+  ['Micro-irrigation', 'mm', 'drop', '18', 'mm/j', 'decimal'],
+  ['Hygrométrie initiale', 'hygro', 'ph', '65', '%HR', 'decimal']
+];
+const NT_DOMAINES = {
+  agriculture:    { vide: 'rec.noplot', exemple: 'Ex. Irriguer la parcelle Tomate', adv: NT_ADV_VEGETAL },
+  maraichage:     { vide: 'nt.none.planche', exemple: 'Ex. Sarcler la planche 1', adv: NT_ADV_VEGETAL },
+  arboriculture:  { vide: 'nt.none.verger', exemple: 'Ex. Tailler les manguiers du verger', adv: NT_ADV_VEGETAL },
+  agroforesterie: { vide: 'rec.noplot', exemple: 'Ex. Élaguer les ligneux de la parcelle', adv: NT_ADV_VEGETAL },
+  pepiniere:      { vide: 'nt.none.lot', exemple: 'Ex. Arroser le lot de plants d’avocatier', adv: NT_ADV_VEGETAL },
+  elevage: {
+    vide: 'nt.none.lot',
+    exemple: 'Ex. Distribuer la ration du lot 2',
+    adv: [
+      ['Ration alimentaire', 'ration', 'bag', '40', 'kg/j', 'decimal'],
+      ['Abreuvement', 'abreuvement', 'drop', '120', 'L/j', 'decimal'],
+      ['Température ambiante', 'tempAmbiante', 'thermo', '28', '°C', 'decimal'],
+      ['Note sanitaire', 'noteSanitaire', 'alert', 'RAS — vaccins à jour', '', 'text']
+    ]
+  },
+  pisciculture: {
+    vide: 'nt.none.bassin',
+    exemple: 'Ex. Contrôler le pH du bassin 1',
+    adv: [
+      ['Température de l’eau', 'tempEau', 'thermo', '27', '°C', 'decimal'],
+      ['pH / oxygène dissous', 'phO2', 'ph', '7,2 · 6,5 mg/L', '', 'text'],
+      ['Ration aliment', 'rationBassin', 'bag', '8', 'kg/j', 'decimal'],
+      ['Renouvellement d’eau', 'renouvellement', 'drop', '10', '%', 'decimal']
+    ]
+  },
+  apiculture: {
+    vide: 'nt.none.rucher',
+    exemple: 'Ex. Inspecter les cadres du rucher',
+    adv: [
+      ['Cadres de couvain actifs', 'cadresCouvain', 'grid', '6', '/10', 'numeric'],
+      ['Contrôle varroa / santé', 'varroaSante', 'alert', 'Varroa faible — colonie saine', '', 'text'],
+      ['Nourrissement / miellée', 'nourrissement', 'drop', 'Sirop 1 L — miellée en cours', '', 'text']
+    ]
+  },
+  aviculture: {
+    vide: 'nt.none.bande',
+    exemple: 'Ex. Régler la ventilation du poulailler',
+    adv: [
+      ['Température bâtiment', 'tempBatiment', 'thermo', '30', '°C', 'decimal'],
+      ['Ration & eau', 'rationEau', 'drop', '0,12 kg · 0,25 L', 'L/j', 'text'],
+      ['Taux de ponte', 'ponte', 'grid', '82', '%', 'decimal'],
+      ['Pertes', 'pertes', 'alert', '1', '%', 'decimal']
+    ]
+  },
+  cuniculture: {
+    vide: 'nt.none.clapier',
+    exemple: 'Ex. Vérifier les portées du clapier',
+    adv: [
+      ['Température / ventilation', 'tempVentilation', 'thermo', '22', '°C', 'decimal'],
+      ['Granulés & fourrage', 'granules', 'bag', '150', 'g/j', 'decimal'],
+      ['Suivi portées / sevrage', 'porteesSevrage', 'grid', 'Portée du 12 — sevrage prévu', '', 'text']
+    ]
+  }
+};
+/* configuration du domaine demandé (repli : végétal) */
+function ntDomaine(k) {
+  return NT_DOMAINES[k] || NT_DOMAINES.agriculture;
+}
+/* libellé « aucune unité » propre au domaine */
+function ftVideUnite(k) {
+  const cle = ntDomaine(k).vide;
+  return (typeof TX === 'function') ? TX(cle) : 'Sans parcelle';
+}
+/* exemple d'action propre au domaine */
+function ftExempleAction(k) { return ntDomaine(k).exemple; }
+/* champs de « Paramètres avancés » propres au domaine */
+function ftAdvTache(k) { return ntDomaine(k).adv; }
 
 /* ============================================================
    v2.71.0 — Tâches & Surfaces : filtre unique + carte adaptée au secteur
@@ -10987,7 +11115,6 @@ const MC = {
     'common.back': 'Tilbake',
     'common.prev': 'Forrige',
     'common.next': 'Neste',
-    'ob.suivant': 'Neste', 'ob.passer': 'Hopp over', 'ob.commencer': 'Start',
     'common.start': 'Start',
     'common.search': 'Søk',
     'common.yes': 'Ja',
@@ -11461,13 +11588,20 @@ const MC = {
     'flow.hl_court': 'Frakoblet · tilgjengelig ved tilkobling',
     'flow.privacy_t': 'AgriFlow-videoer',
     'flow.privacy_d': 'AgriFlow-klipp er videoer publisert av bønder og landbrukskanaler på YouTube. De spilles av i YouTubes innebygde spiller i forbedret personvernmodus (youtube-nocookie.com), som kan sette egne målecookies. AGRICOM er ikke vert for disse videoene og endrer dem ikke.',
-    'flow.limite': 'Hele katalogen er åpen i dag. Ingenting er sperret.',
-    'flow.fin_titre': 'Du har sett alt for i dag',
-    'flow.fin_texte': 'Kom tilbake i morgen for en ny rekkefølge.',
-    'flow.fin_payer': 'Tilbake',
+    'flow.limite': 'Du har nådd dagens 500 klipp. Flyten fortsetter i morgen, eller gå Pro for ubegrenset flyt.',
+    'flow.fin_titre': 'Dagens {n} klipp er ferdige',
+    'flow.fin_texte': 'Kom tilbake i morgen for ny rekkefølge, eller gå Pro for ubegrenset flyt.',
+    'flow.fin_payer': 'Gå Pro',
     'flow.indispo': 'Denne klippet kan ikke spilles av her (video fjernet eller blokkert for denne tilkoblingen).',
     'flow.ouvrir': 'Åpne på YouTube',
     'flow.retour': 'Tilbake',
+    'nt.none.planche': 'Uten benk',
+    'nt.none.verger': 'Uten frukthage',
+    'nt.none.lot': 'Uten gruppe',
+    'nt.none.bassin': 'Uten dam',
+    'nt.none.rucher': 'Uten bigård',
+    'nt.none.bande': 'Uten flokk',
+    'nt.none.clapier': 'Uten bur',
   },
   'pt-BR': {
     'title.accueil': 'Painel',
@@ -11490,7 +11624,6 @@ const MC = {
     'common.back': 'Voltar',
     'common.prev': 'Anterior',
     'common.next': 'Próximo',
-    'ob.suivant': 'Próximo', 'ob.passer': 'Pular', 'ob.commencer': 'Começar',
     'common.start': 'Começar',
     'common.search': 'Buscar',
     'common.yes': 'Sim',
@@ -11689,7 +11822,7 @@ const MC = {
     'sam': 'sáb',
     'cal.more': 'outros no dia',
     'cal.ev_n': 'intervenções',
-    'rec.records': 'registro(s)', 'rec.records_s': 'registro',
+    'rec.records': 'registro(s)',
     'team.members': 'membros',
     'team.present_today': 'presentes hoje',
     'rec.split': 'Repartição:',
@@ -11964,13 +12097,20 @@ const MC = {
     'flow.hl_court': 'Offline · disponível ao reconectar',
     'flow.privacy_t': 'Vídeos do AgriFlow',
     'flow.privacy_d': 'Os clipes do AgriFlow são vídeos publicados por agricultores e canais agrícolas no YouTube. São reproduzidos no leitor incorporado do YouTube em modo de privacidade reforçada (youtube-nocookie.com), que pode instalar os seus próprios cookies de medição. O AGRICOM não aloja estes vídeos nem os altera.',
-    'flow.limite': 'Todo o catálogo está aberto hoje. Nada está bloqueado.',
-    'flow.fin_titre': 'Viu tudo por hoje',
-    'flow.fin_texte': 'Volte amanhã para uma nova ordem.',
-    'flow.fin_payer': 'Voltar',
+    'flow.limite': 'Você atingiu os 500 clipes do dia. O fluxo volta amanhã, ou passe para o Pro para um fluxo ilimitado.',
+    'flow.fin_titre': 'Os {n} clipes do dia terminaram',
+    'flow.fin_texte': 'Volte amanhã com uma nova ordem, ou passe para o Pro para um fluxo ilimitado.',
+    'flow.fin_payer': 'Passar para o Pro',
     'flow.indispo': 'Este clipe não pode ser reproduzido aqui (vídeo removido ou bloqueado para esta conexão).',
     'flow.ouvrir': 'Abrir no YouTube',
     'flow.retour': 'Voltar',
+    'nt.none.planche': 'Sem canteiro',
+    'nt.none.verger': 'Sem pomar',
+    'nt.none.lot': 'Sem lote',
+    'nt.none.bassin': 'Sem tanque',
+    'nt.none.rucher': 'Sem apiário',
+    'nt.none.bande': 'Sem lote avícola',
+    'nt.none.clapier': 'Sem coelheira',
   },
   'ar': {
     'title.accueil': 'لوحة القيادة',
@@ -11993,7 +12133,6 @@ const MC = {
     'common.back': 'رجوع',
     'common.prev': 'السابق',
     'common.next': 'التالي',
-    'ob.suivant': 'التالي', 'ob.passer': 'تخطي', 'ob.commencer': 'ابدأ',
     'common.start': 'ابدأ',
     'common.search': 'بحث',
     'common.yes': 'نعم',
@@ -12467,13 +12606,20 @@ const MC = {
     'flow.hl_court': 'دون اتصال · متاح عند إعادة الاتصال',
     'flow.privacy_t': 'فيديوهات AgriFlow',
     'flow.privacy_d': 'مقاطع AgriFlow هي فيديوهات ينشرها مزارعون وقنوات زراعية على يوتيوب، وتُعرض في مشغّل يوتيوب المضمّن بوضع الخصوصية المعزّزة (youtube-nocookie.com) الذي قد يضع ملفات تعريف خاصة به. لا يستضيف AGRICOM هذه الفيديوهات ولا يعدّلها.',
-    'flow.limite': 'كل الكتالوج متاح اليوم. لا شيء محظور.',
-    'flow.fin_titre': 'لقد شاهدت كل شيء اليوم',
-    'flow.fin_texte': 'عُد غداً لترتيب جديد.',
-    'flow.fin_payer': 'رجوع',
+    'flow.limite': 'لقد بلغت 500 مقطع لهذا اليوم. يعود التدفق غداً، أو انتقل إلى Pro لتدفق غير محدود.',
+    'flow.fin_titre': 'انتهت مقاطع اليوم وعددها {n}',
+    'flow.fin_texte': 'عُد غداً لترتيب جديد، أو انتقل إلى Pro لتدفق غير محدود.',
+    'flow.fin_payer': 'انتقل إلى Pro',
     'flow.indispo': 'لا يمكن تشغيل هذا المقطع هنا (الفيديو محذوف أو محجوب لهذا الاتصال).',
     'flow.ouvrir': 'افتح على يوتيوب',
     'flow.retour': 'رجوع',
+    'nt.none.planche': 'بدون حوض',
+    'nt.none.verger': 'بدون بستان',
+    'nt.none.lot': 'بدون مجموعة',
+    'nt.none.bassin': 'بدون حوض سمك',
+    'nt.none.rucher': 'بدون منحل',
+    'nt.none.bande': 'بدون فوج',
+    'nt.none.clapier': 'بدون قفص',
   },
   'zh-CN': {
     'title.accueil': '仪表盘',
@@ -12496,7 +12642,6 @@ const MC = {
     'common.back': '返回',
     'common.prev': '上一步',
     'common.next': '下一步',
-    'ob.suivant': '下一步', 'ob.passer': '跳过', 'ob.commencer': '开始',
     'common.start': '开始',
     'common.search': '搜索',
     'common.yes': '是',
@@ -12970,13 +13115,20 @@ const MC = {
     'flow.hl_court': '离线 · 联网后可用',
     'flow.privacy_t': 'AgriFlow 视频',
     'flow.privacy_d': 'AgriFlow 短片是农民和农业频道在 YouTube 上发布的视频，通过 YouTube 嵌入播放器以增强隐私模式（youtube-nocookie.com）播放，该播放器可能设置自己的统计Cookie。AGRICOM 不托管、也不修改这些视频。',
-    'flow.limite': '今日全部内容已开放，没有任何限制。',
-    'flow.fin_titre': '今天的全部内容已看完',
-    'flow.fin_texte': '明天再来会有新的顺序。',
-    'flow.fin_payer': '返回',
+    'flow.limite': '您已达到今日 500 条短片上限。明日起恢复，或升级 Pro 获得无限流。',
+    'flow.fin_titre': '今日 {n} 条短片已看完',
+    'flow.fin_texte': '明天再来换新顺序，或升级 Pro 获得无限流。',
+    'flow.fin_payer': '升级到 Pro',
     'flow.indispo': '此短片无法在此播放（视频已删除或该网络被限制）。',
     'flow.ouvrir': '在 YouTube 打开',
     'flow.retour': '返回',
+    'nt.none.planche': '无苗床',
+    'nt.none.verger': '无果园',
+    'nt.none.lot': '无批次',
+    'nt.none.bassin': '无鱼塘',
+    'nt.none.rucher': '无蜂场',
+    'nt.none.bande': '无禽群',
+    'nt.none.clapier': '无兔笼',
   },
   'hi': {
     'title.accueil': 'डैशबोर्ड',
@@ -12999,7 +13151,6 @@ const MC = {
     'common.back': 'वापस',
     'common.prev': 'पिछला',
     'common.next': 'अगला',
-    'ob.suivant': 'आगे', 'ob.passer': 'छोड़ें', 'ob.commencer': 'शुरू करें',
     'common.start': 'शुरू करें',
     'common.search': 'खोजें',
     'common.yes': 'हाँ',
@@ -13473,13 +13624,20 @@ const MC = {
     'flow.hl_court': 'ऑफ़लाइन · कनेक्ट होने पर उपलब्ध',
     'flow.privacy_t': 'AgriFlow वीडियो',
     'flow.privacy_d': 'AgriFlow क्लिप किसानों और कृषि चैनलों द्वारा YouTube पर प्रकाशित वीडियो हैं। ये YouTube के एम्बेडेड प्लेयर में बढ़ी हुई गोपनीयता मोड (youtube-nocookie.com) में चलते हैं, जो अपनी माप कुकीज़ सेट कर सकता है। AGRICOM इन वीडियो को होस्ट या बदलता नहीं है।',
-    'flow.limite': 'आज पूरा संग्रह खुला है। कुछ भी रोका नहीं गया।',
-    'flow.fin_titre': 'आज का सब कुछ देख लिया',
-    'flow.fin_texte': 'कल नए क्रम के लिए आइए।',
-    'flow.fin_payer': 'वापस',
+    'flow.limite': 'आप आज के 500 क्लिप तक पहुँच गए हैं। कल फिर शुरू होगा, या असीमित स्ट्रीम के लिए Pro लें।',
+    'flow.fin_titre': 'आज के {n} क्लिप पूरे हुए',
+    'flow.fin_texte': 'कल नए क्रम के लिए आएँ, या असीमित स्ट्रीम के लिए Pro लें।',
+    'flow.fin_payer': 'Pro लें',
     'flow.indispo': 'यह क्लिप यहाँ नहीं चल सकती (वीडियो हटाया गया या इस कनेक्शन के लिए अवरुद्ध)।',
     'flow.ouvrir': 'YouTube पर खोलें',
     'flow.retour': 'वापस',
+    'nt.none.planche': 'बिना क्यारी',
+    'nt.none.verger': 'बिना बाग',
+    'nt.none.lot': 'बिना बैच',
+    'nt.none.bassin': 'बिना तालाब',
+    'nt.none.rucher': 'बिना मधुमक्खी बाड़ा',
+    'nt.none.bande': 'बिना झुंड',
+    'nt.none.clapier': 'बिना खरगोश पिंजरा',
   },
   'pcm': {
     'title.accueil': 'Tablo',
@@ -13502,7 +13660,6 @@ const MC = {
     'common.back': 'Go bɛk',
     'common.prev': 'Bifɔ',
     'common.next': 'Nɛks',
-    'ob.suivant': 'Nɛst', 'ob.passer': 'Skip', 'ob.commencer': 'Stat',
     'common.start': 'Stat',
     'common.search': 'Luk fɔ',
     'common.yes': 'Yɛs',
@@ -13976,13 +14133,20 @@ const MC = {
     'flow.hl_court': 'Of—lain · e go dey wen yu konet',
     'flow.privacy_t': 'AgriFlow vidio',
     'flow.privacy_d': 'AgriFlow klip na vidio we fama an agri chanel dem post for YouTube. Dem dey plai insaid YouTube embed pleia wey dey protet yu privasi (youtube-nocookie.com), i fit set in own kuki dem. AGRICOM no host an no chenj dem.',
-    'flow.limite': 'Everitin dey open today. Natin block.',
-    'flow.fin_titre': 'Yu don see everyitin for today',
-    'flow.fin_texte': 'Kom bak tumoro for niu oda.',
-    'flow.fin_payer': 'Go bak',
+    'flow.limite': 'Yu don rish 500 klip for today. I go kom bak tumoro, or go Pro for no-limit.',
+    'flow.fin_titre': 'Today {n} klip don finish',
+    'flow.fin_texte': 'Kom bak tumoro for niu oda, or go Pro for no-limit.',
+    'flow.fin_payer': 'Go Pro',
     'flow.indispo': 'Dis klip no fit plai ya (dem don pul di vidio or dem blok am for dis net).',
     'flow.ouvrir': 'Open am for YouTube',
     'flow.retour': 'Go back',
+    'nt.none.planche': 'No bed',
+    'nt.none.verger': 'No orchard',
+    'nt.none.lot': 'No lot',
+    'nt.none.bassin': 'No pond',
+    'nt.none.rucher': 'No bee farm',
+    'nt.none.bande': 'No flock',
+    'nt.none.clapier': 'No rabbit house',
   },
   'sw': {
     'title.accueil': 'Dashibodi',
@@ -14005,7 +14169,6 @@ const MC = {
     'common.back': 'Rudi',
     'common.prev': 'Iliyopita',
     'common.next': 'Ijayo',
-    'ob.suivant': 'Endelea', 'ob.passer': 'Ruka', 'ob.commencer': 'Anza',
     'common.start': 'Anza',
     'common.search': 'Tafuta',
     'common.yes': 'Ndiyo',
@@ -14479,13 +14642,20 @@ const MC = {
     'flow.hl_court': 'Nje ya mtandao · inapatikana ukirudi mtandaoni',
     'flow.privacy_t': 'Video za AgriFlow',
     'flow.privacy_d': 'Klipu za AgriFlow ni video zilizochapishwa na wakulima na chaneli za kilimo kwenye YouTube. Zinachezwa kwenye kichezaji cha YouTube kilichopachikwa kwa hali ya faragha iliyoimarishwa (youtube-nocookie.com), ambacho kinaweza kuweka vidakuzi vyake vya upimaji. AGRICOM haihifadhi video hizi wala kuzibadilisha.',
-    'flow.limite': 'Katalogi yote iko wazi leo. Hakuna kizuizi.',
-    'flow.fin_titre': 'Umeona yote kwa leo',
-    'flow.fin_texte': 'Rudi kesho kwa mpangilio mpya.',
-    'flow.fin_payer': 'Rudi',
+    'flow.limite': 'Umefikia klipu 500 za leo. Mtiririko unaanza tena kesho, au nenda Pro kwa mtiririko usio na kikomo.',
+    'flow.fin_titre': 'Klipu {n} za leo zimekamilika',
+    'flow.fin_texte': 'Rudi kesho kwa mpangilio mpya, au nenda Pro kwa mtiririko usio na kikomo.',
+    'flow.fin_payer': 'Nenda Pro',
     'flow.indispo': 'Klipu hii haiwezi kuchezwa hapa (video imeondolewa au imezuiwa kwa muunganisho huu).',
     'flow.ouvrir': 'Fungua kwenye YouTube',
     'flow.retour': 'Rudi',
+    'nt.none.planche': 'Hakuna tuta',
+    'nt.none.verger': 'Hakuna bustani ya matunda',
+    'nt.none.lot': 'Hakuna kundi',
+    'nt.none.bassin': 'Hakuna bwawa',
+    'nt.none.rucher': 'Hakuna mzinga',
+    'nt.none.bande': 'Hakuna kundi la ndege',
+    'nt.none.clapier': 'Hakuna banda la sungura',
   },
   'ha': {
     'title.accueil': 'Allon baiyanai',
@@ -14508,7 +14678,6 @@ const MC = {
     'common.back': 'Koma',
     'common.prev': 'Na baya',
     'common.next': 'Na gaba',
-    'ob.suivant': 'Gaba', 'ob.passer': 'Tsallake', 'ob.commencer': 'Fara',
     'common.start': 'Fara',
     'common.search': 'Nema',
     'common.yes': 'Ee',
@@ -14982,13 +15151,20 @@ const MC = {
     'flow.hl_court': 'Ba tare da yanar gizo · zai samu idan an dawo',
     'flow.privacy_t': 'Bidiyon AgriFlow',
     'flow.privacy_d': 'Faidan AgriFlow bidiyo ne da manoma da tashoshin noma suka wallafa a YouTube. Ana kunna su a cikin na’urar YouTube da aka saka a yanayin sirri mai ƙarfi (youtube-nocookie.com), wadda za ta iya sanya nata kukis. AGRICOM ba ya ajiye waɗannan bidiyon kuma ba ya canza su.',
-    'flow.limite': 'Duk kundin yana buɗe yau. Babu wani katange.',
-    'flow.fin_titre': 'Ka ga komai na yau',
-    'flow.fin_texte': 'Ka dawo gobe don sabon tsari.',
-    'flow.fin_payer': 'Koma',
+    'flow.limite': 'Ka kai klip 500 na yau. Gudanarwa zai dawo gobe, ko ka koma Pro don gudanarwa marar iyaka.',
+    'flow.fin_titre': 'Klip {n} na yau sun ƙare',
+    'flow.fin_texte': 'Ka dawo gobe don sabon tsari, ko ka koma Pro don gudanarwa marar iyaka.',
+    'flow.fin_payer': 'Koma Pro',
     'flow.indispo': 'Ba za a iya kunna wannan faifan a nan (an cire bidiyon ko an toshe shi ga wannan hanyar).',
     'flow.ouvrir': 'Buɗe a YouTube',
     'flow.retour': 'Koma baya',
+    'nt.none.planche': 'Babu gado',
+    'nt.none.verger': 'Babu gonar itace',
+    'nt.none.lot': 'Babu rukuni',
+    'nt.none.bassin': 'Babu tafki',
+    'nt.none.rucher': 'Babu gidan kudan zuma',
+    'nt.none.bande': 'Babu garken kaji',
+    'nt.none.clapier': 'Babu gidan zomo',
   },
   'en': {
     'title.academie': 'AgriFlow',
@@ -15282,13 +15458,20 @@ const MC = {
     'flow.hl_court': 'Offline · available when back online',
     'flow.privacy_t': 'AgriFlow videos (YouTube / TikTok)',
     'flow.privacy_d': 'AgriFlow videos come from public embedded players (YouTube and, where applicable, TikTok). No third-party video is stored on your device: it plays straight from the platform in its own player (youtube-nocookie.com with enhanced privacy for YouTube), which may set its own measurement cookies. This content remains subject to YouTube\'s and TikTok\'s respective policies. No TikTok video is used today; AGRICOM neither hosts nor alters these videos.',
-    'flow.limite': 'Today’s full catalogue is open. Nothing is locked.',
-    'flow.fin_titre': 'You have seen everything for today',
-    'flow.fin_texte': 'Come back tomorrow for a fresh order.',
-    'flow.fin_payer': 'Back',
+    'flow.limite': 'You have reached the 500 clips of the day. The feed resumes tomorrow, or go Pro for an unlimited feed.',
+    'flow.fin_titre': 'That is the {n} clips for today',
+    'flow.fin_texte': 'Come back tomorrow for a fresh order, or go Pro for an unlimited feed.',
+    'flow.fin_payer': 'Go Pro',
     'flow.indispo': 'This clip cannot play here (video removed or blocked for this connection).',
     'flow.ouvrir': 'Open on YouTube',
     'flow.retour': 'Back',
+    'nt.none.planche': 'No bed',
+    'nt.none.verger': 'No orchard',
+    'nt.none.lot': 'No batch',
+    'nt.none.bassin': 'No pond',
+    'nt.none.rucher': 'No apiary',
+    'nt.none.bande': 'No flock',
+    'nt.none.clapier': 'No hutch',
   },
   'es': {
     'title.academie': 'AgriFlow',
@@ -15582,13 +15765,20 @@ const MC = {
     'flow.hl_court': 'Sin conexión · disponible al reconectar',
     'flow.privacy_t': 'Vídeos de AgriFlow',
     'flow.privacy_d': 'Los clips de AgriFlow son vídeos publicados por agricultores y canales agrícolas en YouTube. Se reproducen en el reproductor integrado de YouTube en modo de privacidad mejorada (youtube-nocookie.com), que puede instalar sus propias cookies de medición. AGRICOM no aloja estos vídeos ni los modifica.',
-    'flow.limite': 'Todo el catálogo está abierto hoy. Nada está bloqueado.',
-    'flow.fin_titre': 'Ha visto todo por hoy',
-    'flow.fin_texte': 'Vuelva mañana para un nuevo orden.',
-    'flow.fin_payer': 'Volver',
+    'flow.limite': 'Ha alcanzado los 500 clips del día. El flujo se reanuda mañana, o pase a Pro para un flujo ilimitado.',
+    'flow.fin_titre': 'Los {n} clips del día están terminados',
+    'flow.fin_texte': 'Vuelva mañana para un nuevo orden, o pase a Pro para un flujo ilimitado.',
+    'flow.fin_payer': 'Pasar a Pro',
     'flow.indispo': 'Este clip no se puede reproducir aquí (vídeo retirado o bloqueado para esta conexión).',
     'flow.ouvrir': 'Abrir en YouTube',
     'flow.retour': 'Atrás',
+    'nt.none.planche': 'Sin bancal',
+    'nt.none.verger': 'Sin huerto',
+    'nt.none.lot': 'Sin lote',
+    'nt.none.bassin': 'Sin estanque',
+    'nt.none.rucher': 'Sin colmenar',
+    'nt.none.bande': 'Sin lote avícola',
+    'nt.none.clapier': 'Sin conejera',
   },
 };
 /* francais des cles ajoutees apres coup (filet de securite : jamais une cle a l'ecran) */
@@ -15613,8 +15803,6 @@ const MC_FR = {
   'common.back': 'Retour',
   'common.prev': 'Précédent',
   'common.next': 'Suivant',
-    'ob.suivant': 'Siguiente', 'ob.passer': 'Omitir', 'ob.commencer': 'Empezar',
-    'ob.suivant': 'Next', 'ob.passer': 'Skip', 'ob.commencer': 'Start',
   'common.start': 'Commencer',
   'common.search': 'Rechercher',
   'common.yes': 'Oui',
@@ -15801,7 +15989,7 @@ const MC_FR = {
   'sam': 'sam',
   'cal.more': 'autre(s) sur la journée',
   'cal.ev_n': 'intervention(s)',
-  'rec.records': 'enregistrement(s)', 'rec.records_s': 'enregistrement',
+  'rec.records': 'enregistrement(s) · campagne 2026',
   'team.members': 'membres',
   'team.present_today': 'présents aujourd’hui',
   'rec.split': 'Répartition :',
@@ -16076,13 +16264,20 @@ const MC_FR = {
   'flow.hl_court': 'Hors ligne · disponible dès reconnexion',
   'flow.privacy_t': 'Vidéos d’AgriFlow (YouTube / TikTok)',
   'flow.privacy_d': 'Les vidéos d’AgriFlow proviennent de lecteurs embarqués publics (YouTube et, le cas échéant, TikTok). Aucune vidéo tierce n’est stockée sur votre appareil : elle est lue directement depuis la plateforme, dans son lecteur (youtube-nocookie.com, confidentialité renforcée, pour YouTube), qui peut déposer ses propres témoins de mesure. Ces contenus restent soumis aux politiques respectives de YouTube et de TikTok. Aucune vidéo TikTok n’est utilisée à ce jour ; AGRICOM n’héberge ni ne modifie ces vidéos.',
-  'flow.limite': 'Tout le catalogue du jour est ouvert. Rien n’est bloqué.',
-  'flow.fin_titre': 'Vous avez tout vu pour aujourd’hui',
-  'flow.fin_texte': 'Revenez demain : un nouvel ordre vous attend.',
-  'flow.fin_payer': 'Retour',
+  'flow.limite': 'Vous avez atteint les 500 capsules du jour. Le flux reprend demain, ou passez au Pro pour un flux illimité.',
+  'flow.fin_titre': 'Les {n} capsules du jour sont terminées',
+  'flow.fin_texte': 'Revenez demain : un nouvel ordre vous attend, ou passez au Pro pour un flux illimité.',
+  'flow.fin_payer': 'Passer au Pro',
   'flow.indispo': 'Cette capsule ne peut pas être lue ici (vidéo retirée ou bloquée pour cette connexion).',
   'flow.ouvrir': 'Ouvrir sur YouTube',
   'flow.retour': 'Retour',
+  'nt.none.planche': 'Sans planche',
+  'nt.none.verger': 'Sans verger',
+  'nt.none.lot': 'Sans lot',
+  'nt.none.bassin': 'Sans bassin',
+  'nt.none.rucher': 'Sans rucher',
+  'nt.none.bande': 'Sans bande',
+  'nt.none.clapier': 'Sans clapier',
 };
 
 </script>
@@ -19409,6 +19604,10 @@ const I18N = {
     'ana.price_src2': 'Un prix saisi sur une récolte remplace le cours de référence pour cette récolte.',
     'rec.new': 'Nouvelle récolte', 'rec.new_sub': 'Quantité récoltée et prix réellement obtenu.',
     'rec.culture': 'Culture', 'rec.plot': 'Parcelle', 'rec.noplot': 'Sans parcelle',
+    'nt.none.planche': 'Sans planche', 'nt.none.verger': 'Sans verger',
+    'nt.none.lot': 'Sans lot', 'nt.none.bassin': 'Sans bassin',
+    'nt.none.rucher': 'Sans rucher', 'nt.none.bande': 'Sans bande',
+    'nt.none.clapier': 'Sans clapier',
     'rec.qty': 'Quantité', 'rec.price': 'Prix de vente', 'rec.date': 'Date',
     'rec.price_note': 'Le prix est facultatif : laissez vide pour utiliser le cours de référence, qui sera alors affiché comme tel.',
     'rec.save': 'Enregistrer la récolte', 'rec.saving': 'Enregistrement…',
@@ -19710,6 +19909,10 @@ const I18N = {
     'ana.price_src2': 'A price entered on a harvest replaces the reference price for that harvest.',
     'rec.new': 'New harvest', 'rec.new_sub': 'Harvested quantity and price actually obtained.',
     'rec.culture': 'Crop', 'rec.plot': 'Plot', 'rec.noplot': 'No plot',
+    'nt.none.planche': 'No bed', 'nt.none.verger': 'No orchard',
+    'nt.none.lot': 'No batch', 'nt.none.bassin': 'No pond',
+    'nt.none.rucher': 'No apiary', 'nt.none.bande': 'No flock',
+    'nt.none.clapier': 'No hutch',
     'rec.qty': 'Quantity', 'rec.price': 'Selling price', 'rec.date': 'Date',
     'rec.price_note': 'Price is optional: leave empty to use the reference price, which will then be shown as such.',
     'rec.save': 'Save harvest', 'rec.saving': 'Saving…',
@@ -20010,6 +20213,10 @@ const I18N = {
     'ana.price_src2': 'Un precio introducido en una cosecha sustituye al de referencia para esa cosecha.',
     'rec.new': 'Nueva cosecha', 'rec.new_sub': 'Cantidad cosechada y precio realmente obtenido.',
     'rec.culture': 'Cultivo', 'rec.plot': 'Parcela', 'rec.noplot': 'Sin parcela',
+    'nt.none.planche': 'Sin bancal', 'nt.none.verger': 'Sin huerto',
+    'nt.none.lot': 'Sin lote', 'nt.none.bassin': 'Sin estanque',
+    'nt.none.rucher': 'Sin colmenar', 'nt.none.bande': 'Sin lote avícola',
+    'nt.none.clapier': 'Sin conejera',
     'rec.qty': 'Cantidad', 'rec.price': 'Precio de venta', 'rec.date': 'Fecha',
     'rec.price_note': 'El precio es opcional: déjelo vacío para usar el precio de referencia, que se mostrará como tal.',
     'rec.save': 'Guardar la cosecha', 'rec.saving': 'Guardando…',
@@ -27468,24 +27675,35 @@ function openSheetTache(tache) {
     <div><label for="nt-parc">Unité liée</label>
       ${field('nt-parc', 'grid', '', { select: (() => {
         const u = (typeof ftUnitesTache === 'function') ? ftUnitesTache(dom0) : (state.parcelles || []).map(x => x.nom);
-        const base = [TX('rec.noplot')].concat(u);
+        /* v2.96.0 — le libellé « aucune unité » suit le domaine (Sans bassin, Sans lot,
+           Sans rucher…) au lieu de rester figé sur « Sans parcelle ». */
+        const vide = (typeof ftVideUnite === 'function') ? ftVideUnite(dom0) : TX('rec.noplot');
+        const base = [vide].concat(u);
         if (T && T.parcelle && base.indexOf(T.parcelle) < 0) base.push(T.parcelle);
         return base;
       })(), value: (T && T.parcelle) || '' })}</div>
     <div><label for="nt-titre">Action & échéance</label>
-      ${field('nt-titre', 'leaf', 'Ex. Irriguer la planche Tomate', { value: (T && T.titre) || '' })}
+      ${field('nt-titre', 'leaf', (typeof ftExempleAction === 'function') ? ftExempleAction(dom0) : 'Ex. Irriguer la planche Tomate', { value: (T && T.titre) || '' })}
       <div style="margin-top:8px">${field('nt-echeance', 'calendar', 'Ex. Aujourd’hui, 17h00', { value: ech0 })}</div></div>
     <div><label for="nt-prio">Priorité</label>
       ${field('nt-prio', 'alert', '', { select: ['Haute Priorité', 'Normale', 'Moyenne'], value: (T && T.prio) || 'Normale' })}</div>
   </div>
-  ${advBlock('nt', 'Tâche', [
-    ['Dose d’intrant', 'nt-dose', 'bag', '120', 'kg/ha', 'decimal'],
-    ['Azote (N)', 'nt-n', 'leaf', '46', '%', 'decimal'],
-    ['Micro-irrigation', 'nt-mm', 'drop', '18', 'mm/j', 'decimal'],
-    ['Hygrométrie initiale', 'nt-hygro', 'ph', '65', '%HR', 'decimal']
-  ])}
+  ${advBlock('nt', 'Tâche', ((typeof ftAdvTache === 'function') ? ftAdvTache(dom0) : [
+    ['Dose d’intrant', 'dose', 'bag', '120', 'kg/ha', 'decimal'],
+    ['Azote (N)', 'n', 'leaf', '46', '%', 'decimal'],
+    ['Micro-irrigation', 'mm', 'drop', '18', 'mm/j', 'decimal'],
+    ['Hygrométrie initiale', 'hygro', 'ph', '65', '%HR', 'decimal']
+  ]).map(([lab, suffixe, icone, val, unite, mode]) => [lab, 'nt-' + suffixe, icone, val, unite, mode]))}
   <button class="btn-lime" onclick="addTache()">${T ? TX('common.save') : 'Ajouter la tâche'}</button>`, s => {
     const sel = s.querySelector('#nt-parc'); if (sel && !sel.options.length) sel.remove();
+    /* v2.96.0 — ouverture : la sélection affichée doit correspondre au domaine
+       (une tâche neuve démarre sur « Sans bassin », « Sans lot »… ; une tâche
+       existante garde son unité). */
+    if (sel) {
+      const vide = (typeof ftVideUnite === 'function') ? ftVideUnite(dom0) : TX('rec.noplot');
+      if (!(T && T.parcelle)) sel.value = vide;
+      if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+    }
   });
 }
 /* Bloc « Paramètres avancés » — mode expert, replié par défaut */
@@ -28726,15 +28944,25 @@ function addTache() {
   /* v2.70.0 — domaine d'activité choisi (sinon déduit de l'unité liée) */
   const domLabel = ($('#nt-dom') || {}).value || '';
   const domChoisi = domLabel ? ftCleDepuisLabel(domLabel) : null;
-  const domTache = domChoisi || (parc && parc !== TX('rec.noplot') ? secteurDeTache({ parcelle: parc }) : null);
-  // Mode expert : on ne conserve que les relevés réellement saisis
+  const videUnite = (typeof ftVideUnite === 'function') ? ftVideUnite(domChoisi || 'agriculture') : TX('rec.noplot');
+  const domTache = domChoisi || (parc && parc !== videUnite && parc !== TX('rec.noplot') ? secteurDeTache({ parcelle: parc }) : null);
+  // Mode expert : on ne conserve que les relevés réellement saisis.
+  // v2.96.0 — les champs dépendent du domaine (agronomie en végétal, relevés
+  // métier en élevage/pisciculture/apiculture/aviculture/cuniculture) : on lit
+  // donc ceux qui sont réellement présents dans la feuille. Section repliée,
+  // les champs existent quand même dans le DOM : rien n'est perdu, rien ne bloque.
   const expert = {};
-  [['dose', 'nt-dose'], ['n', 'nt-n'], ['mm', 'nt-mm'], ['hygro', 'nt-hygro']].forEach(([k, id]) => {
-    const v = (($('#' + id) || {}).value || '').trim();
-    if (v) expert[k] = v;
-  });
+  const sectionAdv = document.getElementById('nt-adv');
+  if (sectionAdv) {
+    sectionAdv.querySelectorAll('input').forEach(i => {
+      const id = i.id || '';
+      if (id.indexOf('nt-') !== 0 || id === 'nt-dom' || id === 'nt-parc' || id === 'nt-titre' || id === 'nt-echeance') return;
+      const v = String(i.value || '').trim();
+      if (v) expert[id.slice(3)] = v;
+    });
+  }
   const eh = echeanceInfo(ech);
-  const parcelle = (parc && parc !== TX('rec.noplot')) ? parc : null;
+  const parcelle = (parc && parc !== videUnite && parc !== TX('rec.noplot')) ? parc : null;
   const editId = (ui.tacheEdit || null);
   if (tacheDoublon(t, parcelle, editId)) { toast(TX('tk.dup')); return; }
   if (editId) {
