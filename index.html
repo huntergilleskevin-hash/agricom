@@ -20035,6 +20035,7 @@ const I18N = {
     'kpi.yield': 'Rendement', 'kpi.water': 'Eau', 'kpi.soil': 'Sol · pH', 'kpi.health': 'Santé',
     'an.title': 'Analyses & Rendements', 'an.growth': 'Croissance & rendement · 30 jours',    'ana.trend': 'Récoltes par mois', 'ana.trend_d': 'Quantités réellement enregistrées, 6 derniers mois',
     'ana.total': 'Total 6 mois', 'ana.months': 'Mois actifs', 'ana.growth': 'Tendance',
+    'ana.no_animal': 'Aucune production animale', 'ana.no_animal_d': 'Enregistrez une récolte sur un domaine animal pour la voir apparaître.',
     'ana.m6': 'Total 6 mois', 'ana.trend_t': 'Tendance', 'ana.out_plants': 'Plants sortis', 'ana.byunit': 'Production par', 'ana.prodpar': 'Production par',
     'ana.calc_note': 'Calculé', 'ana.first_half': '1re moitié', 'ana.second_half': '2e moitié',
     'ana.need3': 'Il faut au moins 3 mois avec des récoltes pour calculer une tendance.',
@@ -20341,6 +20342,7 @@ const I18N = {
     'kpi.yield': 'Yield', 'kpi.water': 'Water', 'kpi.soil': 'Soil · pH', 'kpi.health': 'Health',
     'an.title': 'Analytics & Yields', 'an.growth': 'Growth & yield · 30 days',    'ana.trend': 'Harvests by month', 'ana.trend_d': 'Quantities actually recorded, last 6 months',
     'ana.total': '6-month total', 'ana.months': 'Active months', 'ana.growth': 'Trend',
+    'ana.no_animal': 'No livestock production', 'ana.no_animal_d': 'Record a harvest on a livestock domain to see it here.',
     'ana.m6': '6-month total', 'ana.trend_t': 'Trend', 'ana.out_plants': 'Seedlings out', 'ana.byunit': 'Production by', 'ana.prodpar': 'Production per',
     'ana.calc_note': 'Computed', 'ana.first_half': '1st half', 'ana.second_half': '2nd half',
     'ana.need3': 'At least 3 months with harvests are needed to compute a trend.',
@@ -20646,6 +20648,7 @@ const I18N = {
     'kpi.yield': 'Rendimiento', 'kpi.water': 'Agua', 'kpi.soil': 'Suelo · pH', 'kpi.health': 'Salud',
     'an.title': 'Análisis y Rendimientos', 'an.growth': 'Crecimiento y rendimiento · 30 días',    'ana.trend': 'Cosechas por mes', 'ana.trend_d': 'Cantidades realmente registradas, últimos 6 meses',
     'ana.total': 'Total 6 meses', 'ana.months': 'Meses activos', 'ana.growth': 'Tendencia',
+    'ana.no_animal': 'Ninguna producción animal', 'ana.no_animal_d': 'Registre una cosecha en un dominio animal para verla aquí.',
     'ana.m6': 'Total 6 meses', 'ana.trend_t': 'Tendencia', 'ana.out_plants': 'Plantas salidas', 'ana.byunit': 'Producción por', 'ana.prodpar': 'Producción por',
     'ana.calc_note': 'Calculado', 'ana.first_half': '1ª mitad', 'ana.second_half': '2ª mitad',
     'ana.need3': 'Se necesitan al menos 3 meses con cosechas para calcular una tendencia.',
@@ -25096,8 +25099,8 @@ function viewAnalyses() {
       </div>
       ${animalSeul
         ? (() => {
-            const l = secsActifs.map(k => ({ lab: ACT[k].label, val: Math.round(FS.secteurs[k].kg) })).filter(x => x.val > 0);
-            if (!l.length) return `<div class="ana-vide sm">${ic('wheat')}<strong>Aucune production animale</strong><span>Enregistrez une récolte sur un domaine animal pour la voir apparaître.</span></div>`;
+            const l = secsActifs.map(k => ({ lab: anaDomLabel(k), val: Math.round(FS.secteurs[k].kg) })).filter(x => x.val > 0);
+            if (!l.length) return `<div class="ana-vide sm">${ic('wheat')}<strong>${TX('ana.no_animal')}</strong><span>${TX('ana.no_animal_d')}</span></div>`;
             return `<div class="ana-bars" style="margin-top:10px">${barresDetail(l, { mini: true, moy: false, acc, fmt: v => nbr(v) + ' kg' })}</div>`;
           })()
         : (barres || `<div class="ana-vide sm">${ic('wheat')}<strong>${TX('ana.no_yield')}</strong>
