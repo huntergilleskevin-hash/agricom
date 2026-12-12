@@ -7165,9 +7165,14 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 
 /* ============ 2. Mobile : vrai berceau concave (masque) + icône centrée au pixel ============ */
 @media (max-width:767px){
+  /* v2.97.0 — barre recentrée : plus d'étirement d'un bord à l'autre.
+     max-width 380 px, largeur = 100% − 24 px, centrée, bottom 12 px, rayon 22 px.
+     `overflow:visible` laisse le berceau et le cercle déborder au-dessus. */
   .nav,.low-end .nav{
-    left:0!important;right:0!important;bottom:0!important;transform:none!important;
-    width:100%!important;max-width:none!important;border-radius:0!important;
+    left:50%!important;right:auto!important;bottom:12px!important;
+    transform:translateX(-50%)!important;
+    width:calc(100% - 24px)!important;max-width:380px!important;
+    border-radius:26px!important;
     position:fixed;
     height:64px;padding:0 6px;gap:0;
     display:flex;align-items:center;justify-content:space-around;
@@ -7178,13 +7183,47 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     overflow:visible;
     --notch-x:50%;
   }
-  /* le fond #0c1610 est le SEUL calque creusé : le cercle et les icônes ne sont jamais rognés */
+  /* v2.96.1 — fond en 3 blocs, berceau concave SVG. Aucun masque, aucune distorsion. */
   .nav-bg{
-    position:absolute;inset:0;z-index:0;pointer-events:none;background:#0c1610;
-    box-shadow:0 -10px 26px -18px rgba(0,0,0,.9);
-    -webkit-mask-image:radial-gradient(circle 31px at var(--notch-x) 4px, transparent 30px, black 31px);
-    mask-image:radial-gradient(circle 31px at var(--notch-x) 4px, transparent 30px, black 31px);
-    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    display:flex;align-items:stretch;
+    background:transparent!important;         /* le parent ne masque jamais le creux #050a07 */
+    -webkit-mask-image:none!important;mask-image:none!important;
+    /* v2.98.0 — bords arrondis + verre : c'est CE calque qui est arrondi et qui
+       borne le flou. `overflow:hidden` seulement ici : le wrapper du cercle
+       (.nav-cradle) reste en overflow:visible et peut déborder au-dessus. */
+    border-radius:26px;
+    overflow:hidden;
+    /* le liseré est un calque ::after, PAS une border : une border décale les
+       trois panneaux flex de 1 px et le creux perdait son alignement. */
+    box-shadow:0 12px 32px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .nav-bg::after{
+    content:'';position:absolute;inset:0;pointer-events:none;border-radius:26px;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .nav-bg-l{
+    /* valeur de départ (avant la 1re mesure JS) : centre − (padding 6 + berceau 23 + demi-SVG 44) */
+    width:calc(50% - 67px);flex:0 0 auto;
+    background:rgba(16,30,22,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    transition:width 300ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .nav-bg-c{
+    width:88px;height:64px;flex:0 0 88px;display:block;
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+  }
+  .nav-bg-r{
+    flex:1 1 auto;
+    background:rgba(16,30,22,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+  }
+  /* préférence système : plus de glissement, positionnement instantané */
+  @media (prefers-reduced-motion:reduce){
+    .nav-bg-l,.nav-cradle,.nav-circle{transition:none!important}
   }
   .nav::before,.nav::after{content:none!important;display:none!important}
 
@@ -7194,7 +7233,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     display:flex!important;align-items:center!important;justify-content:center!important;
     line-height:0;
     position:relative;z-index:2;background:transparent!important;
-    color:rgba(255,255,255,.66);
+    color:rgba(255,255,255,.78);            /* v2.98.0 — lisibilité sur le verre */
   }
   .nav button svg{width:22px!important;height:22px!important;margin:0!important;display:block}
   .nav button.on{
@@ -7202,35 +7241,40 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     animation:none!important;transform:none!important;box-shadow:none!important;
   }
   /* icône active : centrée au pixel dans le cercle #74e82a.
-     Le bouton (52 px) la centre ; le cercle est posé à top:-12 px, donc on
-     remonte l'icône de 21 px : les deux centres coïncident au pixel près. */
+     Le bouton (52 px) la centre ; le cercle est posé à top:-16 px, donc on
+     remonte l'icône de 25 px : les deux centres coïncident au pixel près. */
   .nav button.on svg,.nav button.on .sl-ic{
     color:#050a07!important;filter:none!important;animation:none!important;
     margin:0!important;position:static!important;
-    transform:translateY(-21px)!important;
+    transform:translate(var(--nt-ic-dx,0px),-18px) scale(1.06)!important;
   }
   .nav button.on::after{content:none!important}
 
   /* cercle actif : 46px #74e82a, halo, posé à top:-12px du haut de la barre */
   .nav-cradle{
     position:absolute;left:0;bottom:0;z-index:1;pointer-events:none;opacity:0;
-    width:58px;height:64px;background:transparent;
-    transition:transform 300ms cubic-bezier(0.22,1,0.36,1),opacity .18s linear;
+    width:46px;height:64px;background:transparent;
+    transition:left 300ms cubic-bezier(0.22,1,0.36,1),opacity .18s linear;
     will-change:transform;
   }
   .nav-cradle::before{content:none!important}
+  /* cercle actif : 46 px, posé à top:-16px ; son bas arrive à y=30 face au creux
+     du SVG (y=36) → liseré sombre #050a07 de 6 px, obtenu par la géométrie seule. */
   .nav-circle{
-    position:absolute;left:50%;top:-12px;transform:translateX(-50%);
+    position:absolute;left:50%;top:-9px;transform:translateX(-50%);
     width:46px;height:46px;border-radius:50%;
     background:#74e82a;
-    box-shadow:0 0 16px rgba(116,232,42,0.45);
+    box-shadow:0 0 14px rgba(116,232,42,0.35);
     display:flex;align-items:center;justify-content:center;
+    padding:0;margin:0;line-height:0;
   }
   @media (max-width:767px){
     #view{padding-bottom:112px!important}
   }
   @media (max-width:380px){
-    .nav-cradle{width:54px}
+    /* v2.96.1 — la largeur du berceau reste 46 px : c'est elle qui sert au calcul
+       left = notchX − 23. La changer décalait le cercle de 4 px sous 380 px. */
+    .nav-cradle{width:46px}
     .nav button{height:50px}
     .nav button svg{width:21px!important;height:21px!important}
   }
@@ -7239,6 +7283,32 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 /* --- accessibilité : aucune animation si l'utilisateur la refuse --- */
 @media (prefers-reduced-motion:reduce){
   .side-cut-out,.nav-pill{transition:none!important}
+}
+
+/* ============================================================
+   v2.98.0 — barre mobile « verre dépoli » : exception assumée
+   Le garde-fou `.low-end *` supprimait le flou de la navbar sur les
+   appareils classés faibles. Demande explicite : la barre garde son verre.
+   Un seul plan flouté (le calque .nav-bg), jamais les boutons ni les icônes.
+   ============================================================ */
+@media (max-width:767px){
+  .low-end .nav-bg,.low-end .nav-bg-l,.low-end .nav-bg-r,.low-end .nav-bg-c{
+    -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+    backdrop-filter:blur(18px) saturate(140%)!important;
+  }
+  .low-end .nav-bg-l,.low-end .nav-bg-r{background:rgba(16,30,22,.72)!important}
+  .low-end .nav-bg-c path{fill:rgba(16,30,22,.72)!important}
+  /* la barre elle-même reste transparente : sinon le fond opaque .low-end la
+     recouvrirait et le creux du berceau disparaîtrait */
+  .low-end .nav{background:transparent!important;box-shadow:none!important;border:0!important}
+}
+/* Navigateur sans backdrop-filter : verre remplacé par un fond net translucide
+   (le creux et le rayon 26 px sont conservés). */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  @media (max-width:767px){
+    .nav-bg-l,.nav-bg-r{background:rgba(13,24,18,.94)!important}
+    .nav-bg-c path{fill:rgba(13,24,18,.94)}
+  }
 }
 
 </style>
@@ -9138,6 +9208,15 @@ function ftCartesHTML(k) {
 /* ---------- fiche d'une unité : saisie + « Paramètres avancés » ----------
    Champs essentiels visibles, champs secondaires (GMQ, pH, IC, varroa,
    prophylaxie…) dans un accordéon. Une seule feuille, mêmes composants. */
+/* v2.97.0 — intitulé des « Paramètres avancés » selon le domaine.
+   Ils étaient déjà adaptés (les champs viennent du schéma de chaque filière),
+   mais le titre restait identique : on l'annonce désormais clairement. */
+const FT_ADV_TITRE = {
+  agriculture: 'sol & agronomie', maraichage: 'sol & agronomie', arboriculture: 'sol & agronomie',
+  agroforesterie: 'sol & strates', pepiniere: 'substrat & semis',
+  elevage: 'lot & ration', aviculture: 'bande, ponte & bâtiment', cuniculture: 'clapier & portées',
+  pisciculture: 'eau, pH & biomasse', apiculture: 'ruche, couvain & miellée'
+};
 function ftFicheHTML(k, id) {
   const sch = FILIERES[k]; if (!sch) return '';
   const rec = id ? ((state.filieres[k] || []).find(x => x.id === id) || {}) : {};
@@ -9159,7 +9238,7 @@ function ftFicheHTML(k, id) {
       ${essentiels.map(champ).join('')}
     </div>
     ${avances.length ? `<details class="ft-adv" style="margin-top:10px">
-      <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);padding:6px 0">Paramètres avancés (${avances.length})</summary>
+      <summary style="cursor:pointer;font-size:12.5px;color:var(--muted);padding:6px 0">Paramètres avancés · ${esc(FT_ADV_TITRE[k] || 'relevés métier')} (${avances.length})</summary>
       <div class="ft-fields" style="margin-top:8px">${avances.map(champ).join('')}</div>
     </details>` : ''}`;
 }
@@ -9370,20 +9449,148 @@ function ftUnitesTache(k) {
   else ACT_PARCELLE.forEach(kk => ftUnitesDe(kk).forEach(u => { if (out.indexOf(u) < 0) out.push(u); }));
   return out;
 }
-/* met à jour les listes de la feuille tâche quand le domaine change */
+/* met à jour « Unité liée » et « Paramètres avancés » quand le domaine change.
+   v2.96.0 — trois choses, et rien d'autre :
+     1. la liste des unités est reconstruite sur celles du domaine choisi,
+        avec le libellé « aucune unité » qui lui est propre (Sans bassin,
+        Sans lot, Sans rucher…) ;
+     2. la sélection repart proprement sur ce libellé ;
+     3. l'exemple d'action et les champs experts suivent le domaine. */
 function ftMajUnitesTache() {
   const k = ftCleDepuisLabel((($('#nt-dom') || {}).value));
   const sel = document.getElementById('nt-parc');
   if (sel) {
     const liste = ftUnitesTache(k);
-    const vide = (TXT_NOPLOT)();
-    sel.innerHTML = [vide].concat(liste.length ? liste : [])
+    const vide = ftVideUnite(k);
+    const choix = [vide].concat(liste);
+    sel.innerHTML = choix
       .map(x => `<option value="${esc(x)}" style="background:#0E120F">${esc(x)}</option>`).join('');
+    /* la sélection ne peut plus rester sur une unité d'un autre domaine */
+    sel.value = vide;
+    if (sel.selectedIndex < 0) sel.selectedIndex = 0;
   }
-  const desc = document.getElementById('nt-desc');
-  if (desc && !desc.value) desc.placeholder = (ACT[k] || {}).label ? 'Ex. ' + (ACT[k].label) + ' : relever le lot' : 'Ex. Épandage de 50 kg';
+  const titre = document.getElementById('nt-titre');
+  if (titre && !titre.value) titre.placeholder = ftExempleAction(k);
+  ftMajAdvTache(k);
+}
+/* reconstruit le bloc « Paramètres avancés » pour le domaine choisi.
+   Un champ déjà rempli n'est jamais perdu : la valeur saisie est reprise si
+   le même champ existe encore dans le nouveau domaine. */
+function ftMajAdvTache(k) {
+  const box = document.getElementById('nt-adv');
+  if (!box) return;
+  const bouton = document.querySelector('[onclick="addTache()"]') ||
+                 document.querySelector('[onclick="ftEnregistrerTache()"]');
+  const deja = {};
+  box.querySelectorAll('input').forEach(i => { if (i.id) deja[i.id] = i.value; });
+  /* mêmes intitulés de bloc que la feuille : le style ne change pas */
+  const rows = ftAdvTache(k).map(([lab, suffixe, icone, val, unite, mode]) => [lab, 'nt-' + suffixe, icone, val, unite, mode]);
+  const ancetre = box.closest('.adv');
+  const neuf = document.createElement('div');
+  neuf.innerHTML = advBlock('nt', 'Tâche', rows);
+  const remplacant = neuf.firstElementChild;
+  if (ancetre) {
+    /* on conserve l'état ouvert/fermé choisi par l'utilisateur */
+    if (ancetre.open) remplacant.open = true;
+    ancetre.replaceWith(remplacant);
+  } else {
+    box.replaceWith(remplacant.querySelector('.adv-body'));
+  }
+  /* restitution des valeurs saisies qui existent encore dans ce domaine */
+  Object.keys(deja).forEach(id => {
+    const el = document.getElementById(id);
+    if (el && deja[id]) el.value = deja[id];
+  });
+  void bouton;
 }
 const TXT_NOPLOT = () => (typeof TX === 'function' ? TX('rec.noplot') : 'Sans parcelle');
+
+/* ============================================================
+   v2.96.0 — MODALE « NOUVELLE TÂCHE » : 10 DOMAINES
+   ------------------------------------------------------------
+   Un seul endroit décrit, pour chaque domaine :
+     · vide   : le libellé « aucune unité » propre au domaine
+     · exemple: l'exemple d'action affiché dans « Action & échéance »
+     · adv    : les champs de « Paramètres avancés »
+   Les 5 filières végétales gardent EXACTEMENT les 4 relevés
+   agronomiques déjà en place (dose, N, micro-irrigation, hygrométrie).
+   Les 5 filières animales / aquatiques / apicoles reçoivent des
+   relevés métier facultatifs, sans toucher au reste de la modale.
+   ============================================================ */
+const NT_ADV_VEGETAL = [
+  ['Dose d’intrant', 'dose', 'bag', '120', 'kg/ha', 'decimal'],
+  ['Azote (N)', 'n', 'leaf', '46', '%', 'decimal'],
+  ['Micro-irrigation', 'mm', 'drop', '18', 'mm/j', 'decimal'],
+  ['Hygrométrie initiale', 'hygro', 'ph', '65', '%HR', 'decimal']
+];
+const NT_DOMAINES = {
+  agriculture:    { vide: 'rec.noplot', exemple: 'Ex. Irriguer la parcelle Tomate', adv: NT_ADV_VEGETAL },
+  maraichage:     { vide: 'nt.none.planche', exemple: 'Ex. Sarcler la planche 1', adv: NT_ADV_VEGETAL },
+  arboriculture:  { vide: 'nt.none.verger', exemple: 'Ex. Tailler les manguiers du verger', adv: NT_ADV_VEGETAL },
+  agroforesterie: { vide: 'rec.noplot', exemple: 'Ex. Élaguer les ligneux de la parcelle', adv: NT_ADV_VEGETAL },
+  pepiniere:      { vide: 'nt.none.lot', exemple: 'Ex. Arroser le lot de plants d’avocatier', adv: NT_ADV_VEGETAL },
+  elevage: {
+    vide: 'nt.none.lot',
+    exemple: 'Ex. Distribuer la ration du lot 2',
+    adv: [
+      ['Ration alimentaire', 'ration', 'bag', '40', 'kg/j', 'decimal'],
+      ['Abreuvement', 'abreuvement', 'drop', '120', 'L/j', 'decimal'],
+      ['Température ambiante', 'tempAmbiante', 'thermo', '28', '°C', 'decimal'],
+      ['Note sanitaire', 'noteSanitaire', 'alert', 'RAS — vaccins à jour', '', 'text']
+    ]
+  },
+  pisciculture: {
+    vide: 'nt.none.bassin',
+    exemple: 'Ex. Contrôler le pH du bassin 1',
+    adv: [
+      ['Température de l’eau', 'tempEau', 'thermo', '27', '°C', 'decimal'],
+      ['pH / oxygène dissous', 'phO2', 'ph', '7,2 · 6,5 mg/L', '', 'text'],
+      ['Ration aliment', 'rationBassin', 'bag', '8', 'kg/j', 'decimal'],
+      ['Renouvellement d’eau', 'renouvellement', 'drop', '10', '%', 'decimal']
+    ]
+  },
+  apiculture: {
+    vide: 'nt.none.rucher',
+    exemple: 'Ex. Inspecter les cadres du rucher',
+    adv: [
+      ['Cadres de couvain actifs', 'cadresCouvain', 'grid', '6', '/10', 'numeric'],
+      ['Contrôle varroa / santé', 'varroaSante', 'alert', 'Varroa faible — colonie saine', '', 'text'],
+      ['Nourrissement / miellée', 'nourrissement', 'drop', 'Sirop 1 L — miellée en cours', '', 'text']
+    ]
+  },
+  aviculture: {
+    vide: 'nt.none.bande',
+    exemple: 'Ex. Régler la ventilation du poulailler',
+    adv: [
+      ['Température bâtiment', 'tempBatiment', 'thermo', '30', '°C', 'decimal'],
+      ['Ration & eau', 'rationEau', 'drop', '0,12 kg · 0,25 L', 'L/j', 'text'],
+      ['Taux de ponte', 'ponte', 'grid', '82', '%', 'decimal'],
+      ['Pertes', 'pertes', 'alert', '1', '%', 'decimal']
+    ]
+  },
+  cuniculture: {
+    vide: 'nt.none.clapier',
+    exemple: 'Ex. Vérifier les portées du clapier',
+    adv: [
+      ['Température / ventilation', 'tempVentilation', 'thermo', '22', '°C', 'decimal'],
+      ['Granulés & fourrage', 'granules', 'bag', '150', 'g/j', 'decimal'],
+      ['Suivi portées / sevrage', 'porteesSevrage', 'grid', 'Portée du 12 — sevrage prévu', '', 'text']
+    ]
+  }
+};
+/* configuration du domaine demandé (repli : végétal) */
+function ntDomaine(k) {
+  return NT_DOMAINES[k] || NT_DOMAINES.agriculture;
+}
+/* libellé « aucune unité » propre au domaine */
+function ftVideUnite(k) {
+  const cle = ntDomaine(k).vide;
+  return (typeof TX === 'function') ? TX(cle) : 'Sans parcelle';
+}
+/* exemple d'action propre au domaine */
+function ftExempleAction(k) { return ntDomaine(k).exemple; }
+/* champs de « Paramètres avancés » propres au domaine */
+function ftAdvTache(k) { return ntDomaine(k).adv; }
 
 /* ============================================================
    v2.71.0 — Tâches & Surfaces : filtre unique + carte adaptée au secteur
@@ -9542,6 +9749,294 @@ function ftMetriqueTaches(k) {
     p4l: 'Tâches terminées', p4: pct,
     bars: L.map(r => ({ lab: r.nom || 'parcelle', val: Number(r.surface) || 0, sub: r.stade || '' })) });
 }
+/* ============================================================
+   v2.97.0 — 4 TUILES MÉTIER POUR « TÂCHES & SURFACES »
+   ------------------------------------------------------------
+   Une seule règle : chaque domaine a SES 4 mesures, avec ses unités.
+   Aucune tuile générique (« tâches terminées ») : l'avancement reste
+   dans la carte « État des tâches ». Aucun épi de blé hors végétal.
+   Toute valeur absente est affichée « — », jamais un faux 0.
+   ============================================================ */
+function ftTuilesTaches(k) {
+  const L = k ? ((state.filieres || {})[k] || []) : [];
+  const sum = (f) => L.reduce((a, r) => a + (Number(f(r)) || 0), 0);
+  const prodKg = (secs) => Math.round((state.recoltes || [])
+    .filter(r => secs.indexOf(ftSecteurDeLigne(r)) >= 0)
+    .reduce((a, r) => a + (Number(ftValeurRecolte(r).kg) || 0), 0));
+  const val = (secs) => Math.round(secs.reduce((a, kk) => a + ((ftBilanSecteurs().secteurs[kk] || {}).valeur || 0), 0));
+  const nb = (v, d) => v == null ? '—' : nbr(v, d == null ? (Number.isInteger(v) ? 0 : 1) : d);
+
+  /* ---- vue « Tous » : les deux familles séparées, jamais mélangées ---- */
+  if (!k) {
+    const VEG = ACT_PARCELLE.filter(x => !ftEstAnimal(x));
+    const actifs = ACT_PARCELLE.filter(x => ((state.filieres || {})[x] || []).length > 0);
+    const unites = ACT_PARCELLE.reduce((a, x) => a + ((state.filieres || {})[x] || []).length, 0);
+    const kg = prodKg(ACT_PARCELLE);
+    return [
+      ['grid', 'Domaines actifs', String(actifs.length) + ' <small>/ ' + ACT_PARCELLE.length + '</small>'],
+      ['layers', 'Unités totales', String(unites)],
+      ['chart', 'Production globale', nbr(kg) + ' <small>kg</small>'],
+      ['wallet', 'Valeur estimée', nbr(val(ACT_PARCELLE)) + ' <small>FCFA</small>']
+    ];
+  }
+
+  const sec = ftSection(k);
+  const tem = libelleUnites(k, L.length);
+  const W = ftEauSecteur(k);
+
+  if (k === 'agriculture') {
+    const rec = prodKg([k]);
+    const ha = sum(r => r.surface);
+    const R = rendementsReels({ domaine: k });
+    const T = totalRendement(R);
+    return [
+      ['grid', 'Parcelles actives', String(L.length)],
+      ['chart', 'Surface', nb(ha, 2) + ' <small>ha</small>'],
+      ['wheat', 'Récolte', nbr(rec) + ' <small>kg</small>'],
+      ['chart', 'Rendement', T.rendement != null ? nbr(Math.round(T.rendement)) + ' <small>kg/ha</small>' : '—']
+    ];
+  }
+  if (k === 'maraichage') {
+    const pretes = L.filter(r => Number(r.recolte) > 0).length;
+    return [
+      ['grid', 'Planches actives', String(L.length)],
+      ['chart', 'Surface', nb(sum(r => r.surface)) + ' <small>m²</small>'],
+      ['wheat', 'Récolte', nbr(prodKg([k])) + ' <small>kg</small>'],
+      ['check', 'Récoltes prêtes', String(pretes) + ' <small>/ ' + L.length + '</small>']
+    ];
+  }
+  if (k === 'arboriculture') {
+    const stades = {};
+    L.forEach(r => { const s = String(r.stade || '').trim(); if (s) stades[s] = (stades[s] || 0) + 1; });
+    const stade = Object.keys(stades).sort((a, b) => stades[b] - stades[a])[0];
+    return [
+      ['grid', 'Vergers', String(L.length)],
+      ['leaf', 'Arbres suivis', nbr(sum(r => r.pieds))],
+      ['wheat', 'Récolte', nbr(prodKg([k])) + ' <small>kg</small>'],
+      ['chart', 'Stade cultural', stade ? esc(stade) : '—']
+    ];
+  }
+  if (k === 'agroforesterie') {
+    const moyOmbre = (() => {
+      const v = L.map(r => Number(r.ombrage)).filter(x => x > 0);
+      return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
+    })();
+    return [
+      ['grid', 'Parcelles', String(L.length)],
+      ['leaf', 'Strates / Arbres', nbr(sum(r => r.arbres)) + ' <small>arbres</small>'],
+      ['drop', "Couvert d'ombrage", moyOmbre == null ? '—' : nb(moyOmbre) + ' <small>%</small>'],
+      ['wheat', 'Production', nbr(prodKg([k])) + ' <small>kg</small>']
+    ];
+  }
+  if (k === 'pepiniere') {
+    const germ = (() => {
+      const v = L.map(r => Number(r.germination)).filter(x => x > 0);
+      return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
+    })();
+    return [
+      ['grid', 'Lots / Ombrières', String(L.length)],
+      ['leaf', 'Plants en élevage', nbr(sum(r => r.plants))],
+      ['chart', 'Taux de reprise', germ == null ? '—' : nb(germ) + ' <small>%</small>'],
+      ['check', 'Prêts à planter', nbr(sum(r => r.prets))]
+    ];
+  }
+  if (k === 'elevage') {
+    return [
+      ['grid', 'Enclos / Lots', String(L.length)],
+      ['cow', 'Effectif', nbr(sum(r => r.effectif)) + ' <small>têtes</small>'],
+      ['bag', 'Ration', nb(Math.round(W.ration * 10) / 10) + ' <small>kg/j</small>'],
+      ['drop', 'Abreuvement', nbr(W.eau) + ' <small>L/j</small>']
+    ];
+  }
+  if (k === 'pisciculture') {
+    const bio = L.reduce((a, r) => a + (Number(FILIERES.pisciculture.biomasse(r)) || 0), 0);
+    const poissons = sum(r => r.effectif);
+    const temp = moyenne(L, r => r.temp);
+    const ph = moyenne(L, r => r.ph);
+    const quali = (temp == null && ph == null) ? '—'
+      : [temp == null ? null : nb(temp) + ' °C', ph == null ? null : 'pH ' + nb(ph)].filter(Boolean).join(' · ');
+    return [
+      ['grid', 'Bassins actifs', String(L.length)],
+      ['drop', "Volume d'eau", nbr(sum(r => r.volume)) + ' <small>m³</small>'],
+      ['fish', 'Biomasse / Poissons', (bio || poissons)
+        ? nbr(Math.round(bio)) + ' <small>kg</small> · ' + nbr(poissons) + ' <small>sujets</small>' : '—'],
+      ['thermo', 'Température & pH', quali]
+    ];
+  }
+  if (k === 'apiculture') {
+    const ruches = sum(r => r.ruches) || L.length;
+    const miel = Math.round(sum(r => r.recolte) * 10) / 10;
+    const dernier = L.map(r => r.visite).filter(Boolean).sort().pop();
+    const j = dernier ? joursDepuis(dernier) : null;
+    return [
+      ['grid', 'Ruchers actifs', String(L.length)],
+      ['hex', 'Ruches peuplées', nbr(ruches)],
+      ['bag', 'Miel / Hausses', miel ? nb(miel) + ' <small>kg</small>' : '—'],
+      ['calendar', 'Dernier contrôle', j == null ? '—' : (j === 0 ? 'aujourd’hui' : 'il y a ' + j + ' j')]
+    ];
+  }
+  if (k === 'aviculture') {
+    const ponte = moyenne(L, r => r.ponte);
+    const prod = prodKg([k]);
+    return [
+      ['grid', 'Poulaillers / Bandes', String(L.length)],
+      ['cow', 'Effectif', nbr(sum(r => r.effectif)) + ' <small>sujets</small>'],
+      ['chart', 'Ponte / Production', (ponte != null ? nb(ponte) + ' <small>%</small>' : '') +
+        (prod ? (ponte != null ? ' · ' : '') + nbr(prod) + ' <small>kg</small>' : '') || '—'],
+      ['drop', 'Aliment & Eau', (W.ration || W.eau)
+        ? nb(Math.round(W.ration * 10) / 10) + ' <small>kg/j</small> · ' + nbr(W.eau) + ' <small>L/j</small>' : '—']
+    ];
+  }
+  if (k === 'cuniculture') {
+    const repro = sum(r => r.reproductrices);
+    const lapeaux = sum(r => r.lapereaux);
+    return [
+      ['grid', 'Clapiers / Cages', String(L.length)],
+      ['cow', 'Effectif', nbr(repro + lapeaux) + ' <small>lapins</small>'],
+      ['layers', 'Reproducteurs / Portées', nbr(repro) + ' · ' + nbr(lapeaux)],
+      ['bag', 'Fourrage & Eau', (W.ration || W.eau)
+        ? nb(Math.round(W.ration * 10) / 10) + ' <small>kg/j</small> · ' + nbr(W.eau) + ' <small>L/j</small>' : '—']
+    ];
+  }
+  /* domaine personnalisé : mesure neutre, jamais un épi de blé */
+  const m = ftMetriqueTaches(k);
+  return [
+    ['grid', tem, String(L.length)],
+    ['chart', 'Production', nbr(prodKg([k])) + ' <small>kg</small>'],
+    ['wallet', 'Valeur', nbr(val([k])) + ' <small>FCFA</small>'],
+    ['info', 'Mesure', m && m.val ? nb(m.val) + ' <small>' + esc(m.unite) + '</small>' : '—']
+  ];
+}
+/* ============================================================
+   v2.98.0 — ANALYSES & RENDEMENTS : LECTURE PAR DOMAINE
+   ------------------------------------------------------------
+   Chaque domaine a sa propre façon de compter :
+     · entete  : les unités annoncées dans l'en-tête
+     · graph   : le titre du graphique mensuel
+     · rendement / rendementL : la tuile de rendement et son libellé
+     · tuiles  : les 3 tuiles du bas (Total 6 mois · mesure · Tendance)
+   Les filières animales, aquacoles et apicoles n'affichent JAMAIS
+   de kg/ha ni de ha : leurs unités sont des têtes, kg/m³, kg/ruche,
+   sujets, portées, ruches…
+   ============================================================ */
+const ANA_DOM = {
+  agriculture: {
+    entete: 'kg/ha · kg · ha',
+    graph: 'Récoltes par mois (kg)',
+    rendementL: 'Rendement moyen', rendementU: 'kg/ha',
+    tuiles: ['Total 6 mois', 'Rendement moyen (kg/ha)', 'Tendance'],
+    pied: 'Récoltes ÷ surface de chaque parcelle · kg/ha'
+  },
+  maraichage: {
+    entete: 'kg/m² · kg · planches',
+    graph: 'Récoltes maraîchères (kg)',
+    rendementL: 'Rendement', rendementU: 'kg/m²',
+    tuiles: ['Total 6 mois', 'Rendement (kg/m²)', 'Tendance'],
+    pied: 'Récoltes ÷ surface des planches · kg/m²'
+  },
+  arboriculture: {
+    entete: 'kg/arbre · kg · vergers',
+    graph: 'Récoltes fruitières (kg)',
+    rendementL: 'Moyenne par arbre', rendementU: 'kg/arbre',
+    tuiles: ['Total 6 mois', 'Moyenne par arbre (kg)', 'Tendance'],
+    pied: 'Récoltes ÷ nombre d’arbres suivis · kg/arbre'
+  },
+  agroforesterie: {
+    entete: 'kg · couvert % · ha',
+    graph: 'Production agroforestière (kg)',
+    rendementL: 'Couvert / Survie', rendementU: '%',
+    tuiles: ['Total 6 mois', 'Couvert / Survie (%)', 'Tendance'],
+    pied: 'Part de couvert arboré déclarée sur les parcelles'
+  },
+  pepiniere: {
+    entete: 'taux de reprise % · plants',
+    graph: 'Plants produits par mois',
+    rendementL: 'Taux de reprise', rendementU: '%',
+    tuiles: ['Plants sortis', 'Taux de reprise (%)', 'Tendance'],
+    pied: 'Plants prêts ÷ plants levés'
+  },
+  elevage: {
+    entete: 'têtes · kg/L produits · ration',
+    graph: 'Production du cheptel',
+    rendementL: 'Moyenne par lot', rendementU: 'kg',
+    tuiles: ['Total 6 mois', 'Moyenne par lot', 'Tendance'],
+    pied: 'Production ÷ nombre de lots · kg par lot'
+  },
+  pisciculture: {
+    entete: 'kg/m³ · biomasse · survie %',
+    graph: 'Biomasse & Pêches par mois (kg)',
+    rendementL: 'Rendement bassin', rendementU: 'kg/m³',
+    tuiles: ['Total 6 mois (kg)', 'Rendement bassin (kg/m³)', 'Tendance'],
+    pied: 'Biomasse ÷ volume des bassins · kg/m³'
+  },
+  apiculture: {
+    entete: 'kg/ruche · miel · ruches',
+    graph: 'Récoltes de miel par mois (kg)',
+    rendementL: 'Moyenne par ruche', rendementU: 'kg',
+    tuiles: ['Total 6 mois (kg)', 'Moyenne par ruche (kg)', 'Tendance'],
+    pied: 'Miel récolté ÷ ruches peuplées · kg/ruche'
+  },
+  aviculture: {
+    entete: 'œufs / kg · sujets · survie %',
+    graph: 'Ponte & Production avicole',
+    rendementL: 'Taux de ponte / survie', rendementU: '%',
+    tuiles: ['Total 6 mois', 'Taux de ponte / survie (%)', 'Tendance'],
+    pied: 'Ponte déclarée et survie des bandes'
+  },
+  cuniculture: {
+    entete: 'sujets / kg · portées · survie %',
+    graph: 'Production cunicole par mois',
+    rendementL: 'Sevrages / portées', rendementU: '',
+    tuiles: ['Total 6 mois', 'Sevrages / portées', 'Tendance'],
+    pied: 'Portées et sevrages enregistrés'
+  }
+};
+function anaDomaine(k) { return ANA_DOM[k] || null; }
+
+/* valeur réelle de la mesure « métier » d'un domaine (jamais inventée) */
+function anaMesure(k, ctx) {
+  const L = (ctx && ctx.lots) || ((state.filieres || {})[k] || []);
+  const sum = (f) => L.reduce((a, r) => a + (Number(f(r)) || 0), 0);
+  const moy = (f) => { const v = L.map(r => Number(f(r))).filter(x => x != null && x > 0);
+    return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null; };
+  const kg = ctx && ctx.kg != null ? ctx.kg : 0;
+  const ha = ctx && ctx.ha ? ctx.ha : 0;
+  if (k === 'agriculture') return ha > 0 ? Math.round(kg / ha) : null;
+  if (k === 'maraichage') {
+    const m2 = sum(r => r.surface);
+    return m2 > 0 ? Math.round((kg / m2) * 100) / 100 : null;
+  }
+  if (k === 'arboriculture') {
+    const arbres = sum(r => r.pieds);
+    return arbres > 0 ? Math.round((kg / arbres) * 10) / 10 : null;
+  }
+  if (k === 'agroforesterie') return moy(r => r.ombrage);
+  if (k === 'pepiniere') return moy(r => r.germination);
+  if (k === 'elevage') return L.length ? Math.round(kg / L.length) : null;
+  if (k === 'pisciculture') {
+    const vol = sum(r => r.volume);
+    const bio = L.reduce((a, r) => a + (Number(FILIERES.pisciculture.biomasse(r)) || 0), 0);
+    return vol > 0 ? Math.round((bio / vol) * 10) / 10 : null;
+  }
+  if (k === 'apiculture') {
+    const ruches = sum(r => r.ruches) || L.length;
+    const miel = sum(r => r.recolte);
+    return ruches > 0 && miel > 0 ? Math.round((miel / ruches) * 10) / 10 : null;
+  }
+  if (k === 'aviculture') return moy(r => r.ponte);
+  if (k === 'cuniculture') {
+    const lapeaux = sum(r => r.lapereaux);
+    return L.length ? nbr(lapeaux) : null;
+  }
+  return null;
+}
+
+/* icônes qui existent réellement dans le jeu d'icônes */
+function ftIconeMetier(id) {
+  const ok = ['grid', 'chart', 'wheat', 'check', 'leaf', 'drop', 'cow', 'bag', 'fish', 'thermo', 'hex', 'calendar', 'wallet', 'layers', 'info'];
+  return ok.indexOf(id) >= 0 ? id : 'grid';
+}
+
 /* effectif d'un lot, quelle que soit la filière */
 function effectifDe(k, r) {
   if (k === 'cuniculture') return (Number(r.reproductrices) || 0) + (Number(r.lapereaux) || 0);
@@ -10987,7 +11482,6 @@ const MC = {
     'common.back': 'Tilbake',
     'common.prev': 'Forrige',
     'common.next': 'Neste',
-    'ob.suivant': 'Neste', 'ob.passer': 'Hopp over', 'ob.commencer': 'Start',
     'common.start': 'Start',
     'common.search': 'Søk',
     'common.yes': 'Ja',
@@ -11461,13 +11955,20 @@ const MC = {
     'flow.hl_court': 'Frakoblet · tilgjengelig ved tilkobling',
     'flow.privacy_t': 'AgriFlow-videoer',
     'flow.privacy_d': 'AgriFlow-klipp er videoer publisert av bønder og landbrukskanaler på YouTube. De spilles av i YouTubes innebygde spiller i forbedret personvernmodus (youtube-nocookie.com), som kan sette egne målecookies. AGRICOM er ikke vert for disse videoene og endrer dem ikke.',
-    'flow.limite': 'Hele katalogen er åpen i dag. Ingenting er sperret.',
-    'flow.fin_titre': 'Du har sett alt for i dag',
-    'flow.fin_texte': 'Kom tilbake i morgen for en ny rekkefølge.',
-    'flow.fin_payer': 'Tilbake',
+    'flow.limite': 'Du har nådd dagens 500 klipp. Flyten fortsetter i morgen, eller gå Pro for ubegrenset flyt.',
+    'flow.fin_titre': 'Dagens {n} klipp er ferdige',
+    'flow.fin_texte': 'Kom tilbake i morgen for ny rekkefølge, eller gå Pro for ubegrenset flyt.',
+    'flow.fin_payer': 'Gå Pro',
     'flow.indispo': 'Denne klippet kan ikke spilles av her (video fjernet eller blokkert for denne tilkoblingen).',
     'flow.ouvrir': 'Åpne på YouTube',
     'flow.retour': 'Tilbake',
+    'nt.none.planche': 'Uten benk',
+    'nt.none.verger': 'Uten frukthage',
+    'nt.none.lot': 'Uten gruppe',
+    'nt.none.bassin': 'Uten dam',
+    'nt.none.rucher': 'Uten bigård',
+    'nt.none.bande': 'Uten flokk',
+    'nt.none.clapier': 'Uten bur',
   },
   'pt-BR': {
     'title.accueil': 'Painel',
@@ -11490,7 +11991,6 @@ const MC = {
     'common.back': 'Voltar',
     'common.prev': 'Anterior',
     'common.next': 'Próximo',
-    'ob.suivant': 'Próximo', 'ob.passer': 'Pular', 'ob.commencer': 'Começar',
     'common.start': 'Começar',
     'common.search': 'Buscar',
     'common.yes': 'Sim',
@@ -11689,7 +12189,7 @@ const MC = {
     'sam': 'sáb',
     'cal.more': 'outros no dia',
     'cal.ev_n': 'intervenções',
-    'rec.records': 'registro(s)', 'rec.records_s': 'registro',
+    'rec.records': 'registro(s)',
     'team.members': 'membros',
     'team.present_today': 'presentes hoje',
     'rec.split': 'Repartição:',
@@ -11964,13 +12464,20 @@ const MC = {
     'flow.hl_court': 'Offline · disponível ao reconectar',
     'flow.privacy_t': 'Vídeos do AgriFlow',
     'flow.privacy_d': 'Os clipes do AgriFlow são vídeos publicados por agricultores e canais agrícolas no YouTube. São reproduzidos no leitor incorporado do YouTube em modo de privacidade reforçada (youtube-nocookie.com), que pode instalar os seus próprios cookies de medição. O AGRICOM não aloja estes vídeos nem os altera.',
-    'flow.limite': 'Todo o catálogo está aberto hoje. Nada está bloqueado.',
-    'flow.fin_titre': 'Viu tudo por hoje',
-    'flow.fin_texte': 'Volte amanhã para uma nova ordem.',
-    'flow.fin_payer': 'Voltar',
+    'flow.limite': 'Você atingiu os 500 clipes do dia. O fluxo volta amanhã, ou passe para o Pro para um fluxo ilimitado.',
+    'flow.fin_titre': 'Os {n} clipes do dia terminaram',
+    'flow.fin_texte': 'Volte amanhã com uma nova ordem, ou passe para o Pro para um fluxo ilimitado.',
+    'flow.fin_payer': 'Passar para o Pro',
     'flow.indispo': 'Este clipe não pode ser reproduzido aqui (vídeo removido ou bloqueado para esta conexão).',
     'flow.ouvrir': 'Abrir no YouTube',
     'flow.retour': 'Voltar',
+    'nt.none.planche': 'Sem canteiro',
+    'nt.none.verger': 'Sem pomar',
+    'nt.none.lot': 'Sem lote',
+    'nt.none.bassin': 'Sem tanque',
+    'nt.none.rucher': 'Sem apiário',
+    'nt.none.bande': 'Sem lote avícola',
+    'nt.none.clapier': 'Sem coelheira',
   },
   'ar': {
     'title.accueil': 'لوحة القيادة',
@@ -11993,7 +12500,6 @@ const MC = {
     'common.back': 'رجوع',
     'common.prev': 'السابق',
     'common.next': 'التالي',
-    'ob.suivant': 'التالي', 'ob.passer': 'تخطي', 'ob.commencer': 'ابدأ',
     'common.start': 'ابدأ',
     'common.search': 'بحث',
     'common.yes': 'نعم',
@@ -12467,13 +12973,20 @@ const MC = {
     'flow.hl_court': 'دون اتصال · متاح عند إعادة الاتصال',
     'flow.privacy_t': 'فيديوهات AgriFlow',
     'flow.privacy_d': 'مقاطع AgriFlow هي فيديوهات ينشرها مزارعون وقنوات زراعية على يوتيوب، وتُعرض في مشغّل يوتيوب المضمّن بوضع الخصوصية المعزّزة (youtube-nocookie.com) الذي قد يضع ملفات تعريف خاصة به. لا يستضيف AGRICOM هذه الفيديوهات ولا يعدّلها.',
-    'flow.limite': 'كل الكتالوج متاح اليوم. لا شيء محظور.',
-    'flow.fin_titre': 'لقد شاهدت كل شيء اليوم',
-    'flow.fin_texte': 'عُد غداً لترتيب جديد.',
-    'flow.fin_payer': 'رجوع',
+    'flow.limite': 'لقد بلغت 500 مقطع لهذا اليوم. يعود التدفق غداً، أو انتقل إلى Pro لتدفق غير محدود.',
+    'flow.fin_titre': 'انتهت مقاطع اليوم وعددها {n}',
+    'flow.fin_texte': 'عُد غداً لترتيب جديد، أو انتقل إلى Pro لتدفق غير محدود.',
+    'flow.fin_payer': 'انتقل إلى Pro',
     'flow.indispo': 'لا يمكن تشغيل هذا المقطع هنا (الفيديو محذوف أو محجوب لهذا الاتصال).',
     'flow.ouvrir': 'افتح على يوتيوب',
     'flow.retour': 'رجوع',
+    'nt.none.planche': 'بدون حوض',
+    'nt.none.verger': 'بدون بستان',
+    'nt.none.lot': 'بدون مجموعة',
+    'nt.none.bassin': 'بدون حوض سمك',
+    'nt.none.rucher': 'بدون منحل',
+    'nt.none.bande': 'بدون فوج',
+    'nt.none.clapier': 'بدون قفص',
   },
   'zh-CN': {
     'title.accueil': '仪表盘',
@@ -12496,7 +13009,6 @@ const MC = {
     'common.back': '返回',
     'common.prev': '上一步',
     'common.next': '下一步',
-    'ob.suivant': '下一步', 'ob.passer': '跳过', 'ob.commencer': '开始',
     'common.start': '开始',
     'common.search': '搜索',
     'common.yes': '是',
@@ -12970,13 +13482,20 @@ const MC = {
     'flow.hl_court': '离线 · 联网后可用',
     'flow.privacy_t': 'AgriFlow 视频',
     'flow.privacy_d': 'AgriFlow 短片是农民和农业频道在 YouTube 上发布的视频，通过 YouTube 嵌入播放器以增强隐私模式（youtube-nocookie.com）播放，该播放器可能设置自己的统计Cookie。AGRICOM 不托管、也不修改这些视频。',
-    'flow.limite': '今日全部内容已开放，没有任何限制。',
-    'flow.fin_titre': '今天的全部内容已看完',
-    'flow.fin_texte': '明天再来会有新的顺序。',
-    'flow.fin_payer': '返回',
+    'flow.limite': '您已达到今日 500 条短片上限。明日起恢复，或升级 Pro 获得无限流。',
+    'flow.fin_titre': '今日 {n} 条短片已看完',
+    'flow.fin_texte': '明天再来换新顺序，或升级 Pro 获得无限流。',
+    'flow.fin_payer': '升级到 Pro',
     'flow.indispo': '此短片无法在此播放（视频已删除或该网络被限制）。',
     'flow.ouvrir': '在 YouTube 打开',
     'flow.retour': '返回',
+    'nt.none.planche': '无苗床',
+    'nt.none.verger': '无果园',
+    'nt.none.lot': '无批次',
+    'nt.none.bassin': '无鱼塘',
+    'nt.none.rucher': '无蜂场',
+    'nt.none.bande': '无禽群',
+    'nt.none.clapier': '无兔笼',
   },
   'hi': {
     'title.accueil': 'डैशबोर्ड',
@@ -12999,7 +13518,6 @@ const MC = {
     'common.back': 'वापस',
     'common.prev': 'पिछला',
     'common.next': 'अगला',
-    'ob.suivant': 'आगे', 'ob.passer': 'छोड़ें', 'ob.commencer': 'शुरू करें',
     'common.start': 'शुरू करें',
     'common.search': 'खोजें',
     'common.yes': 'हाँ',
@@ -13473,13 +13991,20 @@ const MC = {
     'flow.hl_court': 'ऑफ़लाइन · कनेक्ट होने पर उपलब्ध',
     'flow.privacy_t': 'AgriFlow वीडियो',
     'flow.privacy_d': 'AgriFlow क्लिप किसानों और कृषि चैनलों द्वारा YouTube पर प्रकाशित वीडियो हैं। ये YouTube के एम्बेडेड प्लेयर में बढ़ी हुई गोपनीयता मोड (youtube-nocookie.com) में चलते हैं, जो अपनी माप कुकीज़ सेट कर सकता है। AGRICOM इन वीडियो को होस्ट या बदलता नहीं है।',
-    'flow.limite': 'आज पूरा संग्रह खुला है। कुछ भी रोका नहीं गया।',
-    'flow.fin_titre': 'आज का सब कुछ देख लिया',
-    'flow.fin_texte': 'कल नए क्रम के लिए आइए।',
-    'flow.fin_payer': 'वापस',
+    'flow.limite': 'आप आज के 500 क्लिप तक पहुँच गए हैं। कल फिर शुरू होगा, या असीमित स्ट्रीम के लिए Pro लें।',
+    'flow.fin_titre': 'आज के {n} क्लिप पूरे हुए',
+    'flow.fin_texte': 'कल नए क्रम के लिए आएँ, या असीमित स्ट्रीम के लिए Pro लें।',
+    'flow.fin_payer': 'Pro लें',
     'flow.indispo': 'यह क्लिप यहाँ नहीं चल सकती (वीडियो हटाया गया या इस कनेक्शन के लिए अवरुद्ध)।',
     'flow.ouvrir': 'YouTube पर खोलें',
     'flow.retour': 'वापस',
+    'nt.none.planche': 'बिना क्यारी',
+    'nt.none.verger': 'बिना बाग',
+    'nt.none.lot': 'बिना बैच',
+    'nt.none.bassin': 'बिना तालाब',
+    'nt.none.rucher': 'बिना मधुमक्खी बाड़ा',
+    'nt.none.bande': 'बिना झुंड',
+    'nt.none.clapier': 'बिना खरगोश पिंजरा',
   },
   'pcm': {
     'title.accueil': 'Tablo',
@@ -13502,7 +14027,6 @@ const MC = {
     'common.back': 'Go bɛk',
     'common.prev': 'Bifɔ',
     'common.next': 'Nɛks',
-    'ob.suivant': 'Nɛst', 'ob.passer': 'Skip', 'ob.commencer': 'Stat',
     'common.start': 'Stat',
     'common.search': 'Luk fɔ',
     'common.yes': 'Yɛs',
@@ -13976,13 +14500,20 @@ const MC = {
     'flow.hl_court': 'Of—lain · e go dey wen yu konet',
     'flow.privacy_t': 'AgriFlow vidio',
     'flow.privacy_d': 'AgriFlow klip na vidio we fama an agri chanel dem post for YouTube. Dem dey plai insaid YouTube embed pleia wey dey protet yu privasi (youtube-nocookie.com), i fit set in own kuki dem. AGRICOM no host an no chenj dem.',
-    'flow.limite': 'Everitin dey open today. Natin block.',
-    'flow.fin_titre': 'Yu don see everyitin for today',
-    'flow.fin_texte': 'Kom bak tumoro for niu oda.',
-    'flow.fin_payer': 'Go bak',
+    'flow.limite': 'Yu don rish 500 klip for today. I go kom bak tumoro, or go Pro for no-limit.',
+    'flow.fin_titre': 'Today {n} klip don finish',
+    'flow.fin_texte': 'Kom bak tumoro for niu oda, or go Pro for no-limit.',
+    'flow.fin_payer': 'Go Pro',
     'flow.indispo': 'Dis klip no fit plai ya (dem don pul di vidio or dem blok am for dis net).',
     'flow.ouvrir': 'Open am for YouTube',
     'flow.retour': 'Go back',
+    'nt.none.planche': 'No bed',
+    'nt.none.verger': 'No orchard',
+    'nt.none.lot': 'No lot',
+    'nt.none.bassin': 'No pond',
+    'nt.none.rucher': 'No bee farm',
+    'nt.none.bande': 'No flock',
+    'nt.none.clapier': 'No rabbit house',
   },
   'sw': {
     'title.accueil': 'Dashibodi',
@@ -14005,7 +14536,6 @@ const MC = {
     'common.back': 'Rudi',
     'common.prev': 'Iliyopita',
     'common.next': 'Ijayo',
-    'ob.suivant': 'Endelea', 'ob.passer': 'Ruka', 'ob.commencer': 'Anza',
     'common.start': 'Anza',
     'common.search': 'Tafuta',
     'common.yes': 'Ndiyo',
@@ -14479,13 +15009,20 @@ const MC = {
     'flow.hl_court': 'Nje ya mtandao · inapatikana ukirudi mtandaoni',
     'flow.privacy_t': 'Video za AgriFlow',
     'flow.privacy_d': 'Klipu za AgriFlow ni video zilizochapishwa na wakulima na chaneli za kilimo kwenye YouTube. Zinachezwa kwenye kichezaji cha YouTube kilichopachikwa kwa hali ya faragha iliyoimarishwa (youtube-nocookie.com), ambacho kinaweza kuweka vidakuzi vyake vya upimaji. AGRICOM haihifadhi video hizi wala kuzibadilisha.',
-    'flow.limite': 'Katalogi yote iko wazi leo. Hakuna kizuizi.',
-    'flow.fin_titre': 'Umeona yote kwa leo',
-    'flow.fin_texte': 'Rudi kesho kwa mpangilio mpya.',
-    'flow.fin_payer': 'Rudi',
+    'flow.limite': 'Umefikia klipu 500 za leo. Mtiririko unaanza tena kesho, au nenda Pro kwa mtiririko usio na kikomo.',
+    'flow.fin_titre': 'Klipu {n} za leo zimekamilika',
+    'flow.fin_texte': 'Rudi kesho kwa mpangilio mpya, au nenda Pro kwa mtiririko usio na kikomo.',
+    'flow.fin_payer': 'Nenda Pro',
     'flow.indispo': 'Klipu hii haiwezi kuchezwa hapa (video imeondolewa au imezuiwa kwa muunganisho huu).',
     'flow.ouvrir': 'Fungua kwenye YouTube',
     'flow.retour': 'Rudi',
+    'nt.none.planche': 'Hakuna tuta',
+    'nt.none.verger': 'Hakuna bustani ya matunda',
+    'nt.none.lot': 'Hakuna kundi',
+    'nt.none.bassin': 'Hakuna bwawa',
+    'nt.none.rucher': 'Hakuna mzinga',
+    'nt.none.bande': 'Hakuna kundi la ndege',
+    'nt.none.clapier': 'Hakuna banda la sungura',
   },
   'ha': {
     'title.accueil': 'Allon baiyanai',
@@ -14508,7 +15045,6 @@ const MC = {
     'common.back': 'Koma',
     'common.prev': 'Na baya',
     'common.next': 'Na gaba',
-    'ob.suivant': 'Gaba', 'ob.passer': 'Tsallake', 'ob.commencer': 'Fara',
     'common.start': 'Fara',
     'common.search': 'Nema',
     'common.yes': 'Ee',
@@ -14982,13 +15518,20 @@ const MC = {
     'flow.hl_court': 'Ba tare da yanar gizo · zai samu idan an dawo',
     'flow.privacy_t': 'Bidiyon AgriFlow',
     'flow.privacy_d': 'Faidan AgriFlow bidiyo ne da manoma da tashoshin noma suka wallafa a YouTube. Ana kunna su a cikin na’urar YouTube da aka saka a yanayin sirri mai ƙarfi (youtube-nocookie.com), wadda za ta iya sanya nata kukis. AGRICOM ba ya ajiye waɗannan bidiyon kuma ba ya canza su.',
-    'flow.limite': 'Duk kundin yana buɗe yau. Babu wani katange.',
-    'flow.fin_titre': 'Ka ga komai na yau',
-    'flow.fin_texte': 'Ka dawo gobe don sabon tsari.',
-    'flow.fin_payer': 'Koma',
+    'flow.limite': 'Ka kai klip 500 na yau. Gudanarwa zai dawo gobe, ko ka koma Pro don gudanarwa marar iyaka.',
+    'flow.fin_titre': 'Klip {n} na yau sun ƙare',
+    'flow.fin_texte': 'Ka dawo gobe don sabon tsari, ko ka koma Pro don gudanarwa marar iyaka.',
+    'flow.fin_payer': 'Koma Pro',
     'flow.indispo': 'Ba za a iya kunna wannan faifan a nan (an cire bidiyon ko an toshe shi ga wannan hanyar).',
     'flow.ouvrir': 'Buɗe a YouTube',
     'flow.retour': 'Koma baya',
+    'nt.none.planche': 'Babu gado',
+    'nt.none.verger': 'Babu gonar itace',
+    'nt.none.lot': 'Babu rukuni',
+    'nt.none.bassin': 'Babu tafki',
+    'nt.none.rucher': 'Babu gidan kudan zuma',
+    'nt.none.bande': 'Babu garken kaji',
+    'nt.none.clapier': 'Babu gidan zomo',
   },
   'en': {
     'title.academie': 'AgriFlow',
@@ -15282,13 +15825,20 @@ const MC = {
     'flow.hl_court': 'Offline · available when back online',
     'flow.privacy_t': 'AgriFlow videos (YouTube / TikTok)',
     'flow.privacy_d': 'AgriFlow videos come from public embedded players (YouTube and, where applicable, TikTok). No third-party video is stored on your device: it plays straight from the platform in its own player (youtube-nocookie.com with enhanced privacy for YouTube), which may set its own measurement cookies. This content remains subject to YouTube\'s and TikTok\'s respective policies. No TikTok video is used today; AGRICOM neither hosts nor alters these videos.',
-    'flow.limite': 'Today’s full catalogue is open. Nothing is locked.',
-    'flow.fin_titre': 'You have seen everything for today',
-    'flow.fin_texte': 'Come back tomorrow for a fresh order.',
-    'flow.fin_payer': 'Back',
+    'flow.limite': 'You have reached the 500 clips of the day. The feed resumes tomorrow, or go Pro for an unlimited feed.',
+    'flow.fin_titre': 'That is the {n} clips for today',
+    'flow.fin_texte': 'Come back tomorrow for a fresh order, or go Pro for an unlimited feed.',
+    'flow.fin_payer': 'Go Pro',
     'flow.indispo': 'This clip cannot play here (video removed or blocked for this connection).',
     'flow.ouvrir': 'Open on YouTube',
     'flow.retour': 'Back',
+    'nt.none.planche': 'No bed',
+    'nt.none.verger': 'No orchard',
+    'nt.none.lot': 'No batch',
+    'nt.none.bassin': 'No pond',
+    'nt.none.rucher': 'No apiary',
+    'nt.none.bande': 'No flock',
+    'nt.none.clapier': 'No hutch',
   },
   'es': {
     'title.academie': 'AgriFlow',
@@ -15582,13 +16132,20 @@ const MC = {
     'flow.hl_court': 'Sin conexión · disponible al reconectar',
     'flow.privacy_t': 'Vídeos de AgriFlow',
     'flow.privacy_d': 'Los clips de AgriFlow son vídeos publicados por agricultores y canales agrícolas en YouTube. Se reproducen en el reproductor integrado de YouTube en modo de privacidad mejorada (youtube-nocookie.com), que puede instalar sus propias cookies de medición. AGRICOM no aloja estos vídeos ni los modifica.',
-    'flow.limite': 'Todo el catálogo está abierto hoy. Nada está bloqueado.',
-    'flow.fin_titre': 'Ha visto todo por hoy',
-    'flow.fin_texte': 'Vuelva mañana para un nuevo orden.',
-    'flow.fin_payer': 'Volver',
+    'flow.limite': 'Ha alcanzado los 500 clips del día. El flujo se reanuda mañana, o pase a Pro para un flujo ilimitado.',
+    'flow.fin_titre': 'Los {n} clips del día están terminados',
+    'flow.fin_texte': 'Vuelva mañana para un nuevo orden, o pase a Pro para un flujo ilimitado.',
+    'flow.fin_payer': 'Pasar a Pro',
     'flow.indispo': 'Este clip no se puede reproducir aquí (vídeo retirado o bloqueado para esta conexión).',
     'flow.ouvrir': 'Abrir en YouTube',
     'flow.retour': 'Atrás',
+    'nt.none.planche': 'Sin bancal',
+    'nt.none.verger': 'Sin huerto',
+    'nt.none.lot': 'Sin lote',
+    'nt.none.bassin': 'Sin estanque',
+    'nt.none.rucher': 'Sin colmenar',
+    'nt.none.bande': 'Sin lote avícola',
+    'nt.none.clapier': 'Sin conejera',
   },
 };
 /* francais des cles ajoutees apres coup (filet de securite : jamais une cle a l'ecran) */
@@ -15613,8 +16170,6 @@ const MC_FR = {
   'common.back': 'Retour',
   'common.prev': 'Précédent',
   'common.next': 'Suivant',
-    'ob.suivant': 'Siguiente', 'ob.passer': 'Omitir', 'ob.commencer': 'Empezar',
-    'ob.suivant': 'Next', 'ob.passer': 'Skip', 'ob.commencer': 'Start',
   'common.start': 'Commencer',
   'common.search': 'Rechercher',
   'common.yes': 'Oui',
@@ -15801,7 +16356,7 @@ const MC_FR = {
   'sam': 'sam',
   'cal.more': 'autre(s) sur la journée',
   'cal.ev_n': 'intervention(s)',
-  'rec.records': 'enregistrement(s)', 'rec.records_s': 'enregistrement',
+  'rec.records': 'enregistrement(s) · campagne 2026',
   'team.members': 'membres',
   'team.present_today': 'présents aujourd’hui',
   'rec.split': 'Répartition :',
@@ -16076,13 +16631,20 @@ const MC_FR = {
   'flow.hl_court': 'Hors ligne · disponible dès reconnexion',
   'flow.privacy_t': 'Vidéos d’AgriFlow (YouTube / TikTok)',
   'flow.privacy_d': 'Les vidéos d’AgriFlow proviennent de lecteurs embarqués publics (YouTube et, le cas échéant, TikTok). Aucune vidéo tierce n’est stockée sur votre appareil : elle est lue directement depuis la plateforme, dans son lecteur (youtube-nocookie.com, confidentialité renforcée, pour YouTube), qui peut déposer ses propres témoins de mesure. Ces contenus restent soumis aux politiques respectives de YouTube et de TikTok. Aucune vidéo TikTok n’est utilisée à ce jour ; AGRICOM n’héberge ni ne modifie ces vidéos.',
-  'flow.limite': 'Tout le catalogue du jour est ouvert. Rien n’est bloqué.',
-  'flow.fin_titre': 'Vous avez tout vu pour aujourd’hui',
-  'flow.fin_texte': 'Revenez demain : un nouvel ordre vous attend.',
-  'flow.fin_payer': 'Retour',
+  'flow.limite': 'Vous avez atteint les 500 capsules du jour. Le flux reprend demain, ou passez au Pro pour un flux illimité.',
+  'flow.fin_titre': 'Les {n} capsules du jour sont terminées',
+  'flow.fin_texte': 'Revenez demain : un nouvel ordre vous attend, ou passez au Pro pour un flux illimité.',
+  'flow.fin_payer': 'Passer au Pro',
   'flow.indispo': 'Cette capsule ne peut pas être lue ici (vidéo retirée ou bloquée pour cette connexion).',
   'flow.ouvrir': 'Ouvrir sur YouTube',
   'flow.retour': 'Retour',
+  'nt.none.planche': 'Sans planche',
+  'nt.none.verger': 'Sans verger',
+  'nt.none.lot': 'Sans lot',
+  'nt.none.bassin': 'Sans bassin',
+  'nt.none.rucher': 'Sans rucher',
+  'nt.none.bande': 'Sans bande',
+  'nt.none.clapier': 'Sans clapier',
 };
 
 </script>
@@ -16990,8 +17552,19 @@ function save() {
    · SDK chargé à la demande : sans clés configurées, aucune fausse
      connexion n'est simulée, l'écran explique quoi renseigner.
    ============================================================ */
-/* URL publique de l'application — à modifier ici et nulle part ailleurs */
-const APP_PUBLIC_URL = 'https://agricom-app.netlify.app';
+/* URL publique de l'application.
+   Elle suit désormais le domaine qui sert réellement l'app (Netlify, GitHub Pages,
+   file:// en local…). Les liens partagés ne renvoient donc plus vers un site éteint.
+   Surcharge possible : window.AGRICOM_PUBLIC_URL si un jour il faut figer une URL. */
+const APP_PUBLIC_URL = (function () {
+  try {
+    if (window.AGRICOM_PUBLIC_URL) return String(window.AGRICOM_PUBLIC_URL).replace(/\/+$/, '');
+    var o = location.origin;
+    if (!o || o === 'null' || /^file:/.test(location.protocol)) return 'https://agricom-app.netlify.app';
+    /* index.html est servi à la racine du site dans tous les déploiements actuels */
+    return o + location.pathname.replace(/[^/]*$/, '').replace(/\/+$/, '');
+  } catch (e) { return 'https://agricom-app.netlify.app'; }
+})();
 
 /* Projet Firebase agricom-5e781 : plan gratuit, Realtime Database
    uniquement (aucun Storage, aucune fonction cloud, aucun plan Blaze).
@@ -17008,7 +17581,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v2.95.0 · navbar corrigée';
+const BUILD = 'v2.98.0 · analyses par domaine + navbar verre';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -19398,6 +19971,10 @@ const I18N = {
     'ana.price_src2': 'Un prix saisi sur une récolte remplace le cours de référence pour cette récolte.',
     'rec.new': 'Nouvelle récolte', 'rec.new_sub': 'Quantité récoltée et prix réellement obtenu.',
     'rec.culture': 'Culture', 'rec.plot': 'Parcelle', 'rec.noplot': 'Sans parcelle',
+    'nt.none.planche': 'Sans planche', 'nt.none.verger': 'Sans verger',
+    'nt.none.lot': 'Sans lot', 'nt.none.bassin': 'Sans bassin',
+    'nt.none.rucher': 'Sans rucher', 'nt.none.bande': 'Sans bande',
+    'nt.none.clapier': 'Sans clapier',
     'rec.qty': 'Quantité', 'rec.price': 'Prix de vente', 'rec.date': 'Date',
     'rec.price_note': 'Le prix est facultatif : laissez vide pour utiliser le cours de référence, qui sera alors affiché comme tel.',
     'rec.save': 'Enregistrer la récolte', 'rec.saving': 'Enregistrement…',
@@ -19699,6 +20276,10 @@ const I18N = {
     'ana.price_src2': 'A price entered on a harvest replaces the reference price for that harvest.',
     'rec.new': 'New harvest', 'rec.new_sub': 'Harvested quantity and price actually obtained.',
     'rec.culture': 'Crop', 'rec.plot': 'Plot', 'rec.noplot': 'No plot',
+    'nt.none.planche': 'No bed', 'nt.none.verger': 'No orchard',
+    'nt.none.lot': 'No batch', 'nt.none.bassin': 'No pond',
+    'nt.none.rucher': 'No apiary', 'nt.none.bande': 'No flock',
+    'nt.none.clapier': 'No hutch',
     'rec.qty': 'Quantity', 'rec.price': 'Selling price', 'rec.date': 'Date',
     'rec.price_note': 'Price is optional: leave empty to use the reference price, which will then be shown as such.',
     'rec.save': 'Save harvest', 'rec.saving': 'Saving…',
@@ -19999,6 +20580,10 @@ const I18N = {
     'ana.price_src2': 'Un precio introducido en una cosecha sustituye al de referencia para esa cosecha.',
     'rec.new': 'Nueva cosecha', 'rec.new_sub': 'Cantidad cosechada y precio realmente obtenido.',
     'rec.culture': 'Cultivo', 'rec.plot': 'Parcela', 'rec.noplot': 'Sin parcela',
+    'nt.none.planche': 'Sin bancal', 'nt.none.verger': 'Sin huerto',
+    'nt.none.lot': 'Sin lote', 'nt.none.bassin': 'Sin estanque',
+    'nt.none.rucher': 'Sin colmenar', 'nt.none.bande': 'Sin lote avícola',
+    'nt.none.clapier': 'Sin conejera',
     'rec.qty': 'Cantidad', 'rec.price': 'Precio de venta', 'rec.date': 'Fecha',
     'rec.price_note': 'El precio es opcional: déjelo vacío para usar el precio de referencia, que se mostrará como tal.',
     'rec.save': 'Guardar la cosecha', 'rec.saving': 'Guardando…',
@@ -21496,6 +22081,8 @@ async function authSubmit(mode, id) {
 function paintDomaineAlerte() {
   const box = $('#domaine-alerte'), txt = $('#domaine-alerte-txt');
   if (!box || !txt) return;
+  /* tant que la vérification n'a pas abouti, on ne masque pas : elle arrive juste après le rendu */
+  if (typeof fbDomaineEtat === 'undefined' || fbDomaineEtat === 'inconnu') { box.style.display = 'none'; return; }
   if (fbDomaineEtat !== 'ko') { box.style.display = 'none'; return; }
   txt.textContent = 'Ajoutez « ' + location.hostname + ' » dans Firebase → Authentication → ' +
     'Settings → Authorized domains, puis rechargez la page. En attendant, l’espace démo reste accessible.';
@@ -22502,7 +23089,13 @@ function shellHTML() {
     </div>
   </div></div>
   <nav class="nav" aria-label="Navigation mobile">
-    <span class="nav-bg" aria-hidden="true"></span>
+    <span class="nav-bg" aria-hidden="true">
+      <span class="nav-bg-l"></span>
+      <svg class="nav-bg-c" width="88" height="64" viewBox="0 0 88 64" aria-hidden="true" focusable="false">
+        <path d="M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z" fill="rgba(16,30,22,0.72)"/>
+      </svg>
+      <span class="nav-bg-r"></span>
+    </span>
     <span class="nav-cradle" aria-hidden="true"><span class="nav-circle"></span></span>
     <button data-tab="accueil" onclick="go('accueil')" aria-label="Accueil" aria-current="page">${ic('home')}</button>
     <button data-tab="culture" onclick="go('taches')" aria-label="Cultures et tâches">${ic('leaf')}</button>
@@ -22616,23 +23209,50 @@ function popSideIcon(link) {
   void link.offsetWidth;
   link.classList.add('icon-pop');
 }
-/* v2.93.0 — pilule mobile : glissement horizontal sous les 5 icônes */
+/* v2.96.1 — berceau concave SVG exact (88 × 64).
+   Géométrie imposée, aucune distorsion possible : la pièce centrale est un SVG
+   fixe, seules les largeurs des deux blocs #0c1610 varient.
+     · bloc gauche  : width = notchX − 44
+     · pièce SV      : 88 px, fixe
+     · bloc droit   : le reste (flexible)
+   Le cercle 46 px est posé à left = notchX − 23, top = −16 px.
+   Icônes, routes, clics et responsive : inchangés. */
 function moveNavPill() {
   const bar = $('.nav'), cradle = $('.nav-cradle');
   if (!bar || !cradle) return;
   const on = $('.nav button.on', bar);
-  if (!on) { cradle.style.opacity = '0'; return; }
-  /* mesure demandée : offsetLeft / offsetWidth du bouton actif */
-  const largeur = cradle.offsetWidth;                       /* 58 px : berceau */
-  const centre = on.offsetLeft + on.offsetWidth / 2;
+  const bgL = $('.nav-bg-l', bar);
+  if (!on) { cradle.style.opacity = '0'; if (bgL) bgL.style.width = 'calc(50% - 44px)'; return; }
+  /* v2.97.0 — la barre est centrée et possède un padding : on mesure le centre du
+     bouton PAR RAPPORT à la barre (rectangles), et non par rapport à l'écran. */
+  const rb = bar.getBoundingClientRect(), ro = on.getBoundingClientRect();
+  const notchX = (ro.left - rb.left) + ro.width / 2;
   cradle.style.opacity = '1';
-  /* --notch-x doit être la distance depuis le bord gauche VISIBLE de la barre :
-     offsetLeft est mesuré depuis l'intérieur du padding, donc on publie les deux */
-  const padGauche = bar.clientLeft || 0;
-  bar.style.setProperty('--notch-x', (centre + padGauche) + 'px');
-  cradle.style.transform = 'translateX(' + Math.round(centre - largeur / 2) + 'px)';
-  /* le masque de la barre se creuse exactement sous le cercle */
-  bar.style.setProperty('--notch-x', centre + 'px');
+  if (bgL) bgL.style.width = Math.max(0, notchX - 44) + 'px';
+  /* premier onglet sur petit écran : notchX − 44 < 0. Le bloc gauche est écrêté à 0,
+     mais le SVG doit rester centré sur le creux — il glisse donc de l'écart négatif. */
+  const bgC = $('.nav-bg-c', bar);
+  if (bgC) bgC.style.marginLeft = Math.min(0, notchX - 44) + 'px';
+  bar.style.setProperty('--notch-x', notchX + 'px');
+  /* cercle : décalage horizontal exact, la transition CSS fait le glissement */
+  /* le berceau (46 px) se déplace dans la barre ; le cercle reste centré dedans */
+  cradle.style.left = (notchX - 23) + 'px';
+  cradle.style.transform = 'none';
+  /* offsetLeft/offsetWidth sont arrondis au pixel par le navigateur ; l'icône, elle,
+     est centrée sur la position réelle (sous-pixel). On publie l'écart pour que
+     l'icône reste au centre exact du cercle, quelle que soit la largeur. */
+  try {
+    /* écart entre le centre arrondi au pixel (offset*) et le centre réel (rectangles),
+       exprimés DANS LE MÊME repère : celui de la barre. */
+    /* écart réel entre le centre du cercle et le centre de l'icône, mesuré au
+       sous-pixel sur les rectangles : c'est exactement ce qu'il faut corriger. */
+    const rr = on.querySelector('svg');
+    if (rr) {
+      const ri = rr.getBoundingClientRect();
+      const centreIcone = (ri.left - rb.left) + ri.width / 2;
+      bar.style.setProperty('--nt-ic-dx', (notchX - centreIcone) + 'px');
+    }
+  } catch (e) {}
 }
 
 /* v2.95.0 — le creux est recalculé à chaque changement de largeur (ResizeObserver) */
@@ -23022,7 +23642,12 @@ function hdrStatus(route) {
     } catch (e) {}
   }
   if (route === 'analyses') {
+    /* v2.98.0 — le sous-titre suit le domaine : plus de « kg/ha » ni « ha »
+       dès qu'on quitte les cinq filières végétales. */
     try {
+      const k = (typeof secteurAna === 'function') ? secteurAna() : null;
+      const AD = (typeof anaDomaine === 'function') ? anaDomaine(k) : null;
+      if (AD && AD.entete) return AD.entete;
       const T = totalRendement(rendementsReels());
       if (T.rendement != null) return nbr(Math.round(T.rendement)) + ' kg/ha · ' + nbr(T.kg) + ' kg · ' + nbr(T.ha, 1) + ' ha';
     } catch (e) {}
@@ -23880,7 +24505,9 @@ function viewParcelles() {
   <div class="grid g-2">
     ${list.map(p => `<div class="stag">${parcelleCard(p)}${tachesDeParcelleHTML(p)}</div>`).join('')}
   </div>` : ''}
-  <button class="glass-btn stag" style="margin-top:14px;height:48px;font-size:13px" onclick="openSheetParcelle()">${ic('plus')} ${TX('plots.add')}</button>
+  ${/* v2.97.0 — le bouton « + Ajouter … » du haut (adapté au domaine) suffit :
+       le bouton « + Ajouter une parcelle » du bas est supprimé (doublon, et libellé
+       faux sur Apiculture ou Pisciculture). */''}
   <div class="card stag" style="margin-top:16px">
     <h2 class="card-title" style="margin-bottom:10px">${TX('plots.summary')}</h2>
     ${(() => {
@@ -23986,10 +24613,13 @@ function viewTaches() {
     })()}
     ${MT.bars && MT.bars.length ? `<div class="ana-bars" data-accent="${esc(ftAccentActif('taches'))}" style="margin-top:10px">${barresDetail(MT.bars, { mini: true, moy: false, acc: ftAccentActif('taches'), fmt: v2 => nbr(v2, Number.isInteger(v2) ? 0 : 1) })}</div>` : ''}
     <div class="stat-tiles tk-tiles" style="margin-top:12px">
-      ${tile('grid', MT.countL || TX('plots.count'), MT.count)}
-      ${tile(sectT === 'elevage' ? 'drop' : 'chart', MT.p2l, MT.p2)}
-      ${tile('wheat', MT.p3l, MT.p3)}
-      ${tile('check', TX('tasks.done_pct'), (ST.pct || 0) + ' %')}
+      ${(() => {
+        /* v2.97.0 — 4 tuiles métier propres au domaine (ou à « Tous »).
+           Plus de tuile « tâches terminées » ici : l'avancement est déjà
+           dans la carte « État des tâches ». Plus d'épi de blé hors végétal. */
+        const T = ftTuilesTaches(sectT);
+        return T.map(([icone, lab, val]) => tile(ftIconeMetier(icone), lab, val)).join('');
+      })()}
     </div>
     ${(sectT && ftEstAnimal(sectT)) || state.catTaches === 'animal' ? '' :
       `<p class="ana-note">${ic('info', 'i12')} ${TX('tasks.surface_note')}</p>`}
@@ -24013,55 +24643,116 @@ function viewTaches() {
       : TX('tasks.none')}</p>
   </section>
 
-  <!-- ===== Carte 3 : consommation d'eau + tâches par unité ===== -->
+  ${(() => { /* la fonction pluie() est utilisée par la carte 3 en mode « Tous » */
+    if (typeof window.__pluieCarte !== 'function') {
+      window.__pluieCarte = function () {
+        const w = (typeof wxCurrent === 'function') ? (wxCurrent() || {}) : {};
+        const mm = w.pluie == null ? null : Number(w.pluie);
+        if (mm == null) return `<p class="ana-note">${ic('info', 'i12')} Pluie : aucune mesure disponible pour ce lieu.</p>`;
+        return `<div class="ana-big" style="margin-top:10px">${nbr(mm, 1)}<small> mm</small></div>
+          <div class="chart-foot" style="margin-top:2px">Pluie relevée sur le lieu suivi</div>`;
+      };
+    }
+    return '';
+  })()}
+  <!-- ===== Carte 3 : mesure métier de l'eau / du rucher + tâches par unité ===== -->
   <section class="card stag ana-card" style="margin-top:14px">
     <div class="ana-head">
-      <div><h2 class="card-title">${TX('tasks.water')}</h2>
-        <p class="tiny muted" style="margin:4px 0 0">${sectT ? esc(ACT[sectT].label) : TX('tasks.rain7')}</p></div>
+      <div><h2 class="card-title">${esc((() => {
+        /* v2.97.0 — le titre de la carte suit le domaine : plus de
+           « Consommation d'eau · 0 L/j » sur une ruche. */
+        if (sectT === 'apiculture') return 'Activité du rucher';
+        if (sectT === 'pisciculture') return 'Qualité & Volume d’eau';
+        if (sectT === 'agroforesterie') return 'Couvert & Strates';
+        if (sectT === 'elevage' || sectT === 'aviculture' || sectT === 'cuniculture') return 'Abreuvement & Ration';
+        return 'Irrigation & Eau';
+      })())}</h2>
+        <p class="tiny muted" style="margin:4px 0 0">${sectT ? esc(ACT[sectT].label) : state.catTaches
+          ? (state.catTaches === 'animal' ? TX('rec.animal') : TX('rec.veg')) : 'Toutes unités · eau et couvert'}</p></div>
       ${badgeSrc('calcule')}
     </div>
     ${(() => {
-      /* v2.74.0 — l'eau affichée est TOUJOURS celle des unités filtrées.
-         Animal (élevage, aviculture, cuniculture) → L/j ; pisciculture → m³ + O₂/pH ;
-         végétal → pluie prévue (mm) ; « Tous » → les deux familles séparément. */
-      const animalActif = sectT ? ftEstAnimal(sectT) : state.catTaches === 'animal';
-      const W = ftEauSecteur(sectT, sectT ? null : (state.catTaches || null));
-      const E = eauBilan(7);
-      const pluieOK = !!(E && E.ok && E.reelle);
-      const pluie = (sous) => pluieOK
-        ? `<div class="ana-big" style="margin-top:10px">${nbr(E.pluieTot, 1)}<small> mm</small></div>
-           ${barresDetail(E.serie.map((d, i) => ({ lab: jourCourt(i), val: Math.round(d.pluie * 10) / 10,
-              tip: joFR(d.date) + ' : ' + nbr(d.pluie, 1) + ' mm' })), { mini: true, fmt: v2 => nbr(v2, 1), moy: false })}
-           <div class="chart-foot">${ic('water')} ${TX('tasks.need7')} ${nbr(BESOIN_MM_JOUR * 7, 0)} mm</div>`
-        : `<div class="ana-vide sm">${ic('cloud')}<strong>${TX('ana.offline')}</strong><span>${TX('surface.no_rain')}</span></div>`;
+      const W = ftEauSecteur(sectT);
+      const L = sectT ? ((state.filieres || {})[sectT] || []) : [];
+      const somme = (f) => L.reduce((a, r) => a + (Number(f(r)) || 0), 0);
+      const moy = (f) => { const v = L.map(r => Number(f(r))).filter(x => x > 0);
+        return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null; };
 
-      if (sectT === 'pisciculture') {
-        return `<div class="ana-big" style="margin-top:10px">${nbr(W.volume)}<small> m³</small></div>
+      /* ---- 1. apiculture : activité du rucher, jamais d'eau ---- */
+      if (sectT === 'apiculture') {
+        const ruches = somme(r => r.ruches) || L.length;
+        const miel = Math.round(somme(r => r.recolte) * 10) / 10;
+        const cadres = moy(r => r.cadres);
+        const dernier = L.map(r => r.visite).filter(Boolean).sort().pop();
+        const j = dernier ? joursDepuis(dernier) : null;
+        if (!L.length) return `<div class="ana-vide sm">${ic('hex')}<strong>Aucun rucher enregistré</strong>
+          <span>Créez un rucher dans Cultures & Parcelles pour suivre son activité.</span></div>`;
+        return `<div class="ana-big" style="margin-top:10px">${nbr(ruches)}<small> ruches</small></div>
+          <div class="chart-foot" style="margin-top:2px">Ruches peuplées des ruchers suivis</div>
           <div class="ana-duo" style="margin-top:8px">
-            <div><span>O₂</span><strong>${W.o2 == null ? '—' : nbr(W.o2, 1)} <em>mg/L</em></strong></div>
-            <div><span>pH</span><strong>${W.ph == null ? '—' : nbr(W.ph, 1)}</strong></div>
-            <div><span>Température</span><strong>${W.temp == null ? '—' : nbr(W.temp, 1)} <em>°C</em></strong></div>
+            <div><span>Cadres de couvain</span><strong>${cadres == null ? '—' : nbr(cadres)} <em>/10</em></strong></div>
+            <div><span>Miel estimé</span><strong>${miel ? nbr(miel) : '—'} <em>kg</em></strong></div>
           </div>
-          <div class="chart-foot">${ic('drop')} Renouvellement 5 %/j : ${nbr(W.eau)} L/j</div>`;
+          <div class="chart-foot" style="margin-top:8px">${ic('calendar')} Dernier contrôle sanitaire : ${j == null ? '—' : (j === 0 ? 'aujourd’hui' : 'il y a ' + j + ' j')}</div>`;
       }
-      if (animalActif) {
+
+      /* ---- 2. pisciculture : qualité & volume d'eau ---- */
+      if (sectT === 'pisciculture') {
+        const vol = somme(r => r.volume);
+        const temp = moy(r => r.temp), ph = moy(r => r.ph), o2 = moy(r => r.o2);
+        if (!L.length) return `<div class="ana-vide sm">${ic('fish')}<strong>Aucun bassin enregistré</strong>
+          <span>Créez un bassin pour suivre son volume et sa qualité d’eau.</span></div>`;
+        return `<div class="ana-big" style="margin-top:10px">${nbr(vol)}<small> m³</small></div>
+          <div class="chart-foot" style="margin-top:2px">Volume total des bassins · renouvellement 5 %/j : ${nbr(W.eau)} L/j</div>
+          <div class="ana-duo" style="margin-top:8px">
+            <div><span>Température</span><strong>${temp == null ? '—' : nbr(temp) + ' <em>°C</em>'}</strong></div>
+            <div><span>pH</span><strong>${ph == null ? '—' : nbr(ph)}</strong></div>
+          </div>
+          <div class="chart-foot" style="margin-top:8px">${ic('drop')} Oxygène dissous : ${o2 == null ? '—' : nbr(o2) + ' mg/L'}</div>`;
+      }
+
+      /* ---- 3. agroforesterie : couvert & strates (jamais une eau à 0) ---- */
+      if (sectT === 'agroforesterie') {
+        const arbres = somme(r => r.arbres);
+        const ombre = moy(r => r.ombrage);
+        if (!L.length) return `<div class="ana-vide sm">${ic('leaf')}<strong>Aucune parcelle agroforestière</strong>
+          <span>Créez une parcelle pour suivre son couvert et ses strates.</span></div>`;
+        return `<div class="ana-big" style="margin-top:10px">${ombre == null ? '—' : nbr(ombre)}<small> % ombrage</small></div>
+          <div class="chart-foot" style="margin-top:2px">Couvert moyen des parcelles agroforestières</div>
+          <div class="ana-duo" style="margin-top:8px">
+            <div><span>Densité ligneuse</span><strong>${nbr(arbres)} <em>arbres/ha</em></strong></div>
+            <div><span>Parcelles</span><strong>${L.length}</strong></div>
+          </div>
+          ${W.eau ? `<div class="chart-foot" style="margin-top:8px">${ic('drop')} Arrosage déclaré : ${nbr(W.eau)} L/j</div>` : ''}`;
+      }
+
+      /* ---- 4. élevage / aviculture / cuniculture : abreuvement & ration ---- */
+      if (sectT === 'elevage' || sectT === 'aviculture' || sectT === 'cuniculture') {
         if (!W.eau && !W.ration) {
-          return `<div class="ana-vide sm">${ic('drop')}<strong>0 L/j</strong><span>${sectT === 'apiculture'
-            ? 'Les ruches ne sont pas abreuvées : aucune eau à sommer.'
-            : 'Aucun besoin d’eau saisi sur les lots filtrés.'}</span></div>`;
+          return `<div class="ana-vide sm">${ic('drop')}<strong>Aucune ration saisie</strong>
+            <span>Renseignez la ration et l’abreuvement des lots pour les suivre ici.</span></div>`;
         }
         return `<div class="ana-big" style="margin-top:10px">${nbr(W.eau)}<small> L/j</small></div>
-          <div class="chart-foot" style="margin-top:2px">Abreuvement journalier des lots animaux${sectT ? ' · ' + esc(ACT[sectT].label) : ''}</div>
+          <div class="chart-foot" style="margin-top:2px">Abreuvement journalier · ${esc(ACT[sectT].label)}</div>
           <div class="ana-duo" style="margin-top:8px">
             <div><span>Ration</span><strong>${nbr(W.ration, 1)} <em>kg/j</em></strong></div>
-            <div><span>Lots suivis</span><strong>${sectT ? ((state.filieres || {})[sectT] || []).length : ACT_PARCELLE.filter(ftEstAnimal).reduce((a, kk) => a + ((state.filieres || {})[kk] || []).length, 0)}</strong></div>
+            <div><span>Lots suivis</span><strong>${L.length}</strong></div>
           </div>`;
       }
-      if (sectT) return pluie();
-      if (state.catTaches === 'vegetal') return pluie();
-      /* « Tous » : les deux familles, jamais l'un à la place de l'autre */
+
+      /* ---- 5. les 5 filières végétales : irrigation seulement si réelle ---- */
+      if (sectT && !ftEstAnimal(sectT)) {
+        if (!W.eau) {
+          return `<div class="ana-vide sm">${ic('drop')}<strong>Aucune irrigation déclarée</strong>
+            <span>Renseignez une fertigation ou un arrosage sur vos unités : le besoin apparaîtra ici.</span></div>`;
+        }
+        return `<div class="ana-big" style="margin-top:10px">${nbr(W.eau)}<small> L/j</small></div>
+          <div class="chart-foot" style="margin-top:2px">Irrigation déclarée · ${esc(ACT[sectT].label)}</div>`;
+      }
+
+      /* ---- 6. « Tous » : pluie + les deux familles, jamais l'une à la place de l'autre ---- */
       const wa = ftEauSecteur(null, 'animal');
-      return `${pluie()}
+      return `${window.__pluieCarte()}
         <div class="ana-duo" style="margin-top:10px">
           <div><span>Eau des lots animaux</span><strong>${nbr(wa.eau)} <em>L/j</em></strong></div>
           <div><span>Ration</span><strong>${nbr(wa.ration, 1)} <em>kg/j</em></strong></div>
@@ -24095,8 +24786,8 @@ function viewTaches() {
     const proche = V.filter(e => vetoStatut(e).code === 'proche').length;
     return `<section class="card stag ana-card" style="margin-top:14px">
       <div class="ana-head">
-        <div><h2 class="card-title">Carnet Vétérinaire</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${esc(ACT[sectT].label)} · registre sanitaire</p></div>
+        <div><h2 class="card-title">${sectT === 'apiculture' ? 'Carnet Apicole / Sanitaire' : 'Carnet Vétérinaire'}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${esc(ACT[sectT].label)} · ${sectT === 'apiculture' ? 'varroa · visites · nourrissement' : 'registre sanitaire'}</p></div>
         ${badgeSrc(V.length ? 'saisi' : 'absent')}
       </div>
       <div class="veto-synth">
@@ -24117,10 +24808,16 @@ function viewTaches() {
     const F = (typeof ftFicheSecteur === 'function') ? ftFicheSecteur(sectT) : null;
     if (!F) return '';
     const vide = F.vide ? `<p class="ana-note" style="margin-top:8px">${ic('info', 'i12')} ${TX('tasks.none')}</p>` : '';
+    /* v2.97.0 — le suivi sanitaire porte son vrai nom selon la famille */
+    const titreSan = sectT === 'apiculture' ? 'Carnet Apicole / Sanitaire'
+      : ftEstAnimal(sectT) ? 'Carnet Vétérinaire' : 'Suivi Phytosanitaire';
+    const sousSan = sectT === 'apiculture' ? 'varroa · visites · nourrissement'
+      : ftEstAnimal(sectT) ? 'registre sanitaire' : 'traitements · observations · rappels';
+    const iconeSan = ftEstAnimal(sectT) ? 'health' : 'leaf';
     return `<section class="card stag ana-card ft-outil" style="margin-top:14px">
       <div class="ana-head">
-        <div><h2 class="card-title">${esc(F.titre)}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${esc(F.sous)}</p></div>
+        <div><h2 class="card-title">${ic(iconeSan, 'i15')} ${esc(titreSan)}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${esc(ACT[sectT].label)} · ${esc(sousSan)}</p></div>
         ${F.alerte ? `<span class="badge amber" style="height:22px;font-size:10.5px">${esc(F.alerte)}</span>` : badgeSrc(F.jauges.some(j => j.val != null) || F.lignes.length ? 'saisi' : 'absent')}
       </div>
       ${vide}
@@ -24164,6 +24861,8 @@ function viewAnalyses() {
   /* v2.75.0 — la page suit un filtre unique (`Analyses` a le sien) :
      Tous / Végétal / Animal + les 10 domaines. Aucune donnée inventée. */
   const sectA = secteurAna();
+  /* v2.98.0 — lecture par domaine : en-tête, graphique, tuiles, pied de carte */
+  const AD = (typeof anaDomaine === 'function') ? anaDomaine(sectA) : null;
   const catA = sectA ? (ftEstAnimal(sectA) ? 'animal' : 'vegetal') : (state.catAna || null);
   const acc = ftAccentActif('ana');
   const dansFiltre = (r) => {
@@ -24194,7 +24893,7 @@ function viewAnalyses() {
   const pts = M.slots.map(s => ({ y: s.kg, lab: moisFR(s.m),
     tip: moisFR(s.m) + ' ' + s.y + ' : ' + nbr(s.kg) + ' kg' + (s.n ? ' · ' + s.n + ' ' + TX('rec.records') : '') }));
   const courbe = aucunKg ? '' : courbeSVG(pts, { seed: 'recoltes', h: 138,
-    label: animalSeul ? 'Production animale par mois' : 'Récoltes par mois', fmt: v => nbr(v) + ' kg', acc });
+    label: AD ? AD.graph : animalSeul ? 'Production animale par mois' : 'Récoltes par mois', fmt: v => nbr(v) + ' kg', acc });
 
   /* ---------- 3. barres : rendement par parcelle (VÉGÉTAL uniquement) ---------- */
   const barres = barresDetail(R.lignes.filter(l => l.rendement != null).map(l => ({
@@ -24287,8 +24986,9 @@ function viewAnalyses() {
     <section class="card col-7 stag ana-card">
       <div class="ana-head">
         <div>
-          <h2 class="card-title">${animalSeul ? 'Production animale' : TX('ana.trend')}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${sectA ? esc(ACT[sectA].label) : catA === 'animal' ? TX('rec.animal') : catA === 'vegetal' ? TX('rec.veg') : TX('ana.trend_d')}</p>
+          <h2 class="card-title">${AD ? esc(AD.graph) : animalSeul ? 'Production animale' : TX('ana.trend')}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(ACT[sectA].label) + ' · ' + esc(AD.entete)
+            : sectA ? esc(ACT[sectA].label) : catA === 'animal' ? TX('rec.animal') : catA === 'vegetal' ? TX('rec.veg') : TX('ana.trend_d')}</p>
         </div>
         ${srcCalc}
       </div>
@@ -24309,8 +25009,9 @@ function viewAnalyses() {
     <section class="card col-5 stag ana-card">
       <div class="ana-head">
         <div>
-          <h2 class="card-title">${animalSeul ? 'Production par unité' : TX('ana.byplot')}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${animalSeul ? 'Aucun kg/ha : les animaux ne sont pas des surfaces' : TX('ana.byplot_d')}</p>
+          <h2 class="card-title">${AD ? 'Production par ' + (AD.pied.indexOf('bassin') >= 0 ? 'bassin' : AD.pied.indexOf('ruche') >= 0 ? 'rucher' : AD.pied.indexOf('arbre') >= 0 ? 'verger' : animalSeul ? 'lot' : 'planche')
+            : animalSeul ? 'Production par unité' : TX('ana.byplot')}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(AD.pied) : animalSeul ? 'Aucun kg/ha : les animaux ne sont pas des surfaces' : TX('ana.byplot_d')}</p>
         </div>
         ${srcCalc}
       </div>
@@ -24325,12 +25026,23 @@ function viewAnalyses() {
           <button class="btn-lime" style="height:36px;font-size:12.5px;margin-top:10px" onclick="rendementAide()">${TX('ana.why')}</button></div>`)}
     </section>
 
-    <!-- ===== Chiffres clés (mêmes chiffres que la tendance) ===== -->
+    <!-- ===== Chiffres clés : 3 tuiles métier par domaine, 4 en vue « Tous » ===== -->
     <section class="col-12 stag">
       <div class="stat-tiles kpi-lime">
-        ${tuileRend}${tuileProd}${tuileSurf}${tuileVal}
+        ${AD ? (() => {
+          /* v2.98.0 — chaque domaine affiche SES mesures : jamais de kg/ha ni de ha
+             sur une filière animale, aquacole ou apicole. */
+          const mesure = anaMesure(sectA, { kg: prodFiltre, ha: haFiltre, lots: (state.filieres || {})[sectA] || [] });
+          const t1 = AD.tuiles[0] === 'Plants sortis'
+            ? tile('leaf', AD.tuiles[0], nbr((state.filieres || {}).pepiniere ? ((state.filieres || {}).pepiniere || []).reduce((a, r) => a + (Number(r.prets) || 0), 0) : 0))
+            : tile('chart', AD.tuiles[0], nbr(animalSeul && qteAnimale.n && !qteAnimale.kg ? qteAnimale.n : total6) + ' <small>' + esc(prodUnite) + '</small>');
+          const t2 = tile(AD.rendementU === '%' ? 'check' : 'chart', AD.tuiles[1],
+            (mesure == null ? '—' : nbr(mesure, Number.isInteger(mesure) ? 0 : 1)) + (AD.rendementU ? ' <small>' + esc(AD.rendementU) + '</small>' : ''));
+          const t3 = tile('spark', AD.tuiles[2], C ? (C.pct > 0 ? '+' : '') + C.pct + ' <small>%</small>' : '—');
+          return t1 + t2 + t3;
+        })() : `${tuileRend}${tuileProd}${tuileSurf}${tuileVal}`}
       </div>
-      <p class="ana-note" style="margin:8px 2px 0">${ic('info', 'i12')} ${TX('ana.tiles_note')}</p>
+      <p class="ana-note" style="margin:8px 2px 0">${ic('info', 'i12')} ${AD ? esc(AD.pied) : TX('ana.tiles_note')}</p>
     </section>
 
     <!-- ===== Végétal vs Animal, pleine largeur ===== -->
@@ -27455,24 +28167,35 @@ function openSheetTache(tache) {
     <div><label for="nt-parc">Unité liée</label>
       ${field('nt-parc', 'grid', '', { select: (() => {
         const u = (typeof ftUnitesTache === 'function') ? ftUnitesTache(dom0) : (state.parcelles || []).map(x => x.nom);
-        const base = [TX('rec.noplot')].concat(u);
+        /* v2.96.0 — le libellé « aucune unité » suit le domaine (Sans bassin, Sans lot,
+           Sans rucher…) au lieu de rester figé sur « Sans parcelle ». */
+        const vide = (typeof ftVideUnite === 'function') ? ftVideUnite(dom0) : TX('rec.noplot');
+        const base = [vide].concat(u);
         if (T && T.parcelle && base.indexOf(T.parcelle) < 0) base.push(T.parcelle);
         return base;
       })(), value: (T && T.parcelle) || '' })}</div>
     <div><label for="nt-titre">Action & échéance</label>
-      ${field('nt-titre', 'leaf', 'Ex. Irriguer la planche Tomate', { value: (T && T.titre) || '' })}
+      ${field('nt-titre', 'leaf', (typeof ftExempleAction === 'function') ? ftExempleAction(dom0) : 'Ex. Irriguer la planche Tomate', { value: (T && T.titre) || '' })}
       <div style="margin-top:8px">${field('nt-echeance', 'calendar', 'Ex. Aujourd’hui, 17h00', { value: ech0 })}</div></div>
     <div><label for="nt-prio">Priorité</label>
       ${field('nt-prio', 'alert', '', { select: ['Haute Priorité', 'Normale', 'Moyenne'], value: (T && T.prio) || 'Normale' })}</div>
   </div>
-  ${advBlock('nt', 'Tâche', [
-    ['Dose d’intrant', 'nt-dose', 'bag', '120', 'kg/ha', 'decimal'],
-    ['Azote (N)', 'nt-n', 'leaf', '46', '%', 'decimal'],
-    ['Micro-irrigation', 'nt-mm', 'drop', '18', 'mm/j', 'decimal'],
-    ['Hygrométrie initiale', 'nt-hygro', 'ph', '65', '%HR', 'decimal']
-  ])}
+  ${advBlock('nt', 'Tâche', ((typeof ftAdvTache === 'function') ? ftAdvTache(dom0) : [
+    ['Dose d’intrant', 'dose', 'bag', '120', 'kg/ha', 'decimal'],
+    ['Azote (N)', 'n', 'leaf', '46', '%', 'decimal'],
+    ['Micro-irrigation', 'mm', 'drop', '18', 'mm/j', 'decimal'],
+    ['Hygrométrie initiale', 'hygro', 'ph', '65', '%HR', 'decimal']
+  ]).map(([lab, suffixe, icone, val, unite, mode]) => [lab, 'nt-' + suffixe, icone, val, unite, mode]))}
   <button class="btn-lime" onclick="addTache()">${T ? TX('common.save') : 'Ajouter la tâche'}</button>`, s => {
     const sel = s.querySelector('#nt-parc'); if (sel && !sel.options.length) sel.remove();
+    /* v2.96.0 — ouverture : la sélection affichée doit correspondre au domaine
+       (une tâche neuve démarre sur « Sans bassin », « Sans lot »… ; une tâche
+       existante garde son unité). */
+    if (sel) {
+      const vide = (typeof ftVideUnite === 'function') ? ftVideUnite(dom0) : TX('rec.noplot');
+      if (!(T && T.parcelle)) sel.value = vide;
+      if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+    }
   });
 }
 /* Bloc « Paramètres avancés » — mode expert, replié par défaut */
@@ -28713,15 +29436,25 @@ function addTache() {
   /* v2.70.0 — domaine d'activité choisi (sinon déduit de l'unité liée) */
   const domLabel = ($('#nt-dom') || {}).value || '';
   const domChoisi = domLabel ? ftCleDepuisLabel(domLabel) : null;
-  const domTache = domChoisi || (parc && parc !== TX('rec.noplot') ? secteurDeTache({ parcelle: parc }) : null);
-  // Mode expert : on ne conserve que les relevés réellement saisis
+  const videUnite = (typeof ftVideUnite === 'function') ? ftVideUnite(domChoisi || 'agriculture') : TX('rec.noplot');
+  const domTache = domChoisi || (parc && parc !== videUnite && parc !== TX('rec.noplot') ? secteurDeTache({ parcelle: parc }) : null);
+  // Mode expert : on ne conserve que les relevés réellement saisis.
+  // v2.96.0 — les champs dépendent du domaine (agronomie en végétal, relevés
+  // métier en élevage/pisciculture/apiculture/aviculture/cuniculture) : on lit
+  // donc ceux qui sont réellement présents dans la feuille. Section repliée,
+  // les champs existent quand même dans le DOM : rien n'est perdu, rien ne bloque.
   const expert = {};
-  [['dose', 'nt-dose'], ['n', 'nt-n'], ['mm', 'nt-mm'], ['hygro', 'nt-hygro']].forEach(([k, id]) => {
-    const v = (($('#' + id) || {}).value || '').trim();
-    if (v) expert[k] = v;
-  });
+  const sectionAdv = document.getElementById('nt-adv');
+  if (sectionAdv) {
+    sectionAdv.querySelectorAll('input').forEach(i => {
+      const id = i.id || '';
+      if (id.indexOf('nt-') !== 0 || id === 'nt-dom' || id === 'nt-parc' || id === 'nt-titre' || id === 'nt-echeance') return;
+      const v = String(i.value || '').trim();
+      if (v) expert[id.slice(3)] = v;
+    });
+  }
   const eh = echeanceInfo(ech);
-  const parcelle = (parc && parc !== TX('rec.noplot')) ? parc : null;
+  const parcelle = (parc && parc !== videUnite && parc !== TX('rec.noplot')) ? parc : null;
   const editId = (ui.tacheEdit || null);
   if (tacheDoublon(t, parcelle, editId)) { toast(TX('tk.dup')); return; }
   if (editId) {
@@ -29106,7 +29839,11 @@ window.addEventListener('DOMContentLoaded', () => {
   differer(ensureDomainImages);                                            // visuels des domaines
   differer(() => { wxAllPlaces(); wxStartBackground(); wxStartFree(); });  // météo réelle en tâche de fond
   differer(netInit);                                                       // pilule hors ligne + file de sync
-  differer(fbCheckDomaine);                                                // domaines autorisés Firebase
+  differer(() => {                                                         // domaines autorisés Firebase
+    Promise.resolve(fbCheckDomaine()).then(() => {
+      try { if (typeof state !== 'undefined' && state.screen === 'auth') paintDomaineAlerte(); } catch (e) {}
+    });
+  });
   try { swRegister(); } catch (e) {}                                       // service worker : indépendant du rendu
   differer(() => { if (navigator.onLine) refreshTaux(); });                // devises réelles + cache local
   /* authentification réelle : si Firebase est configuré, une session existante reprend

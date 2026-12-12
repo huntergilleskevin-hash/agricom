@@ -7172,7 +7172,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     left:50%!important;right:auto!important;bottom:12px!important;
     transform:translateX(-50%)!important;
     width:calc(100% - 24px)!important;max-width:380px!important;
-    border-radius:22px!important;
+    border-radius:26px!important;
     position:fixed;
     height:64px;padding:0 6px;gap:0;
     display:flex;align-items:center;justify-content:space-around;
@@ -7189,14 +7189,38 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     display:flex;align-items:stretch;
     background:transparent!important;         /* le parent ne masque jamais le creux #050a07 */
     -webkit-mask-image:none!important;mask-image:none!important;
+    /* v2.98.0 — bords arrondis + verre : c'est CE calque qui est arrondi et qui
+       borne le flou. `overflow:hidden` seulement ici : le wrapper du cercle
+       (.nav-cradle) reste en overflow:visible et peut déborder au-dessus. */
+    border-radius:26px;
+    overflow:hidden;
+    /* le liseré est un calque ::after, PAS une border : une border décale les
+       trois panneaux flex de 1 px et le creux perdait son alignement. */
+    box-shadow:0 12px 32px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .nav-bg::after{
+    content:'';position:absolute;inset:0;pointer-events:none;border-radius:26px;
+    border:1px solid rgba(255,255,255,.14);
   }
   .nav-bg-l{
     /* valeur de départ (avant la 1re mesure JS) : centre − (padding 6 + berceau 23 + demi-SVG 44) */
-    width:calc(50% - 67px);flex:0 0 auto;background:#0c1610;
+    width:calc(50% - 67px);flex:0 0 auto;
+    background:rgba(16,30,22,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
     transition:width 300ms cubic-bezier(0.22,1,0.36,1);
   }
-  .nav-bg-c{width:88px;height:64px;flex:0 0 88px;display:block}
-  .nav-bg-r{flex:1 1 auto;background:#0c1610}
+  .nav-bg-c{
+    width:88px;height:64px;flex:0 0 88px;display:block;
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+  }
+  .nav-bg-r{
+    flex:1 1 auto;
+    background:rgba(16,30,22,.72);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+  }
   /* préférence système : plus de glissement, positionnement instantané */
   @media (prefers-reduced-motion:reduce){
     .nav-bg-l,.nav-cradle,.nav-circle{transition:none!important}
@@ -7209,7 +7233,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     display:flex!important;align-items:center!important;justify-content:center!important;
     line-height:0;
     position:relative;z-index:2;background:transparent!important;
-    color:rgba(255,255,255,.66);
+    color:rgba(255,255,255,.78);            /* v2.98.0 — lisibilité sur le verre */
   }
   .nav button svg{width:22px!important;height:22px!important;margin:0!important;display:block}
   .nav button.on{
@@ -7259,6 +7283,32 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 /* --- accessibilité : aucune animation si l'utilisateur la refuse --- */
 @media (prefers-reduced-motion:reduce){
   .side-cut-out,.nav-pill{transition:none!important}
+}
+
+/* ============================================================
+   v2.98.0 — barre mobile « verre dépoli » : exception assumée
+   Le garde-fou `.low-end *` supprimait le flou de la navbar sur les
+   appareils classés faibles. Demande explicite : la barre garde son verre.
+   Un seul plan flouté (le calque .nav-bg), jamais les boutons ni les icônes.
+   ============================================================ */
+@media (max-width:767px){
+  .low-end .nav-bg,.low-end .nav-bg-l,.low-end .nav-bg-r,.low-end .nav-bg-c{
+    -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+    backdrop-filter:blur(18px) saturate(140%)!important;
+  }
+  .low-end .nav-bg-l,.low-end .nav-bg-r{background:rgba(16,30,22,.72)!important}
+  .low-end .nav-bg-c path{fill:rgba(16,30,22,.72)!important}
+  /* la barre elle-même reste transparente : sinon le fond opaque .low-end la
+     recouvrirait et le creux du berceau disparaîtrait */
+  .low-end .nav{background:transparent!important;box-shadow:none!important;border:0!important}
+}
+/* Navigateur sans backdrop-filter : verre remplacé par un fond net translucide
+   (le creux et le rayon 26 px sont conservés). */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  @media (max-width:767px){
+    .nav-bg-l,.nav-bg-r{background:rgba(13,24,18,.94)!important}
+    .nav-bg-c path{fill:rgba(13,24,18,.94)}
+  }
 }
 
 </style>
@@ -9857,6 +9907,130 @@ function ftTuilesTaches(k) {
     ['info', 'Mesure', m && m.val ? nb(m.val) + ' <small>' + esc(m.unite) + '</small>' : '—']
   ];
 }
+/* ============================================================
+   v2.98.0 — ANALYSES & RENDEMENTS : LECTURE PAR DOMAINE
+   ------------------------------------------------------------
+   Chaque domaine a sa propre façon de compter :
+     · entete  : les unités annoncées dans l'en-tête
+     · graph   : le titre du graphique mensuel
+     · rendement / rendementL : la tuile de rendement et son libellé
+     · tuiles  : les 3 tuiles du bas (Total 6 mois · mesure · Tendance)
+   Les filières animales, aquacoles et apicoles n'affichent JAMAIS
+   de kg/ha ni de ha : leurs unités sont des têtes, kg/m³, kg/ruche,
+   sujets, portées, ruches…
+   ============================================================ */
+const ANA_DOM = {
+  agriculture: {
+    entete: 'kg/ha · kg · ha',
+    graph: 'Récoltes par mois (kg)',
+    rendementL: 'Rendement moyen', rendementU: 'kg/ha',
+    tuiles: ['Total 6 mois', 'Rendement moyen (kg/ha)', 'Tendance'],
+    pied: 'Récoltes ÷ surface de chaque parcelle · kg/ha'
+  },
+  maraichage: {
+    entete: 'kg/m² · kg · planches',
+    graph: 'Récoltes maraîchères (kg)',
+    rendementL: 'Rendement', rendementU: 'kg/m²',
+    tuiles: ['Total 6 mois', 'Rendement (kg/m²)', 'Tendance'],
+    pied: 'Récoltes ÷ surface des planches · kg/m²'
+  },
+  arboriculture: {
+    entete: 'kg/arbre · kg · vergers',
+    graph: 'Récoltes fruitières (kg)',
+    rendementL: 'Moyenne par arbre', rendementU: 'kg/arbre',
+    tuiles: ['Total 6 mois', 'Moyenne par arbre (kg)', 'Tendance'],
+    pied: 'Récoltes ÷ nombre d’arbres suivis · kg/arbre'
+  },
+  agroforesterie: {
+    entete: 'kg · couvert % · ha',
+    graph: 'Production agroforestière (kg)',
+    rendementL: 'Couvert / Survie', rendementU: '%',
+    tuiles: ['Total 6 mois', 'Couvert / Survie (%)', 'Tendance'],
+    pied: 'Part de couvert arboré déclarée sur les parcelles'
+  },
+  pepiniere: {
+    entete: 'taux de reprise % · plants',
+    graph: 'Plants produits par mois',
+    rendementL: 'Taux de reprise', rendementU: '%',
+    tuiles: ['Plants sortis', 'Taux de reprise (%)', 'Tendance'],
+    pied: 'Plants prêts ÷ plants levés'
+  },
+  elevage: {
+    entete: 'têtes · kg/L produits · ration',
+    graph: 'Production du cheptel',
+    rendementL: 'Moyenne par lot', rendementU: 'kg',
+    tuiles: ['Total 6 mois', 'Moyenne par lot', 'Tendance'],
+    pied: 'Production ÷ nombre de lots · kg par lot'
+  },
+  pisciculture: {
+    entete: 'kg/m³ · biomasse · survie %',
+    graph: 'Biomasse & Pêches par mois (kg)',
+    rendementL: 'Rendement bassin', rendementU: 'kg/m³',
+    tuiles: ['Total 6 mois (kg)', 'Rendement bassin (kg/m³)', 'Tendance'],
+    pied: 'Biomasse ÷ volume des bassins · kg/m³'
+  },
+  apiculture: {
+    entete: 'kg/ruche · miel · ruches',
+    graph: 'Récoltes de miel par mois (kg)',
+    rendementL: 'Moyenne par ruche', rendementU: 'kg',
+    tuiles: ['Total 6 mois (kg)', 'Moyenne par ruche (kg)', 'Tendance'],
+    pied: 'Miel récolté ÷ ruches peuplées · kg/ruche'
+  },
+  aviculture: {
+    entete: 'œufs / kg · sujets · survie %',
+    graph: 'Ponte & Production avicole',
+    rendementL: 'Taux de ponte / survie', rendementU: '%',
+    tuiles: ['Total 6 mois', 'Taux de ponte / survie (%)', 'Tendance'],
+    pied: 'Ponte déclarée et survie des bandes'
+  },
+  cuniculture: {
+    entete: 'sujets / kg · portées · survie %',
+    graph: 'Production cunicole par mois',
+    rendementL: 'Sevrages / portées', rendementU: '',
+    tuiles: ['Total 6 mois', 'Sevrages / portées', 'Tendance'],
+    pied: 'Portées et sevrages enregistrés'
+  }
+};
+function anaDomaine(k) { return ANA_DOM[k] || null; }
+
+/* valeur réelle de la mesure « métier » d'un domaine (jamais inventée) */
+function anaMesure(k, ctx) {
+  const L = (ctx && ctx.lots) || ((state.filieres || {})[k] || []);
+  const sum = (f) => L.reduce((a, r) => a + (Number(f(r)) || 0), 0);
+  const moy = (f) => { const v = L.map(r => Number(f(r))).filter(x => x != null && x > 0);
+    return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null; };
+  const kg = ctx && ctx.kg != null ? ctx.kg : 0;
+  const ha = ctx && ctx.ha ? ctx.ha : 0;
+  if (k === 'agriculture') return ha > 0 ? Math.round(kg / ha) : null;
+  if (k === 'maraichage') {
+    const m2 = sum(r => r.surface);
+    return m2 > 0 ? Math.round((kg / m2) * 100) / 100 : null;
+  }
+  if (k === 'arboriculture') {
+    const arbres = sum(r => r.pieds);
+    return arbres > 0 ? Math.round((kg / arbres) * 10) / 10 : null;
+  }
+  if (k === 'agroforesterie') return moy(r => r.ombrage);
+  if (k === 'pepiniere') return moy(r => r.germination);
+  if (k === 'elevage') return L.length ? Math.round(kg / L.length) : null;
+  if (k === 'pisciculture') {
+    const vol = sum(r => r.volume);
+    const bio = L.reduce((a, r) => a + (Number(FILIERES.pisciculture.biomasse(r)) || 0), 0);
+    return vol > 0 ? Math.round((bio / vol) * 10) / 10 : null;
+  }
+  if (k === 'apiculture') {
+    const ruches = sum(r => r.ruches) || L.length;
+    const miel = sum(r => r.recolte);
+    return ruches > 0 && miel > 0 ? Math.round((miel / ruches) * 10) / 10 : null;
+  }
+  if (k === 'aviculture') return moy(r => r.ponte);
+  if (k === 'cuniculture') {
+    const lapeaux = sum(r => r.lapereaux);
+    return L.length ? nbr(lapeaux) : null;
+  }
+  return null;
+}
+
 /* icônes qui existent réellement dans le jeu d'icônes */
 function ftIconeMetier(id) {
   const ok = ['grid', 'chart', 'wheat', 'check', 'leaf', 'drop', 'cow', 'bag', 'fish', 'thermo', 'hex', 'calendar', 'wallet', 'layers', 'info'];
@@ -17407,7 +17581,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v2.95.0 · navbar corrigée';
+const BUILD = 'v2.98.0 · analyses par domaine + navbar verre';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -22918,7 +23092,7 @@ function shellHTML() {
     <span class="nav-bg" aria-hidden="true">
       <span class="nav-bg-l"></span>
       <svg class="nav-bg-c" width="88" height="64" viewBox="0 0 88 64" aria-hidden="true" focusable="false">
-        <path d="M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z" fill="#0c1610"/>
+        <path d="M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z" fill="rgba(16,30,22,0.72)"/>
       </svg>
       <span class="nav-bg-r"></span>
     </span>
@@ -23468,7 +23642,12 @@ function hdrStatus(route) {
     } catch (e) {}
   }
   if (route === 'analyses') {
+    /* v2.98.0 — le sous-titre suit le domaine : plus de « kg/ha » ni « ha »
+       dès qu'on quitte les cinq filières végétales. */
     try {
+      const k = (typeof secteurAna === 'function') ? secteurAna() : null;
+      const AD = (typeof anaDomaine === 'function') ? anaDomaine(k) : null;
+      if (AD && AD.entete) return AD.entete;
       const T = totalRendement(rendementsReels());
       if (T.rendement != null) return nbr(Math.round(T.rendement)) + ' kg/ha · ' + nbr(T.kg) + ' kg · ' + nbr(T.ha, 1) + ' ha';
     } catch (e) {}
@@ -24682,6 +24861,8 @@ function viewAnalyses() {
   /* v2.75.0 — la page suit un filtre unique (`Analyses` a le sien) :
      Tous / Végétal / Animal + les 10 domaines. Aucune donnée inventée. */
   const sectA = secteurAna();
+  /* v2.98.0 — lecture par domaine : en-tête, graphique, tuiles, pied de carte */
+  const AD = (typeof anaDomaine === 'function') ? anaDomaine(sectA) : null;
   const catA = sectA ? (ftEstAnimal(sectA) ? 'animal' : 'vegetal') : (state.catAna || null);
   const acc = ftAccentActif('ana');
   const dansFiltre = (r) => {
@@ -24712,7 +24893,7 @@ function viewAnalyses() {
   const pts = M.slots.map(s => ({ y: s.kg, lab: moisFR(s.m),
     tip: moisFR(s.m) + ' ' + s.y + ' : ' + nbr(s.kg) + ' kg' + (s.n ? ' · ' + s.n + ' ' + TX('rec.records') : '') }));
   const courbe = aucunKg ? '' : courbeSVG(pts, { seed: 'recoltes', h: 138,
-    label: animalSeul ? 'Production animale par mois' : 'Récoltes par mois', fmt: v => nbr(v) + ' kg', acc });
+    label: AD ? AD.graph : animalSeul ? 'Production animale par mois' : 'Récoltes par mois', fmt: v => nbr(v) + ' kg', acc });
 
   /* ---------- 3. barres : rendement par parcelle (VÉGÉTAL uniquement) ---------- */
   const barres = barresDetail(R.lignes.filter(l => l.rendement != null).map(l => ({
@@ -24805,8 +24986,9 @@ function viewAnalyses() {
     <section class="card col-7 stag ana-card">
       <div class="ana-head">
         <div>
-          <h2 class="card-title">${animalSeul ? 'Production animale' : TX('ana.trend')}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${sectA ? esc(ACT[sectA].label) : catA === 'animal' ? TX('rec.animal') : catA === 'vegetal' ? TX('rec.veg') : TX('ana.trend_d')}</p>
+          <h2 class="card-title">${AD ? esc(AD.graph) : animalSeul ? 'Production animale' : TX('ana.trend')}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(ACT[sectA].label) + ' · ' + esc(AD.entete)
+            : sectA ? esc(ACT[sectA].label) : catA === 'animal' ? TX('rec.animal') : catA === 'vegetal' ? TX('rec.veg') : TX('ana.trend_d')}</p>
         </div>
         ${srcCalc}
       </div>
@@ -24827,8 +25009,9 @@ function viewAnalyses() {
     <section class="card col-5 stag ana-card">
       <div class="ana-head">
         <div>
-          <h2 class="card-title">${animalSeul ? 'Production par unité' : TX('ana.byplot')}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${animalSeul ? 'Aucun kg/ha : les animaux ne sont pas des surfaces' : TX('ana.byplot_d')}</p>
+          <h2 class="card-title">${AD ? 'Production par ' + (AD.pied.indexOf('bassin') >= 0 ? 'bassin' : AD.pied.indexOf('ruche') >= 0 ? 'rucher' : AD.pied.indexOf('arbre') >= 0 ? 'verger' : animalSeul ? 'lot' : 'planche')
+            : animalSeul ? 'Production par unité' : TX('ana.byplot')}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(AD.pied) : animalSeul ? 'Aucun kg/ha : les animaux ne sont pas des surfaces' : TX('ana.byplot_d')}</p>
         </div>
         ${srcCalc}
       </div>
@@ -24843,12 +25026,23 @@ function viewAnalyses() {
           <button class="btn-lime" style="height:36px;font-size:12.5px;margin-top:10px" onclick="rendementAide()">${TX('ana.why')}</button></div>`)}
     </section>
 
-    <!-- ===== Chiffres clés (mêmes chiffres que la tendance) ===== -->
+    <!-- ===== Chiffres clés : 3 tuiles métier par domaine, 4 en vue « Tous » ===== -->
     <section class="col-12 stag">
       <div class="stat-tiles kpi-lime">
-        ${tuileRend}${tuileProd}${tuileSurf}${tuileVal}
+        ${AD ? (() => {
+          /* v2.98.0 — chaque domaine affiche SES mesures : jamais de kg/ha ni de ha
+             sur une filière animale, aquacole ou apicole. */
+          const mesure = anaMesure(sectA, { kg: prodFiltre, ha: haFiltre, lots: (state.filieres || {})[sectA] || [] });
+          const t1 = AD.tuiles[0] === 'Plants sortis'
+            ? tile('leaf', AD.tuiles[0], nbr((state.filieres || {}).pepiniere ? ((state.filieres || {}).pepiniere || []).reduce((a, r) => a + (Number(r.prets) || 0), 0) : 0))
+            : tile('chart', AD.tuiles[0], nbr(animalSeul && qteAnimale.n && !qteAnimale.kg ? qteAnimale.n : total6) + ' <small>' + esc(prodUnite) + '</small>');
+          const t2 = tile(AD.rendementU === '%' ? 'check' : 'chart', AD.tuiles[1],
+            (mesure == null ? '—' : nbr(mesure, Number.isInteger(mesure) ? 0 : 1)) + (AD.rendementU ? ' <small>' + esc(AD.rendementU) + '</small>' : ''));
+          const t3 = tile('spark', AD.tuiles[2], C ? (C.pct > 0 ? '+' : '') + C.pct + ' <small>%</small>' : '—');
+          return t1 + t2 + t3;
+        })() : `${tuileRend}${tuileProd}${tuileSurf}${tuileVal}`}
       </div>
-      <p class="ana-note" style="margin:8px 2px 0">${ic('info', 'i12')} ${TX('ana.tiles_note')}</p>
+      <p class="ana-note" style="margin:8px 2px 0">${ic('info', 'i12')} ${AD ? esc(AD.pied) : TX('ana.tiles_note')}</p>
     </section>
 
     <!-- ===== Végétal vs Animal, pleine largeur ===== -->
