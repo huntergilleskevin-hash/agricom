@@ -1,6 +1,6 @@
 # AGRICOM
 
-Application Agricom — build `v3.1.0 · Archive des saisons refondue en 4 étapes (navigation 2 niveaux, vue simple, détails Pro, gel 24h/semaine/mois, exports PDF/CSV)`.
+Application Agricom — build `v3.1.1 · Archive des saisons : refonte 4 étapes + ajustement responsive mobile (PC inchangé)
 Cette branche (`gh-pages`) ne contient que l'application statique servie par GitHub Pages :
 `index.html` embarque tout (HTML, CSS, JS, images WebP en base64). Aucun build, aucune dépendance.
 

@@ -7493,6 +7493,95 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 @media (min-width:560px){.arc-domtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.arc-domtiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
+/* ============================================================
+   v3.1.1 — ARCHIVE : AJUSTEMENT MOBILE UNIQUEMENT (< 768 px)
+   Le rendu PC (1024 px et +) n'est pas touché : chaque règle de ce
+   bloc est enfermée dans une requête de largeur. Les libellés longs
+   restent affichés au-dessus de 768 px, les libellés courts en dessous.
+   ============================================================ */
+.arc-lab-min{display:none}
+.arc-lab-full{display:inline}
+
+@media (max-width:767px){
+  /* ---- 1. campagnes & action : colonne, bouton pleine largeur sous 400 px ---- */
+  .arc-line1{flex-direction:column;align-items:stretch;gap:10px}
+  .arc-sel{flex:1 1 auto;width:100%;max-width:100%}
+  .arc-sel select{max-width:100%;width:100%;font-size:12.5px}
+  .arc-btn-generer{width:100%;justify-content:center}
+  /* le libellé du bouton ne se coupe jamais */
+  .arc-btn-generer span{white-space:nowrap;overflow:hidden;text-overflow:clip}
+
+  /* ---- 2. les 3 onglets : confortables, défilants, jamais rognés ---- */
+  .arc-tabs{gap:6px;padding:1px 2px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;max-width:100%}
+  .arc-tabs::-webkit-scrollbar{display:none}
+  .arc-tab{height:34px;padding:0 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}
+  /* au bord droit, un léger fondu signale qu'il reste des onglets */
+  .arc-tabs{ -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+             mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
+
+  /* ---- 3. périodes et domaines sur 2 rangées distinctes ---- */
+  .arc-line2{flex-direction:column;align-items:stretch;gap:8px}
+  .arc-per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .arc-per-b{padding:0 6px;font-size:11.5px;text-align:center}
+  .arc-doms{flex:1 1 auto;width:100%;flex-wrap:wrap;overflow:visible;gap:6px;row-gap:6px;
+    -webkit-mask-image:none;mask-image:none}
+  .arc-dom{height:30px;padding:0 10px;font-size:11px;flex:0 0 auto;max-width:100%}
+  .arc-dom span{white-space:nowrap}
+
+  /* ---- 4. en-tête de la carte rapport : 2 sous-lignes ---- */
+  .arc-card{padding:12px;border-radius:18px}
+  .arc-head{gap:8px}
+  .arc-head-t{width:100%;gap:5px}
+  .arc-titre{font-size:13.5px;line-height:1.3}
+  .arc-badge{height:21px;font-size:10px;padding:0 8px;max-width:100%}
+  .arc-head-a{width:100%;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+  .arc-seg{flex:0 1 auto;min-width:0}
+  .arc-seg button{height:28px;padding:0 10px;font-size:11px}
+  .arc-head-a .arc-ghost{height:32px;padding:0 10px;font-size:11px;flex:0 0 auto}
+
+  /* ---- 5. tuiles, graphe, marge basse ---- */
+  .arc-kpis{grid-template-columns:minmax(0,1fr);gap:10px}
+  .arc-kpi{padding:10px;gap:9px;min-height:0;align-items:center}
+  .arc-kpi-ic{width:36px;height:36px}
+  .arc-kpi-ic svg{width:17px;height:17px}
+  .arc-kpi-val{font-size:16px;line-height:1.15}
+  .arc-kpi-val small{font-size:10px}
+  /* le libellé passe sur 2 lignes plutôt que d'être tronqué par « … » */
+  .arc-kpi-lab{font-size:10.5px;white-space:normal;line-height:1.2;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .arc-kpi-sub{font-size:10px;-webkit-line-clamp:2}
+  .arc-graph{grid-template-columns:minmax(0,1fr);gap:10px}
+  .arc-svg{height:140px}
+  .arc-graph-head{flex-wrap:wrap;gap:4px}
+  .arc-graph-lab{white-space:normal;line-height:1.25}
+  /* la barre de navigation mobile (verre, ~72 px) ne doit jamais rien masquer */
+  .arc-wrap{padding-bottom:112px}
+}
+/* très petits écrans : 2 colonnes de tuiles dès 380 px, sinon 1 */
+@media (max-width:767px){
+  .arc-kpis{grid-template-columns:minmax(0,1fr)}
+}
+/* 2 colonnes de tuiles : dès 380 px de large, et seulement si la tuile garde
+   150 px utiles (sinon on revient à 1 colonne, jamais de valeur tronquée) */
+/* 2 colonnes de tuiles dès 380 px de large (comme demandé) : on resserre la
+   pastille et la valeur pour que rien ne soit jamais tronqué jusqu'à 340 px
+   de carte, et on repasse à 1 colonne en dessous de 380 px. */
+@media (min-width:380px) and (max-width:767px){
+  .arc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arc-kpi{padding:9px;gap:8px;align-items:flex-start}
+  .arc-kpi-ic{width:32px;height:32px}
+  .arc-kpi-ic svg{width:15px;height:15px}
+  .arc-kpi-val{font-size:14.5px}
+  .arc-kpi-lab,.arc-kpi-sub{font-size:10px}
+}
+/* libellés : courts sur mobile, longs au-delà de 768 px */
+@media (max-width:767px){
+  .arc-lab-full{display:none}
+  .arc-lab-min{display:inline}
+  .arc-tab .arc-lab-rest{display:none}      /* « Vue d'ensemble » → « Ensemble » */
+}
+
 </style>
 </head>
 <body>
@@ -17846,7 +17935,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.1.0 · Archive des saisons · 4 étapes';
+const BUILD = 'v3.1.1 · Archive · responsive mobile';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -30112,7 +30201,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
 /* ---------- 0. État de l'écran (survit aux re-rendus) ---------- */
 const ARC_ONGLET = { ens: 'Vue d’ensemble', fiches: 'Fiches & Exports', rapports: 'Rapports & Instantanés' };
+const ARC_ONGLET_COURT = { ens: 'Ensemble', fiches: 'Fiches', rapports: 'Rapports' };
 const ARC_PERIODE = { jour: 'Jour', semaine: 'Semaine', mois: 'Mois' };
+const ARC_PERIODE_COURT = { jour: 'Jour', semaine: 'Sem.', mois: 'Mois' };
 const ARC_MOIS = { jan: 0, fev: 1, 'fév': 1, mar: 2, avr: 3, mai: 4, jui: 5, juin: 5, juil: 6, aou: 7, 'aoû': 7, sep: 8, oct: 9, nov: 10, dec: 11, 'déc': 11 };
 
 function arcEtat() {
@@ -30140,6 +30231,13 @@ function arcAnneesHTML(a) {
     .join('');
 }
 function arcDomaineLabel(k) { return k === 'tous' ? 'Tous' : ((ACT[k] || {}).label || k); }
+/* libellé réduit (mobile) : aucun nom n'est jamais coupé à moitié */
+function arcDomaineCourt(k) {
+  const C = { tous: 'Tous', agriculture: 'Agric.', elevage: 'Élev.', pisciculture: 'Pisci.',
+    apiculture: 'Api.', aviculture: 'Avic.', maraichage: 'Maraîch.', arboriculture: 'Arbor.',
+    cuniculture: 'Cuni.', agroforesterie: 'Agrofor.', pepiniere: 'Pépi.' };
+  return C[k] || arcDomaineLabel(k);
+}
 function arcDomaines() { return (typeof ACT_KEYS !== 'undefined' ? ACT_KEYS : ['agriculture']).filter(k => ACT[k]); }
 
 /* ---------- 1. Temps : clés, bornes, gel strict ---------- */
@@ -30190,15 +30288,22 @@ function arcLabelPeriode(p, ref) {
   if (p === 'semaine') return 'Semaine ' + isoWeek(d) + ' · ' + d.getFullYear();
   return new Date(b.debut).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
 }
+function arcLabelCourt(p, ref) {
+  const b = arcBornes(p, ref);
+  const d = new Date(b.debut);
+  try { return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }); }
+  catch (e) { return arcLabelPeriode(p, ref); }
+}
 /* la période EN COURS se met à jour en direct ; dès que sa borne de fin est
    passée, les chiffres sont figés et ne bougent plus jamais. */
 function arcOuverte(p, ref) { return Date.now() < arcBornes(p, ref).fin; }
 function arcStatutHTML(p) {
   const ouvert = arcOuverte(p);
   const apres = p === 'jour' ? '24 h' : p === 'semaine' ? 'la fin de semaine' : 'la fin du mois';
+  const court = p === 'jour' ? '24h' : p === 'semaine' ? 'semaine' : 'mois';
   return ouvert
-    ? `<span class="arc-badge live"><i></i>En direct · Se fige après ${apres}</span>`
-    : `<span class="arc-badge fige">Figé définitivement</span>`;
+    ? `<span class="arc-badge live"><i></i><span class="arc-lab-full">En direct · Se fige après ${apres}</span><span class="arc-lab-min">En direct · ${court}</span></span>`
+    : `<span class="arc-badge fige"><span class="arc-lab-full">Figé définitivement</span><span class="arc-lab-min">Figé</span></span>`;
 }
 
 /* ---------- 2. Agrégats réels par domaine ---------- */
@@ -30395,6 +30500,7 @@ function arcRapport(dom, periode, annee, live) {
   return {
     dom, periode, annee, prof, u,
     titre: `Rapport du ${ARC_PERIODE[periode]} · ${arcDomaineLabel(dom)} · ${arcLabelPeriode(periode)}`,
+    titreCourt: `Rapport du ${ARC_PERIODE[periode]} · ${arcDomaineCourt(dom)} · ${arcLabelCourt(periode)}`,
     kg, valeur, depenses, solde: valeur - depenses,
     nRec: R.length, nDep: D.length,
     tTot: tac.length, tDone, tRetard,
@@ -30441,15 +30547,20 @@ function arcTopHTML(a) {
       <button class="arc-btn-generer" onclick="arcExporter()">${ic('plus', 'i15')}<span>Générer / Exporter</span></button>
     </div>
     <div class="arc-tabs" role="tablist">
-      ${Object.keys(ARC_ONGLET).map(k => `<button role="tab" aria-selected="${a.onglet === k}" class="arc-tab${a.onglet === k ? ' on' : ''}" onclick="arcSetOnglet('${k}')">${ARC_ONGLET[k]}</button>`).join('')}
+      ${Object.keys(ARC_ONGLET).map(k => { const lab = ARC_ONGLET[k]; const court = ARC_ONGLET_COURT[k];
+        const [g, f] = [lab.split(' ')[0], lab.slice(lab.split(' ')[0].length)];
+        return `<button role="tab" aria-selected="${a.onglet === k}" class="arc-tab${a.onglet === k ? ' on' : ''}" onclick="arcSetOnglet('${k}')" title="${esc(lab)}"><span class="arc-lab-full">${esc(lab)}</span><span class="arc-lab-min">${esc(g)}<span class="arc-lab-rest">${esc(f)}</span></span></button>`;
+      }).join('')}
     </div>
     <div class="arc-line2">
       <div class="arc-per" role="group" aria-label="Période">
-        ${Object.keys(ARC_PERIODE).map(k => `<button class="arc-per-b${a.periode === k ? ' on' : ''}" aria-pressed="${a.periode === k}" onclick="arcSetPeriode('${k}')">${ARC_PERIODE[k]}</button>`).join('')}
+        ${Object.keys(ARC_PERIODE).map(k => `<button class="arc-per-b${a.periode === k ? ' on' : ''}" aria-pressed="${a.periode === k}" onclick="arcSetPeriode('${k}')"><span class="arc-lab-full">${ARC_PERIODE[k]}</span><span class="arc-lab-min">${ARC_PERIODE_COURT[k]}</span></button>`).join('')}
       </div>
       <div class="arc-doms no-bar" role="group" aria-label="Domaines">
         <button class="arc-dom${a.domaine === 'tous' ? ' on' : ''}" aria-pressed="${a.domaine === 'tous'}" onclick="arcSetDomaine('tous')">Tous</button>
-        ${arcDomaines().map(k => `<button class="arc-dom${a.domaine === k ? ' on' : ''}" aria-pressed="${a.domaine === k}" onclick="arcSetDomaine('${k}')">${esc(arcDomaineLabel(k))}</button>`).join('')}
+        ${arcDomaines().map(k => { const lab = arcDomaineLabel(k), c2 = arcDomaineCourt(k);
+          return `<button class="arc-dom${a.domaine === k ? ' on' : ''}" aria-pressed="${a.domaine === k}" onclick="arcSetDomaine('${k}')" title="${esc(lab)}"><span class="arc-lab-full">${esc(lab)}</span><span class="arc-lab-min">${esc(c2)}</span></button>`;
+        }).join('')}
       </div>
     </div>
   </div>`;
@@ -30461,14 +30572,16 @@ function arcTuilesHTML(c) {
       <span class="arc-kpi-ic">${ic(icon, 'i16')}</span>
       <span class="arc-kpi-tx"><span class="arc-kpi-lab">${esc(lab)}</span>
         <span class="arc-kpi-val">${val}</span>
-        <span class="arc-kpi-sub">${esc(sub)}</span></span>
+        <span class="arc-kpi-sub">${/^<span/.test(sub) ? sub : esc(sub)}</span></span>
     </div>`;
   const prod = c.prof.u === 'plants' ? nbr(Math.round(c.kg)) : nbr(Math.round(c.kg * 10) / 10, c.kg < 100 ? 1 : 0);
   return `<div class="arc-kpis">
     ${t(c.prof.lab, `${prod} <small>${esc(c.prof.u)}</small>`, arcProdSub(c.dom, c.u), c.dom === 'tous' ? 'wheat' : (ACT[c.dom] || {}).ic || 'wheat')}
     ${t('Dépenses & Achats', fmtDev(c.depenses), c.nDep + ' écriture(s) · ' + c.nFour + ' fournisseur(s)', 'wallet')}
     ${t('Bilan net', fmtDev(c.solde), 'Valeur produite − dépenses', 'chart')}
-    ${t('Tâches & Soins', `${c.tDone}/${c.tTot}`, arcSoinsLabel(c.dom) + (c.tRetard ? ' · ' + c.tRetard + ' en retard' : ''), 'check')}
+    ${t('Tâches & Soins', `${c.tDone}/${c.tTot}`,
+      `<span class="arc-lab-full">${esc(arcSoinsLabel(c.dom))}${c.tRetard ? ' · ' + c.tRetard + ' en retard' : ''}</span>`
+      + `<span class="arc-lab-min">${c.tRetard ? c.tRetard + ' en retard' : 'aucune en retard'}</span>`, 'check')}
   </div>`;
 }
 function arcGrapheHTML(c) {
@@ -30602,7 +30715,7 @@ function arcCarteHTML(c) {
   return `<div class="arc-card">
     <div class="arc-head">
       <div class="arc-head-t">
-        <h2 class="arc-titre">${esc(c.titre)}</h2>
+        <h2 class="arc-titre"><span class="arc-lab-full">${esc(c.titre)}</span><span class="arc-lab-min">${esc(c.titreCourt)}</span></h2>
         ${arcStatutHTML(c.periode)}
       </div>
       <div class="arc-head-a">
@@ -30610,8 +30723,8 @@ function arcCarteHTML(c) {
           <button class="${pro ? '' : 'on'}" aria-pressed="${!pro}" onclick="arcSetMode('simple')">Vue Simple</button>
           <button class="${pro ? 'on' : ''}" aria-pressed="${pro}" onclick="arcSetMode('pro')">Détails Pro</button>
         </div>
-        <button class="arc-ghost" onclick="arcFiger()">${ic('archive', 'i14')}<span>Figer</span></button>
-        <button class="arc-ghost" onclick="arcExporter()">${ic('download', 'i14')}<span>PDF / CSV</span></button>
+        <button class="arc-ghost" onclick="arcFiger()">${ic('archive', 'i14')}<span class="arc-lab-full">Figer</span><span class="arc-lab-min">Figer</span></button>
+        <button class="arc-ghost" onclick="arcExporter()" title="Exporter en PDF / CSV">${ic('download', 'i14')}<span class="arc-lab-full">PDF / CSV</span><span class="arc-lab-min">PDF</span></button>
       </div>
     </div>
     ${arcTuilesHTML(c)}
