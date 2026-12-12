@@ -16990,8 +16990,19 @@ function save() {
    · SDK chargé à la demande : sans clés configurées, aucune fausse
      connexion n'est simulée, l'écran explique quoi renseigner.
    ============================================================ */
-/* URL publique de l'application — à modifier ici et nulle part ailleurs */
-const APP_PUBLIC_URL = 'https://agricom-app.netlify.app';
+/* URL publique de l'application.
+   Elle suit désormais le domaine qui sert réellement l'app (Netlify, GitHub Pages,
+   file:// en local…). Les liens partagés ne renvoient donc plus vers un site éteint.
+   Surcharge possible : window.AGRICOM_PUBLIC_URL si un jour il faut figer une URL. */
+const APP_PUBLIC_URL = (function () {
+  try {
+    if (window.AGRICOM_PUBLIC_URL) return String(window.AGRICOM_PUBLIC_URL).replace(/\/+$/, '');
+    var o = location.origin;
+    if (!o || o === 'null' || /^file:/.test(location.protocol)) return 'https://agricom-app.netlify.app';
+    /* index.html est servi à la racine du site dans tous les déploiements actuels */
+    return o + location.pathname.replace(/[^/]*$/, '').replace(/\/+$/, '');
+  } catch (e) { return 'https://agricom-app.netlify.app'; }
+})();
 
 /* Projet Firebase agricom-5e781 : plan gratuit, Realtime Database
    uniquement (aucun Storage, aucune fonction cloud, aucun plan Blaze).
