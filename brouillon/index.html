@@ -21507,6 +21507,8 @@ async function authSubmit(mode, id) {
 function paintDomaineAlerte() {
   const box = $('#domaine-alerte'), txt = $('#domaine-alerte-txt');
   if (!box || !txt) return;
+  /* tant que la vérification n'a pas abouti, on ne masque pas : elle arrive juste après le rendu */
+  if (typeof fbDomaineEtat === 'undefined' || fbDomaineEtat === 'inconnu') { box.style.display = 'none'; return; }
   if (fbDomaineEtat !== 'ko') { box.style.display = 'none'; return; }
   txt.textContent = 'Ajoutez « ' + location.hostname + ' » dans Firebase → Authentication → ' +
     'Settings → Authorized domains, puis rechargez la page. En attendant, l’espace démo reste accessible.';
@@ -29117,7 +29119,11 @@ window.addEventListener('DOMContentLoaded', () => {
   differer(ensureDomainImages);                                            // visuels des domaines
   differer(() => { wxAllPlaces(); wxStartBackground(); wxStartFree(); });  // météo réelle en tâche de fond
   differer(netInit);                                                       // pilule hors ligne + file de sync
-  differer(fbCheckDomaine);                                                // domaines autorisés Firebase
+  differer(() => {                                                         // domaines autorisés Firebase
+    Promise.resolve(fbCheckDomaine()).then(() => {
+      try { if (typeof state !== 'undefined' && state.screen === 'auth') paintDomaineAlerte(); } catch (e) {}
+    });
+  });
   try { swRegister(); } catch (e) {}                                       // service worker : indépendant du rendu
   differer(() => { if (navigator.onLine) refreshTaux(); });                // devises réelles + cache local
   /* authentification réelle : si Firebase est configuré, une session existante reprend
