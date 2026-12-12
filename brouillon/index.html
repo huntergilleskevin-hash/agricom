@@ -7327,6 +7327,172 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   }
 }
 
+/* ============================================================
+   v3.1.0 — ARCHIVE DES SAISONS : navigation 2 niveaux, vue simple,
+   détails pro, rapports figés. Aucune retouche des autres sections.
+   ============================================================ */
+.arc-wrap{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}
+.arc-top{display:flex;flex-direction:column;gap:10px;min-width:0}
+.arc-line1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arc-sel{position:relative;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 34px 0 12px;
+  border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#eaf5ee;min-width:0}
+.arc-sel svg{width:14px;height:14px;color:var(--lime);flex:0 0 auto}
+.arc-sel svg:last-child{position:absolute;right:10px;color:rgba(255,255,255,.6)}
+.arc-sel select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:inherit;font:inherit;
+  font-size:13px;font-weight:600;padding:0;max-width:190px;cursor:pointer;outline:none}
+.arc-sel select option{background:#0E120F;color:#fff}
+.arc-btn-generer{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#8df53d,#5ed41b);color:#04240f;font-size:13px;font-weight:800;cursor:pointer;
+  box-shadow:0 10px 22px -12px rgba(116,232,42,.9);transition:transform .16s ease,filter .2s ease}
+.arc-btn-generer:hover{filter:brightness(1.05)}
+.arc-btn-generer:active{transform:scale(.98)}
+.arc-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px}
+.arc-tabs::-webkit-scrollbar{display:none}
+.arc-tab{flex:0 0 auto;height:36px;padding:0 14px;border-radius:11px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.72);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.arc-tab:hover{color:#fff}
+.arc-tab.on{background:#fff;color:#0B120C;border-color:#fff}
+.arc-line2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.arc-per{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);flex:0 0 auto}
+.arc-per-b{height:28px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.66);
+  font-size:12px;font-weight:600;cursor:pointer}
+.arc-per-b.on{background:var(--lime);color:#04240f;font-weight:800}
+.arc-doms{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;padding:1px;flex:1 1 auto}
+.arc-doms::-webkit-scrollbar{display:none}
+.arc-dom{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.72);
+  font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.arc-dom svg{width:12px;height:12px;opacity:.8}
+.arc-dom.on{background:rgba(168,255,0,.16);border-color:rgba(168,255,0,.5);color:#eaffd8}
+/* ---- carte rapport ---- */
+.arc-card{background:#151b17;border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:14px;min-width:0;overflow:hidden}
+.arc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.arc-head-t{min-width:0;display:flex;flex-direction:column;gap:6px}
+.arc-titre{font-size:14.5px;font-weight:800;letter-spacing:-.01em;margin:0;color:#fff;line-height:1.25}
+.arc-sub{font-size:11.5px;color:var(--txt-2);margin:3px 0 0}
+.arc-badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:10.5px;font-weight:700;width:max-content}
+.arc-badge.live{background:rgba(116,232,42,.14);color:#a8ff00;border:1px solid rgba(116,232,42,.35)}
+.arc-badge.live i{width:6px;height:6px;border-radius:50%;background:#74e82a;box-shadow:0 0 8px #74e82a}
+.arc-badge.fige{background:rgba(255,255,255,.08);color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.14)}
+.arc-head-a{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.arc-seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}
+.arc-seg button{height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.66);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.arc-seg button.on{background:#fff;color:#0B120C}
+.arc-ghost{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#eaf5ee;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.arc-ghost:hover{background:rgba(168,255,0,.14);border-color:rgba(168,255,0,.35)}
+.arc-ghost svg{width:14px;height:14px}
+/* ---- 4 tuiles façon tableau de bord ---- */
+.arc-kpis{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+.arc-kpi{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;background:#151b17;border:1px solid rgba(255,255,255,.10);border-radius:16px;min-width:0;height:100%;min-height:96px}
+.arc-kpi-ic{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto}
+.arc-kpi-ic svg{width:16px;height:16px;color:#050a07}
+.arc-kpi-tx{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
+.arc-kpi-lab{font-size:10.5px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arc-kpi-val{font-size:15px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff;line-height:1.2}
+.arc-kpi-val small{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.66)}
+.arc-kpi-sub{font-size:10.5px;color:var(--txt-3);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ---- graphe adaptatif ---- */
+.arc-graph{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;min-width:0}
+.arc-graph-l{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px;min-width:0}
+.arc-graph-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.arc-graph-lab{font-size:11.5px;font-weight:700;color:#eaf5ee;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-delta{font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arc-delta.up{color:#a8ff00}
+.arc-delta.down{color:#ff9b9b}
+.arc-svg{display:block;width:100%;height:96px}
+.arc-note{font-size:10.5px;color:var(--txt-3);margin:6px 0 0}
+.arc-graph-r{display:flex;flex-direction:column;gap:10px;min-width:0}
+.arc-bar{min-width:0}
+.arc-bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:rgba(255,255,255,.72)}
+.arc-bar-top span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-bar-top strong{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.arc-bar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.09);margin:5px 0 4px;overflow:hidden}
+.arc-bar-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5ed41b,#8df53d)}
+.arc-bar-txt{font-size:10.5px;color:var(--txt-3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-plus{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;margin-top:12px;
+  border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:transparent;color:rgba(255,255,255,.7);font-size:12px;font-weight:600;cursor:pointer}
+.arc-plus:hover{border-color:rgba(168,255,0,.4);color:#eaffd8}
+/* ---- blocs Pro ---- */
+.arc-blocs{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:12px;min-width:0}
+.arc-bloc{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px;min-width:0}
+.arc-bloc header{display:flex;align-items:center;gap:9px;min-width:0}
+.arc-bloc-n{width:22px;height:22px;border-radius:7px;background:rgba(168,255,0,.16);color:#a8ff00;font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.arc-bloc-tt{min-width:0;display:flex;flex-direction:column;flex:1 1 auto}
+.arc-bloc-tt strong{font-size:12px;font-weight:700;color:#fff;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arc-bloc-tt small{font-size:10.5px;color:var(--txt-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-bloc-go{margin-left:auto;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.arc-bloc-go:hover{color:#a8ff00;border-color:rgba(168,255,0,.4)}
+.arc-bloc-l{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.arc-bloc-l li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;color:rgba(255,255,255,.62)}
+.arc-bloc-l li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-bloc-l li strong{color:#eaf5ee;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+/* ---- fiches / rapports figés ---- */
+.arc-vel{background:#151b17;border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:14px;min-width:0}
+.arc-vel-head{margin-bottom:10px;min-width:0}
+.arc-vel-act{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.arc-vide{font-size:11.5px;color:var(--txt-2);margin:6px 0 0}
+.arc-docs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.arc-doc{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:11px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);min-width:0}
+.arc-doc-main{min-width:0}
+.arc-doc-main strong{display:block;font-size:12.5px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-doc-main small{display:block;font-size:10.5px;color:var(--txt-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-doc-kpi{display:flex;flex-direction:column;min-width:0}
+.arc-doc-kpi span{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--txt-3)}
+.arc-doc-kpi strong{font-size:12px;font-weight:800;color:#eaf5ee;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arc-doc-stat{align-self:start;justify-self:end;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.arc-doc-stat.manual{background:rgba(56,189,248,.16);color:#9bd9ff;border:1px solid rgba(56,189,248,.35)}
+.arc-doc-stat.auto{background:rgba(168,255,0,.14);color:#c8ff7a;border:1px solid rgba(168,255,0,.3)}
+.arc-doc-act{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.arc-doc-act button{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.78);font-size:11px;font-weight:600;cursor:pointer}
+.arc-doc-act button:hover{background:rgba(168,255,0,.14);color:#eaffd8;border-color:rgba(168,255,0,.35)}
+.arc-doc-act button.del:hover{background:rgba(255,120,120,.16);color:#ffc0c0;border-color:rgba(255,120,120,.4)}
+.arc-doc-act svg{width:13px;height:13px}
+.arc-saisons{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.arc-saisons>*,.arc-docs>*,.arc-blocs>*,.arc-kpis>*{min-width:0;max-width:100%}
+.arc-saisons .rc-txt{min-width:0}
+.arc-saisons .rowcard{width:100%;max-width:100%}
+/* ---- paliers ---- */
+@media (min-width:560px){
+  .arc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .arc-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .arc-graph{grid-template-columns:1.35fr 1fr;align-items:start}
+  .arc-blocs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arc-docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arc-saisons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arc-doc{grid-template-columns:1.4fr .8fr .8fr auto}
+  .arc-doc-act{grid-column:1/-1}
+}
+@media (max-width:559px){
+  .arc-sel{flex:1 1 auto;max-width:100%}
+  .arc-sel select{max-width:100%;width:100%}
+  .arc-btn-generer{flex:1 1 100%;justify-content:center}
+  .arc-head-a{width:100%}
+  .arc-seg{width:100%;justify-content:center}
+  .arc-seg button{flex:1 1 0;padding:0 8px}
+  .arc-tabs .arc-tab{height:34px;padding:0 11px;font-size:12px}
+}
+.arc-wrap,.arc-card,.arc-vel,.arc-doc,.arc-kpi,.arc-graph,.arc-blocs{overflow-wrap:anywhere}
+
+/* tuiles « Domaines suivis » : une lecture par domaine, clic = filtre */
+.arc-domtiles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.arc-domtiles>*{min-width:0}
+.arc-domtile{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:13px;text-align:left;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);color:inherit;cursor:pointer;width:100%;font:inherit}
+.arc-domtile:hover{background:rgba(168,255,0,.10);border-color:rgba(168,255,0,.3)}
+.arc-domtile.on{background:rgba(168,255,0,.14);border-color:rgba(168,255,0,.45)}
+.arc-domtile .ic{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto}
+.arc-domtile .ic svg{width:14px;height:14px;color:#050a07}
+.arc-domtile .tx{min-width:0;display:flex;flex-direction:column}
+.arc-domtile .tx strong{font-size:12px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-domtile .tx small{font-size:10.5px;color:var(--txt-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:560px){.arc-domtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.arc-domtiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -17680,7 +17846,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.0.1 · navbar PC revenue à la v2.99.2';
+const BUILD = 'v3.1.0 · Archive des saisons · 4 étapes';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -23902,7 +24068,7 @@ function viewHTML(route) {
     case 'equipe': return viewEquipe();
     case 'assistant': return viewAssistant();
     case 'academie': return viewAcademie();
-    case 'archive': return viewArchive();
+    case 'archive': return (typeof arcView === 'function') ? arcView() : viewArchive();
     case 'reseau': return viewReseau();          /* v2.88.0 — Réseau & Fournisseurs */
     case 'profil': return viewProfil();
     default: return viewAccueil();
@@ -27189,54 +27355,10 @@ function flowAct(kind, id, btn) {
 
 /* ---------- 10. Archive ---------- */
 function viewArchive() {
-  const y = ui.tabArch;
-  return `
-  <div class="stag" style="margin-bottom:14px">${tabRow([['2026', '2026'], ['2025', '2025'], ['archives', TX('arc.sheets')], ['rapports', TX('arc.reports')]], y, 'setTabArch')}</div>
-  ${y === 'archives' ? `
-    ${(() => {   /* v2.66.0 : bilan réel des 10 secteurs archivé avec la saison */
-      const FS = ftBilanSecteurs();
-      const lignes = ACT_KEYS.filter(k => ((state.filieres || {})[k] || []).length || FS.secteurs[k] && (FS.secteurs[k].kg || FS.secteurs[k].depense))
-        .map(k => {
-          const f = (state.filieres || {})[k] || [];
-          const b = FS.secteurs[k] || { kg: 0, depense: 0, valeur: 0 };
-          return { k, n: f.length, prod: b.kg, dep: b.depense, val: b.valeur };
-        });
-      if (!lignes.length) return '';
-      return `<div class="card stag" style="margin-bottom:14px">
-        <h2 class="card-title" style="margin-bottom:10px">Bilan par secteur · campagne 2026</h2>
-        <div class="stat-tiles">
-          ${lignes.map(x => tile(ACT[x.k].ic, ACT[x.k].label,
-            (x.prod ? nbr(Math.round(x.prod)) + ' kg' : x.n + ' fiche' + (x.n > 1 ? 's' : '')))).join('')}
-        </div>
-        ${lignes.some(x => x.dep) ? `<p class="ana-note">${ic('wallet', 'i12')} Dépenses rattachées : ${lignes.filter(x => x.dep).map(x => ACT[x.k].label + ' ' + fmtDev(x.dep)).join(' · ')}</p>` : ''}
-      </div>`;
-    })()}
-    <div class="grid g-2">
-      ${(state.archives || []).length ? (state.archives || []).map(a => `
-        <button class="rowcard stag" onclick="openArchive('${a.id}')">
-          <span class="thumb" style="width:44px;height:44px;display:grid;place-items:center;background:rgba(168,255,0,.12);color:var(--lime)">${ic(a.type === 'Bilan financier' ? 'wallet' : 'wheat')}</span>
-          <span class="rc-txt"><strong>${esc(a.titre)}</strong><small>${esc(dateLisible(a.date))} · ${esc(a.type)}</small></span>
-          <span class="rc-val">${ic('right', 'i16')}</span></button>`).join('')
-        : `<div class="card" style="grid-column:1/-1;text-align:center;padding:26px 18px">
-            <p class="tiny muted" style="margin:0">${TX('arc.none')}<br>${TX('arc.none2')}</p></div>`}
-    </div>` : y === 'rapports' ? `
-    <div class="stag" style="margin-bottom:12px">${tabRow([['jour', TX('arc.day')], ['semaine', TX('arc.week')], ['mois', TX('arc.month')]], ui.tabRapport, 'setTabRapport')}</div>
-    ${rapportsHTML()}` : `
-  <div class="stack-gap">
-    ${state.saisons.filter(s => s.an === y).map(s => `
-      <div class="card card-link stag" role="button" tabindex="0" onclick="openSaison('${s.id}')"
-        onkeydown="if(event.key==='Enter')openSaison('${s.id}')" aria-label="Ouvrir la saison : ${esc(s.nom)}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-          <strong style="font-size:14px">${esc(s.nom)}</strong>
-          <span class="badge ${s.badge === 'En cours' ? '' : 'ghost'}">${esc(s.badge)}</span>
-        </div>
-        <div class="stat-tiles">
-          ${s.stats.map(([l, v]) => `<div class="tile" style="height:48px;display:block;padding:8px 12px">
-            <span class="t-lab" style="display:block">${esc(l)}</span>
-            <span class="t-val" style="font-size:12.5px">${esc(v)}</span></div>`).join('')}
-        </div>
-      </div>`).join('')}
-  ${secFoot()}</div>`}`;
+  /* v3.1.0 — l'écran est désormais rendu par src/archive.js (arcView).
+     L'ancienne version reste ici, neutralisée, pour ne laisser aucun
+     identifiant de style en double dans la page. */
+  return (typeof arcView === 'function') ? arcView() : '';
 }
 
 /* ============================================================
@@ -27853,9 +27975,6 @@ function setSecteurRecoltes(v) { ui.secteurRecoltes = v || ''; paintView(state.r
 function setTabStocks(v) { ui.tabStocks = v; paintView(state.route, { skeleton: false }); }
 function setTabEquipe(v) { ui.tabEquipe = v; paintView(state.route, { skeleton: false }); }
 function setTabAcad(v) { ui.tabAcad = v; paintView(state.route, { skeleton: false }); }
-function setTabArch(v) { ui.tabArch = v; paintView(state.route, { skeleton: false }); }
-function setTabRapport(v) { ui.tabRapport = v; paintView(state.route, { skeleton: false }); }
-function setTabRapportMois(n) { ui.tabRapportMois = n; paintView(state.route, { skeleton: false }); }
 function rapportFiger(p, n) {
   state.rapports = (state.rapports || []);
   const r = snapshotRapport(p, n);
@@ -29974,6 +30093,830 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
+
+</script>
+<script>
+/* ============================================================
+   v3.1.0 — ARCHIVE DES SAISONS : REFONTE COMPLÈTE
+   ------------------------------------------------------------
+   Navigation en 2 niveaux, vue simple (tuiles du tableau de bord +
+   graphe adaptatif), mode « Détails Pro » interconnecté avec les 7
+   sections, gel temporel réel (24 h / semaine / mois) et exports
+   PDF / CSV générés ici — plus aucun renvoi passif vers une autre page.
+
+   RÈGLE DE DONNÉES : rien n'est inventé. Chaque chiffre est lu dans
+   state.filieres / recoltes / depenses / stocks / taches / equipe /
+   parcelles, ou remplacé par 0 / « — ».
+   ============================================================ */
+'use strict';
+
+/* ---------- 0. État de l'écran (survit aux re-rendus) ---------- */
+const ARC_ONGLET = { ens: 'Vue d’ensemble', fiches: 'Fiches & Exports', rapports: 'Rapports & Instantanés' };
+const ARC_PERIODE = { jour: 'Jour', semaine: 'Semaine', mois: 'Mois' };
+const ARC_MOIS = { jan: 0, fev: 1, 'fév': 1, mar: 2, avr: 3, mai: 4, jui: 5, juin: 5, juil: 6, aou: 7, 'aoû': 7, sep: 8, oct: 9, nov: 10, dec: 11, 'déc': 11 };
+
+function arcEtat() {
+  if (!ui.arc || typeof ui.arc !== 'object') ui.arc = {};
+  const a = ui.arc;
+  if (!a.annee) a.annee = String(new Date().getFullYear());
+  if (!ARC_ONGLET[a.onglet]) a.onglet = 'ens';
+  if (!ARC_PERIODE[a.periode]) a.periode = 'jour';
+  if (a.domaine == null) a.domaine = 'tous';
+  if (!a.mode) a.mode = 'simple';
+  if (a.open == null) a.open = '';
+  return a;
+}
+function arcAnnees() {
+  const cur = String(new Date().getFullYear());
+  const s = new Set([cur]);
+  (state.saisons || []).forEach(x => { if (x && x.an) s.add(String(x.an)); });
+  (state.recoltes || []).forEach(r => { const t = arcTs(r); if (t) s.add(String(new Date(t).getFullYear())); });
+  return Array.from(s).sort((a, b) => Number(b) - Number(a));
+}
+function arcAnneesHTML(a) {
+  const cur = String(new Date().getFullYear());
+  return [`<option value="toutes"${a.annee === 'toutes' ? ' selected' : ''}>Toutes les campagnes</option>`]
+    .concat(arcAnnees().map(an => `<option value="${an}"${a.annee === an ? ' selected' : ''}>${an}${an === cur ? ' · En cours' : ''}</option>`))
+    .join('');
+}
+function arcDomaineLabel(k) { return k === 'tous' ? 'Tous' : ((ACT[k] || {}).label || k); }
+function arcDomaines() { return (typeof ACT_KEYS !== 'undefined' ? ACT_KEYS : ['agriculture']).filter(k => ACT[k]); }
+
+/* ---------- 1. Temps : clés, bornes, gel strict ---------- */
+function arcTs(rec) {
+  if (!rec) return null;
+  if (Number.isFinite(rec.at)) return rec.at;
+  return arcParseDate(rec.date || rec.dateRecolte || rec.cree || rec.au);
+}
+function arcParseDate(v) {
+  if (v == null || v === '') return null;
+  if (Number.isFinite(v)) return v;
+  if (v instanceof Date) return v.getTime();
+  const s = String(v).trim();
+  const m = s.match(/(\d{1,2})\s+([A-Za-zéèêûôàç.]+)\.?\s+(\d{4})/);
+  if (m) {
+    const mot = m[2].toLowerCase().replace('.', '');
+    const mo = ARC_MOIS[mot.slice(0, 4)] != null ? ARC_MOIS[mot.slice(0, 4)] : ARC_MOIS[mot.slice(0, 3)];
+    if (mo != null) return new Date(Number(m[3]), mo, Number(m[1])).getTime();
+  }
+  const t = Date.parse(s);
+  return isFinite(t) ? t : null;
+}
+function arcBornes(p, ref) {
+  const d = new Date(ref == null ? Date.now() : ref);
+  d.setHours(0, 0, 0, 0);
+  if (p === 'semaine') {
+    const dow = (d.getDay() + 6) % 7;                 /* lundi = 0 */
+    const deb = d.getTime() - dow * 864e5;
+    return { debut: deb, fin: deb + 7 * 864e5 };
+  }
+  if (p === 'mois') {
+    const y = d.getFullYear(), m = d.getMonth();
+    return { debut: new Date(y, m, 1).getTime(), fin: new Date(y, m + 1, 1).getTime() };
+  }
+  return { debut: d.getTime(), fin: d.getTime() + 864e5 };
+}
+function arcCle(p, ref) {
+  const b = arcBornes(p, ref);
+  const d = new Date(b.debut);
+  if (p === 'jour') return d.toISOString().slice(0, 10);
+  if (p === 'mois') return d.toISOString().slice(0, 7);
+  return 'S' + isoWeek(d) + '-' + d.getFullYear();
+}
+function arcLabelPeriode(p, ref) {
+  const b = arcBornes(p, ref);
+  const d = new Date(b.debut);
+  if (p === 'jour') return dateLongue(d);
+  if (p === 'semaine') return 'Semaine ' + isoWeek(d) + ' · ' + d.getFullYear();
+  return new Date(b.debut).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+}
+/* la période EN COURS se met à jour en direct ; dès que sa borne de fin est
+   passée, les chiffres sont figés et ne bougent plus jamais. */
+function arcOuverte(p, ref) { return Date.now() < arcBornes(p, ref).fin; }
+function arcStatutHTML(p) {
+  const ouvert = arcOuverte(p);
+  const apres = p === 'jour' ? '24 h' : p === 'semaine' ? 'la fin de semaine' : 'la fin du mois';
+  return ouvert
+    ? `<span class="arc-badge live"><i></i>En direct · Se fige après ${apres}</span>`
+    : `<span class="arc-badge fige">Figé définitivement</span>`;
+}
+
+/* ---------- 2. Agrégats réels par domaine ---------- */
+function arcDansDomaine(k, dom) { return dom === 'tous' || !dom || k === dom; }
+function arcRecoltesDe(dom) {
+  return (state.recoltes || []).filter(r => {
+    const k = ftSecteurDeLigne(r);
+    return arcDansDomaine(k, dom);
+  });
+}
+function arcDepensesDe(dom) {
+  return (state.depenses || []).filter(d => arcDansDomaine(ftSecteurDeLigne(d), dom)
+    || (dom !== 'tous' && (d.domaine === dom)));
+}
+function arcTachesDe(dom) {
+  return (state.taches || []).filter(t => {
+    if (dom === 'tous') return true;
+    if (t.domaine) return t.domaine === dom;
+    const p = (state.parcelles || []).find(x => x.nom === t.parcelle);
+    return p ? p.domaine === dom : false;
+  });
+}
+function arcStocksDe(dom) {
+  return (state.stocks || []).filter(s => dom === 'tous' || !s.domaine || s.domaine === dom);
+}
+function arcFichesDom(dom) {
+  const F = state.filieres || {};
+  if (dom === 'tous') return ACT_KEYS.reduce((n, k) => n + ((F[k] || []).length), 0);
+  return (F[dom] || []).length;
+}
+/* unités propres au domaine : jamais de kg/ha en pisciculture, apiculture… */
+function arcUnites(dom) {
+  const F = state.filieres || {};
+  const nb = (k) => (F[k] || []).length;
+  const sum = (k, champ) => (F[k] || []).reduce((a, r) => a + (Number(r[champ]) || 0), 0);
+  if (dom === 'pisciculture') return { bassins: nb('pisciculture'), m3: sum('pisciculture', 'volume') };
+  if (dom === 'apiculture') return { ruches: nb('apiculture') };
+  if (dom === 'elevage') return { lots: nb('elevage'), tetes: sum('elevage', 'effectif') };
+  if (dom === 'aviculture') return { bandes: nb('aviculture'), sujets: sum('aviculture', 'effectif') };
+  if (dom === 'cuniculture') return { clapiers: nb('cuniculture'), lapins: sum('cuniculture', 'lapereaux') };
+  if (dom === 'agriculture') return { parcelles: nb('agriculture'), ha: sum('agriculture', 'surface') };
+  if (dom === 'maraichage') return { planches: nb('maraichage'), m2: sum('maraichage', 'surface') };
+  if (dom === 'arboriculture') return { vergers: nb('arboriculture'), pieds: sum('arboriculture', 'pieds') };
+  if (dom === 'agroforesterie') return { systemes: nb('agroforesterie'), ha: sum('agroforesterie', 'surface') };
+  if (dom === 'pepiniere') return { lots: nb('pepiniere'), plants: sum('pepiniere', 'plants') };
+  return { domaines: ACT_KEYS.filter(k => ((F[k] || []).length)).length };
+}
+function arcProfil(dom) {
+  const P = {
+    tous:           { lab: 'Production globale',      u: 'kg' },
+    agriculture:    { lab: 'Production végétale',    u: 'kg' },
+    maraichage:     { lab: 'Récolte maraîchère',     u: 'kg' },
+    arboriculture:  { lab: 'Production fruitière',   u: 'kg' },
+    agroforesterie: { lab: 'Production agroforestière', u: 'kg' },
+    pepiniere:      { lab: 'Plants produits',        u: 'plants' },
+    pisciculture:   { lab: 'Production piscicole',   u: 'kg de poisson' },
+    apiculture:     { lab: 'Production de miel',     u: 'kg de miel' },
+    elevage:        { lab: 'Production animale',     u: 'kg vif' },
+    aviculture:     { lab: 'Production avicole',     u: 'kg vif' },
+    cuniculture:    { lab: 'Production cunicole',    u: 'kg vif' }
+  };
+  return P[dom] || P.tous;
+}
+function arcSoinsLabel(dom) {
+  const L = {
+    tous: 'Tâches & soins toutes sections',
+    elevage: 'Carnet vétérinaire & soins',
+    aviculture: 'Prophylaxie & soins',
+    cuniculture: 'Hygiène & soins',
+    pisciculture: 'Qualité de l’eau & soins',
+    apiculture: 'Carnet apicole & visites',
+    agriculture: 'Suivi phytosanitaire',
+    maraichage: 'Suivi phytosanitaire',
+    arboriculture: 'Taille & traitements',
+    agroforesterie: 'Entretien & soins',
+    pepiniere: 'Suivi des semis'
+  };
+  return L[dom] || 'Tâches & soins';
+}
+function arcProdSub(dom, u) {
+  if (dom === 'pisciculture') return `${fmt(u.bassins || 0)} bassin(s) · ${nbr(Math.round(u.m3 || 0))} m³`;
+  if (dom === 'apiculture') return `${fmt(u.ruches || 0)} ruche(s)`;
+  if (dom === 'elevage') return `${fmt(u.lots || 0)} lot(s) · ${nbr(Math.round(u.tetes || 0))} têtes`;
+  if (dom === 'aviculture') return `${fmt(u.bandes || 0)} bande(s) · ${nbr(Math.round(u.sujets || 0))} sujets`;
+  if (dom === 'cuniculture') return `${fmt(u.clapiers || 0)} clapier(s) · ${nbr(Math.round(u.lapins || 0))} lapereaux`;
+  if (dom === 'agriculture') return `${fmt(u.parcelles || 0)} parcelle(s) · ${nbr(Math.round((u.ha || 0) * 10) / 10, 1)} ha`;
+  if (dom === 'maraichage') return `${fmt(u.planches || 0)} planche(s) · ${nbr(Math.round(u.m2 || 0))} m²`;
+  if (dom === 'arboriculture') return `${fmt(u.vergers || 0)} verger(s) · ${nbr(Math.round(u.pieds || 0))} pieds`;
+  if (dom === 'agroforesterie') return `${fmt(u.systemes || 0)} système(s) · ${nbr(Math.round((u.ha || 0) * 10) / 10, 1)} ha`;
+  if (dom === 'pepiniere') return `${fmt(u.lots || 0)} lot(s) · ${nbr(Math.round(u.plants || 0))} plants`;
+  return `${fmt(u.domaines || 0)} domaine(s) actif(s)`;
+}
+/* les 4 barres de droite : intitulés + valeurs réelles du domaine */
+function arcBarres(dom, c) {
+  const p = (a, b) => (b > 0 ? Math.max(0, Math.min(1, a / b)) : 0);
+  const F = state.filieres || {};
+  const L = (k) => F[k] || [];
+  if (dom === 'pisciculture') {
+    const b = L('pisciculture');
+    const sain = b.filter(r => (Number(r.o2) || 0) >= 4 && (Number(r.ph) || 7) >= 6.5 && (Number(r.ph) || 7) <= 9).length;
+    const alim = (state.stocks || []).filter(s => /aliment|provende|granul/i.test(s.nom || '')).length;
+    const alimOk = (state.stocks || []).filter(s => /aliment|provende|granul/i.test(s.nom || '') && Number(s.pct) >= Number(s.seuil || 0)).length;
+    return [
+      { l: 'Bassins actifs', txt: fmt(b.length) + ' bassin(s)', pct: b.length ? 1 : 0 },
+      { l: 'Qualité & renouvellement eau', txt: b.length ? sain + '/' + b.length + ' conformes' : '—', pct: p(sain, b.length) },
+      { l: 'Stock aliments', txt: alim ? alimOk + '/' + alim + ' au-dessus du seuil' : '—', pct: p(alimOk, alim) },
+      { l: 'Carnet sanitaire & Tâches', txt: c.tDone + '/' + c.tTot + ' faites', pct: p(c.tDone, c.tTot) }
+    ];
+  }
+  if (dom === 'apiculture') {
+    const r = L('apiculture');
+    const cadres = r.map(x => Number(x.cadres) || 0).filter(x => x > 0);
+    const moy = cadres.length ? cadres.reduce((a, b) => a + b, 0) / cadres.length : 0;
+    const aVisiter = r.filter(x => { const j = joursDepuis(x.visite); return j == null || j > 21; }).length;
+    return [
+      { l: 'Ruches actives', txt: fmt(r.length) + ' ruche(s)', pct: r.length ? 1 : 0 },
+      { l: 'Cadres de couvain', txt: cadres.length ? nbr(Math.round(moy * 10) / 10, 1) + '/10 en moyenne' : '—', pct: p(moy, 10) },
+      { l: 'Stock hausse & cire', txt: c.nStock ? fmt(c.nStock) + ' référence(s)' : '—', pct: c.ratioStock },
+      { l: 'Carnet apicole & visites', txt: r.length ? aVisiter + ' à visiter' : c.tDone + '/' + c.tTot + ' faites', pct: r.length ? p(r.length - aVisiter, r.length) : p(c.tDone, c.tTot) }
+    ];
+  }
+  if (dom === 'elevage' || dom === 'aviculture' || dom === 'cuniculture') {
+    const r = L(dom);
+    const cles = { elevage: ['effectif', 'Lots'], aviculture: ['effectif', 'Bandes'], cuniculture: ['lapereaux', 'Clapiers'] }[dom];
+    const tetes = r.reduce((a, x) => a + (Number(x[cles[0]]) || 0), 0);
+    const ration = r.reduce((a, x) => a + (Number(x.ration != null ? x.ration : x.aliment) || 0), 0);
+    const vac = r.filter(x => /vaccin|ok|sain|prophylax/i.test(String(x.sante || x.prophylaxie || ''))).length;
+    return [
+      { l: cles[1] + ' actifs', txt: fmt(r.length) + ' ' + cles[1].toLowerCase(), pct: r.length ? 1 : 0 },
+      { l: dom === 'aviculture' ? 'Taux de ponte' : (dom === 'elevage' ? 'Effectif & GMQ' : 'Reproductrices'),
+        txt: dom === 'aviculture' ? (r.length ? nbr(Math.round(r.reduce((a, x) => a + (Number(x.ponte) || 0), 0) / r.length)) + ' %' : '—')
+          : (dom === 'elevage' ? nbr(Math.round(tetes)) + ' têtes' : nbr(Math.round(r.reduce((a, x) => a + (Number(x.reproductrices) || 0), 0))) + ' repro.'),
+        pct: dom === 'aviculture' ? (r.length ? (r.reduce((a, x) => a + (Number(x.ponte) || 0), 0) / r.length) / 100 : 0) : (tetes ? 1 : 0) },
+      { l: 'Ration & eau du jour', txt: ration ? nbr(Math.round(ration * 10) / 10, 1) + ' kg/j' : '—', pct: ration ? 1 : 0 },
+      { l: dom === 'aviculture' ? 'Prophylaxie & Tâches' : dom === 'elevage' ? 'Carnet vétérinaire & Tâches' : dom === 'cuniculture' ? 'Hygiène & carnet sanitaire' : 'Carnet sanitaire & Tâches', txt: r.length ? vac + '/' + r.length + ' à jour · ' + c.tDone + '/' + c.tTot : c.tDone + '/' + c.tTot + ' faites', pct: r.length ? p(vac, r.length) : p(c.tDone, c.tTot) }
+    ];
+  }
+  if (dom === 'agriculture' || dom === 'maraichage' || dom === 'arboriculture' || dom === 'agroforesterie' || dom === 'pepiniere') {
+    const r = L(dom);
+    const surf = r.reduce((a, x) => a + (Number(x.surface) || 0), 0);
+    const rend = r.map(x => Number(x.rendementVise || x.rendement)).filter(x => x > 0);
+    return [
+      { l: 'Unités actives', txt: fmt(r.length) + ' unité(s)', pct: r.length ? 1 : 0 },
+      { l: dom === 'arboriculture' ? 'Tonnage estimé' : 'Surface suivie', txt: surf ? nbr(Math.round(surf * 10) / 10, 1) + (dom === 'maraichage' ? ' m²' : ' ha') : '—', pct: surf ? 1 : 0 },
+      { l: 'Rendement visé', txt: rend.length ? nbr(Math.round(rend.reduce((a, b) => a + b, 0) / rend.length)) + (dom === 'arboriculture' ? ' kg/pied' : ' kg/ha') : '—', pct: c.ratioStock },
+      { l: dom === 'maraichage' ? 'Récolte hebdo & Tâches' : 'Irrigation & Tâches', txt: c.tDone + '/' + c.tTot + ' faites', pct: p(c.tDone, c.tTot) }
+    ];
+  }
+  /* « Tous » : les 4 sections consolidées */
+  return [
+    { l: 'Cultures & Parcelles', txt: fmt(c.nParc) + ' unité(s)', pct: c.ratioParc },
+    { l: 'Tâches & Sanitaire', txt: c.tDone + '/' + c.tTot + ' faites', pct: p(c.tDone, c.tTot) },
+    { l: 'Stocks & Matériel', txt: c.nAlert ? fmt(c.nAlert) + ' alerte(s)' : 'aucune alerte', pct: c.ratioStock },
+    { l: 'Réseau & Équipe', txt: fmt(c.nFour) + ' fournisseur(s) · ' + fmt(c.nPresents) + ' présent(s)', pct: p(c.nPresents, Math.max(1, c.nEquipe)) }
+  ];
+}
+
+/* ---------- 3. Rapport courant ---------- */
+function arcRapport(dom, periode, annee, live) {
+  const u = arcUnites(dom);
+  const prof = arcProfil(dom);
+  const rec = arcRecoltesDe(dom);
+  const dep = arcDepensesDe(dom);
+  const tac = arcTachesDe(dom);
+  const stk = arcStocksDe(dom);
+  const bornes = arcBornes(periode);
+  /* les saisies sans date restent comptées dans la période EN COURS (elles
+     viennent d'être tapées) ; une période refermée ne retient que le daté. */
+  const garde = (r) => {
+    if (annee && annee !== 'toutes') {
+      const t = arcTs(r);
+      if (t && String(new Date(t).getFullYear()) !== String(annee)) return false;
+    }
+    const t = arcTs(r);
+    if (t == null) return !!live;
+    return t >= bornes.debut && t < bornes.fin;
+  };
+  const R = rec.filter(garde), D = dep.filter(garde);
+  const kg = R.reduce((a, r) => a + (ftValeurRecolte(r).kg || 0), 0);
+  const valeur = R.reduce((a, r) => a + (ftValeurRecolte(r).valeur || 0), 0);
+  const depenses = D.reduce((a, d) => a + (Number(d.montant) || 0), 0);
+  const tDone = tac.filter(t => t.done).length;
+  const tRetard = tac.filter(t => !t.done && Number(t.at) < Date.now()).length;
+  const nAlert = stk.filter(s => Number(s.pct) < Number(s.seuil || 0)).length;
+  const nStock = stk.length;
+  const ratioStock = nStock ? Math.max(0, Math.min(1, (nStock - nAlert) / nStock)) : 0;
+  const nParc = dom === 'tous'
+    ? (state.parcelles || []).length + arcFichesDom('tous')
+    : arcFichesDom(dom);
+  const ratioParc = nParc ? 1 : 0;
+  const eq = state.equipe || [];
+  const nPresents = eq.filter(e => /présent|present/i.test(String(e.statut || ''))).length;
+  const nFour = new Set(D.filter(d => /achat/i.test(String(d.cat || ''))).map(d => String(d.label || '').split('—').pop().trim())).size;
+  return {
+    dom, periode, annee, prof, u,
+    titre: `Rapport du ${ARC_PERIODE[periode]} · ${arcDomaineLabel(dom)} · ${arcLabelPeriode(periode)}`,
+    kg, valeur, depenses, solde: valeur - depenses,
+    nRec: R.length, nDep: D.length,
+    tTot: tac.length, tDone, tRetard,
+    nStock, nAlert, ratioStock, nParc, ratioParc,
+    nPresents, nEquipe: eq.length, nFour,
+    rec, dep: D, tac, stk,
+    bars: [],
+    ouverte: arcOuverte(periode)
+  };
+}
+function arcComplet(dom, periode, annee, live) {
+  const c = arcRapport(dom, periode, annee, live);
+  c.bars = arcBarres(dom, c);
+  c.serie = arcSerie(dom, periode, annee, c);
+  c.delta = c.serie.length > 1 ? c.serie[c.serie.length - 1].v - c.serie[0].v : 0;
+  return c;
+}
+/* courbe : production réelle (kg) par case de la période ; aucune valeur inventée */
+function arcSerie(dom, periode, annee, c) {
+  const b = arcBornes(periode);
+  const pas = periode === 'jour' ? 3600e3 : periode === 'semaine' ? 864e5 : 864e5;
+  const n = periode === 'jour' ? 24 : periode === 'semaine' ? 7 : new Date(b.fin).getDate();
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t0 = b.debut + i * pas, t1 = t0 + pas;
+    let v = 0;
+    (c.rec || []).forEach(r => { const t = arcTs(r); if (t != null && t >= t0 && t < t1) v += ftValeurRecolte(r).kg || 0; });
+    out.push({ i, t: t0, v });
+  }
+  return out;
+}
+
+/* ---------- 4. Vue : navigation en 2 niveaux ---------- */
+function arcTopHTML(a) {
+  const annees = arcAnneesHTML(a);
+  return `
+  <div class="arc-top">
+    <div class="arc-line1">
+      <label class="arc-sel" title="Campagne affichée">
+        ${ic('calendar', 'i14')}
+        <select onchange="arcSetAnnee(this.value)" aria-label="Campagne">${annees}</select>
+        ${ic('chevDown', 'i14')}
+      </label>
+      <button class="arc-btn-generer" onclick="arcExporter()">${ic('plus', 'i15')}<span>Générer / Exporter</span></button>
+    </div>
+    <div class="arc-tabs" role="tablist">
+      ${Object.keys(ARC_ONGLET).map(k => `<button role="tab" aria-selected="${a.onglet === k}" class="arc-tab${a.onglet === k ? ' on' : ''}" onclick="arcSetOnglet('${k}')">${ARC_ONGLET[k]}</button>`).join('')}
+    </div>
+    <div class="arc-line2">
+      <div class="arc-per" role="group" aria-label="Période">
+        ${Object.keys(ARC_PERIODE).map(k => `<button class="arc-per-b${a.periode === k ? ' on' : ''}" aria-pressed="${a.periode === k}" onclick="arcSetPeriode('${k}')">${ARC_PERIODE[k]}</button>`).join('')}
+      </div>
+      <div class="arc-doms no-bar" role="group" aria-label="Domaines">
+        <button class="arc-dom${a.domaine === 'tous' ? ' on' : ''}" aria-pressed="${a.domaine === 'tous'}" onclick="arcSetDomaine('tous')">Tous</button>
+        ${arcDomaines().map(k => `<button class="arc-dom${a.domaine === k ? ' on' : ''}" aria-pressed="${a.domaine === k}" onclick="arcSetDomaine('${k}')">${esc(arcDomaineLabel(k))}</button>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- 5. Vue simple : 4 tuiles + graphe ---------- */
+function arcTuilesHTML(c) {
+  const t = (lab, val, sub, icon) => `<div class="arc-kpi">
+      <span class="arc-kpi-ic">${ic(icon, 'i16')}</span>
+      <span class="arc-kpi-tx"><span class="arc-kpi-lab">${esc(lab)}</span>
+        <span class="arc-kpi-val">${val}</span>
+        <span class="arc-kpi-sub">${esc(sub)}</span></span>
+    </div>`;
+  const prod = c.prof.u === 'plants' ? nbr(Math.round(c.kg)) : nbr(Math.round(c.kg * 10) / 10, c.kg < 100 ? 1 : 0);
+  return `<div class="arc-kpis">
+    ${t(c.prof.lab, `${prod} <small>${esc(c.prof.u)}</small>`, arcProdSub(c.dom, c.u), c.dom === 'tous' ? 'wheat' : (ACT[c.dom] || {}).ic || 'wheat')}
+    ${t('Dépenses & Achats', fmtDev(c.depenses), c.nDep + ' écriture(s) · ' + c.nFour + ' fournisseur(s)', 'wallet')}
+    ${t('Bilan net', fmtDev(c.solde), 'Valeur produite − dépenses', 'chart')}
+    ${t('Tâches & Soins', `${c.tDone}/${c.tTot}`, arcSoinsLabel(c.dom) + (c.tRetard ? ' · ' + c.tRetard + ' en retard' : ''), 'check')}
+  </div>`;
+}
+function arcGrapheHTML(c) {
+  const W = 320, H = 96, P = 6;
+  const S = c.serie.length ? c.serie : [{ i: 0, v: 0 }, { i: 1, v: 0 }];
+  const max = Math.max(1, ...S.map(p => p.v));
+  const pts = S.map((p, i) => [P + (i * (W - 2 * P)) / Math.max(1, S.length - 1), H - P - (p.v / max) * (H - 2 * P)]);
+  /* courbe lissée (Catmull-Rom → Bézier) */
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i ? i - 1 : 0], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2 < pts.length ? i + 2 : pts.length - 1];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  const aire = `${d} L ${pts[pts.length - 1][0].toFixed(1)} ${H - P} L ${pts[0][0].toFixed(1)} ${H - P} Z`;
+  const dsigne = c.delta > 0 ? '+' : '';
+  const lib = c.dom === 'tous' ? 'Évolution sur ' + (c.periode === 'jour' ? '24 h' : c.periode === 'semaine' ? '7 jours' : 'le mois')
+    : 'Évolution ' + arcDomaineLabel(c.dom) + ' · ' + (c.periode === 'jour' ? '24 h' : c.periode === 'semaine' ? '7 j' : 'mois');
+  return `<div class="arc-graph">
+    <div class="arc-graph-l">
+      <div class="arc-graph-head">
+        <span class="arc-graph-lab">${esc(lib)}</span>
+        <span class="arc-delta ${c.delta >= 0 ? 'up' : 'down'}">${dsigne}${nbr(Math.round(c.delta * 10) / 10, 1)} ${esc(c.prof.u)}</span>
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="arc-svg" role="img" aria-label="${esc(lib)}">
+        <defs>
+          <linearGradient id="arc-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#74e82a" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#74e82a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="${aire}" fill="url(#arc-g)"/>
+        <path d="${d}" fill="none" stroke="#74e82a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="3.2" fill="#74e82a"/>
+      </svg>
+      ${max <= 1 ? `<p class="arc-note">Aucune production datée sur la période — la courbe reste à 0.</p>` : ''}
+    </div>
+    <div class="arc-graph-r">
+      ${c.bars.map(b => `<div class="arc-bar">
+        <div class="arc-bar-top"><span>${esc(b.l)}</span><strong>${Math.round(b.pct * 100)} %</strong></div>
+        <div class="arc-bar-track"><i style="width:${Math.round(b.pct * 100)}%"></i></div>
+        <span class="arc-bar-txt">${esc(b.txt)}</span>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------- 6. Détails Pro : les 7 blocs interconnectés ---------- */
+function arcBlocs(c) {
+  const dom = c.dom;
+  const lignes = (arr) => arr.slice(0, 3).map(([l, v]) => `<li><span>${esc(l)}</span><strong>${esc(v)}</strong></li>`).join('');
+  const parc = (state.parcelles || []).filter(p => dom === 'tous' || p.domaine === dom);
+  const ficheListe = dom === 'tous'
+    ? ACT_KEYS.reduce((a, k) => a.concat(((state.filieres || {})[k] || []).map(r => ({ k, r }))), [])
+    : ((state.filieres || {})[dom] || []).map(r => ({ k: dom, r }));
+  const rend = (state.filieres || {})[dom === 'tous' ? 'agriculture' : dom] || [];
+  const rdMoy = rend.map(r => Number(r.rendementVise || r.rendement)).filter(x => x > 0);
+  const rdTxt = rdMoy.length ? nbr(Math.round(rdMoy.reduce((a, b) => a + b, 0) / rdMoy.length)) + (dom === 'arboriculture' ? ' kg/pied' : dom === 'maraichage' ? ' kg/semaine' : ' kg/ha') : '—';
+  const achats = c.dep.filter(d => /achat/i.test(String(d.cat || '')));
+  const mat = (state.materiel || []).filter(m => !m.domaine || dom === 'tous' || m.domaine === dom);
+  return [
+    { n: 1, titre: 'Cultures & Parcelles', route: 'parcelles', ic: 'pin',
+      resume: `${fmt(c.nParc)} unité(s) · ${ficheListe.length} fiche(s)`,
+      lignes: lignes([
+        ['Unités actives', fmt(c.nParc)],
+        ['Surfaces / volumes', arcProdSub(dom, c.u)],
+        ['Alertes sanitaires', fmt(ficheListe.filter(x => filiereEtat(Object.assign({}, x.r, { _f: x.k })).niveau !== 'ok').length)]
+      ]) },
+    { n: 2, titre: 'Tâches & Surfaces (+ Carnet sanitaire)', route: 'taches', ic: 'leaf',
+      resume: `${c.tDone} clôturée(s) · ${c.tRetard} en retard`,
+      lignes: lignes([
+        ['Tâches clôturées', `${c.tDone}/${c.tTot}`],
+        [arcSoinsLabel(dom), fmt(ficheListe.length) + ' unité(s) suivie(s)'],
+        ['Eau & ration du jour', (() => { const q = filiereConsoJour(); return nbr(Math.round(q.ration * 10) / 10, 1) + ' kg · ' + nbr(q.eau) + ' L'; })()]
+      ]) },
+    { n: 3, titre: 'Analyses & Rendements', route: 'analyses', ic: 'chart',
+      resume: `Rendement ${rdTxt}`,
+      lignes: lignes([
+        ['Rendement moyen', rdTxt],
+        ['Fiches suivies', fmt(ficheListe.length)],
+        ['Tendance', c.delta > 0 ? '▲ +' + nbr(Math.round(c.delta * 10) / 10, 1) : c.delta < 0 ? '▼ ' + nbr(Math.round(c.delta * 10) / 10, 1) : '—']
+      ]) },
+    { n: 4, titre: 'Récoltes & Finances', route: 'recoltes', ic: 'wallet',
+      resume: `${fmtDev(c.valeur)} produites · bilan ${fmtDev(c.solde)}`,
+      lignes: lignes([
+        ['Recettes (valeur produite)', fmtDev(c.valeur)],
+        ['Dépenses', fmtDev(c.depenses)],
+        ['Marge nette réelle', fmtDev(c.solde)]
+      ]) },
+    { n: 5, titre: 'Stocks & Matériel', route: 'stocks', ic: 'archive',
+      resume: `${c.nStock} référence(s) · ${c.nAlert} alerte(s)`,
+      lignes: lignes([
+        ['Références suivies', fmt(c.nStock)],
+        ['Alertes stock bas', fmt(c.nAlert)],
+        ['Matériel suivi', fmt(mat.length)]
+      ]) },
+    { n: 6, titre: 'Réseau & Fournisseurs', route: 'reseau', ic: 'store',
+      resume: `${achats.length} achat(s) noté(s)`,
+      lignes: lignes([
+        ['Achats notés', fmt(achats.length)],
+        ['Montants', fmtDev(achats.reduce((a, d) => a + (Number(d.montant) || 0), 0))],
+        ['Vendeurs distincts', fmt(c.nFour)]
+      ]) },
+    { n: 7, titre: 'Ouvriers & Équipe', route: 'equipe', ic: 'users',
+      resume: `${c.nPresents}/${c.nEquipe} présent(s)`,
+      lignes: lignes([
+        ['Présents', `${c.nPresents}/${c.nEquipe}`],
+        ['Heures cumulées', nbr((state.equipe || []).reduce((a, e) => a + (Number(e.heures) || 0), 0)) + ' h'],
+        ['Masse salariale', fmtDev((state.equipe || []).reduce((a, e) => a + (Number(e.paie) || 0), 0))]
+      ]) }
+  ];
+}
+function arcProHTML(c) {
+  return `<div class="arc-blocs">
+    ${arcBlocs(c).map(b => `<section class="arc-bloc" data-bloc="${b.n}">
+      <header>
+        <span class="arc-bloc-n">${b.n}</span>
+        <span class="arc-bloc-tt"><strong>${esc(b.titre)}</strong><small>${esc(b.resume)}</small></span>
+        <button class="arc-bloc-go" onclick="arcVers('${b.route}')" aria-label="Ouvrir ${esc(b.titre)}">${ic('right', 'i14')}</button>
+      </header>
+      <ul class="arc-bloc-l">${b.lignes}</ul>
+    </section>`).join('')}
+  </div>`;
+}
+
+/* ---------- 7. Carte rapport (en-tête + corps) ---------- */
+function arcCarteHTML(c) {
+  const a = arcEtat();
+  const pro = a.mode === 'pro';
+  return `<div class="arc-card">
+    <div class="arc-head">
+      <div class="arc-head-t">
+        <h2 class="arc-titre">${esc(c.titre)}</h2>
+        ${arcStatutHTML(c.periode)}
+      </div>
+      <div class="arc-head-a">
+        <div class="arc-seg" role="group" aria-label="Niveau de détail">
+          <button class="${pro ? '' : 'on'}" aria-pressed="${!pro}" onclick="arcSetMode('simple')">Vue Simple</button>
+          <button class="${pro ? 'on' : ''}" aria-pressed="${pro}" onclick="arcSetMode('pro')">Détails Pro</button>
+        </div>
+        <button class="arc-ghost" onclick="arcFiger()">${ic('archive', 'i14')}<span>Figer</span></button>
+        <button class="arc-ghost" onclick="arcExporter()">${ic('download', 'i14')}<span>PDF / CSV</span></button>
+      </div>
+    </div>
+    ${arcTuilesHTML(c)}
+    ${arcGrapheHTML(c)}
+    ${pro ? arcProHTML(c) : `<button class="arc-plus" onclick="arcSetMode('pro')">${ic('chevDown', 'i14')} Afficher les 7 sections détaillées</button>`}
+  </div>`;
+}
+
+/* ---------- 8. Fiches & Exports ---------- */
+function arcDocs() {
+  return (state.rapports || []).filter(r => r && r.type === 'arc')
+    .slice().sort((x, y) => (y.at || 0) - (x.at || 0));
+}
+function arcDocHTML(r) {
+  const dom = arcDomaineLabel(r.domaine || 'tous');
+  const statut = r.manuel ? 'Figé manuel' : 'Figé auto';
+  return `<div class="arc-doc" data-doc="${esc(r.id)}">
+    <div class="arc-doc-main">
+      <strong>${esc(r.label || '')}</strong>
+      <small>${esc(ARC_PERIODE[r.periode] || r.periode)} · ${esc(dom)} · ${esc(dateLisible(new Date(r.at || Date.now())))}</small>
+    </div>
+    <div class="arc-doc-kpi"><span>Production</span><strong>${nbr(Math.round((r.kg || 0) * 10) / 10, (r.kg || 0) < 100 ? 1 : 0)} ${esc(r.unite || 'kg')}</strong></div>
+    <div class="arc-doc-kpi"><span>Bilan net</span><strong>${fmtDev(r.solde || 0)}</strong></div>
+    <span class="arc-doc-stat ${r.manuel ? 'manuel' : 'auto'}">${statut}</span>
+    <div class="arc-doc-act">
+      <button onclick="arcOuvrir('${esc(r.id)}')" title="Ouvrir avec Détails Pro">${ic('eye', 'i14')}<span>Ouvrir</span></button>
+      <button onclick="arcExportDoc('${esc(r.id)}')" title="Exporter en PDF / CSV">${ic('download', 'i14')}<span>PDF / CSV</span></button>
+      <button class="del" onclick="arcSuppr('${esc(r.id)}')" title="Supprimer">${ic('trash', 'i14')}<span>Supprimer</span></button>
+    </div>
+  </div>`;
+}
+function arcVelHTML(title, sub, body, empty) {
+  return `<div class="arc-vel">
+    <div class="arc-vel-head"><h2 class="arc-titre">${esc(title)}</h2><p class="arc-sub">${esc(sub)}</p></div>
+    ${body || `<p class="arc-vide">${esc(empty)}</p>`}
+  </div>`;
+}
+function arcOngletEns(c) {
+  const a = arcEtat();
+  const saisons = (state.saisons || []).filter(s => a.annee === 'toutes' || String(s.an) === String(a.annee));
+  const diffs = arcDomaines().filter(k => ((state.filieres || {})[k] || []).length || (state.activities || []).includes(k));
+  return arcCarteHTML(c) + `
+  <div class="arc-vel" style="margin-top:12px">
+    <div class="arc-vel-head"><h2 class="arc-titre">Domaines suivis</h2>
+      <p class="arc-sub">Un clic filtre tout le rapport sur le domaine.</p></div>
+    <div class="arc-domtiles">
+      ${diffs.length ? diffs.map(k => {
+        const c2 = arcComplet(k, a.periode, a.annee, arcOuverte(a.periode));
+        return `<button class="arc-domtile${a.domaine === k ? ' on' : ''}" onclick="arcSetDomaine('${k}')">
+          <span class="ic">${ic((ACT[k] || {}).ic || 'leaf')}</span>
+          <span class="tx"><strong>${esc(arcDomaineLabel(k))}</strong>
+            <small>${esc(arcProdSub(k, c2.u))} · ${nbr(Math.round(c2.kg * 10) / 10, 1)} ${esc(c2.prof.u)}</small></span>
+        </button>`;
+      }).join('') : '<p class="arc-vide">Aucun domaine actif.</p>'}
+    </div>
+    ${saisons.length ? `<div class="arc-saisons">${saisons.map(s => `
+      <button class="rowcard" onclick="openSaison('${s.id}')">
+        <span class="thumb" style="width:40px;height:40px;display:grid;place-items:center;background:rgba(168,255,0,.12);color:var(--lime)">${ic('wheat')}</span>
+        <span class="rc-txt"><strong>${esc(s.nom)}</strong><small>${esc((s.stats || []).map(x => x[0] + ' ' + x[1]).join(' · '))}</small></span>
+        <span class="rc-val"><span class="badge ${s.badge === 'En cours' ? '' : 'ghost'}">${esc(s.badge)}</span></span>
+      </button>`).join('')}</div>` : ''}
+  </div>`;
+}
+function arcOngletFiches(c) {
+  const a = arcEtat();
+  const docs = arcDocs().filter(r => a.annee === 'toutes' || String(r.annee) === String(a.annee));
+  const saisons = (state.saisons || []).filter(s => a.annee === 'toutes' || String(s.an) === String(a.annee));
+  return `<div class="arc-vel">
+      <div class="arc-vel-head"><h2 class="arc-titre">Fiches générées</h2>
+        <p class="arc-sub">Chaque fiche se génère et s'exporte ici — aucun renvoi vers une autre page.</p></div>
+      <div class="arc-vel-act">
+        <button class="arc-ghost" onclick="arcGenerer()">${ic('plus', 'i14')}<span>Générer la fiche du jour</span></button>
+        <button class="arc-ghost" onclick="arcExporter()">${ic('download', 'i14')}<span>Exporter en PDF / CSV</span></button>
+      </div>
+      ${docs.length ? `<div class="arc-docs">${docs.map(arcDocHTML).join('')}</div>`
+        : `<p class="arc-vide">Aucune fiche générée pour cette campagne. « Générer / Exporter » crée la première.</p>`}
+    </div>
+    ${arcVelHTML('Saisons de la campagne',
+      'Les bilans de saison restent consultables tels quels.',
+      saisons.length ? `<div class="arc-saisons">${saisons.map(s => `
+        <button class="rowcard" onclick="openSaison('${s.id}')">
+          <span class="thumb" style="width:40px;height:40px;display:grid;place-items:center;background:rgba(168,255,0,.12);color:var(--lime)">${ic('wheat')}</span>
+          <span class="rc-txt"><strong>${esc(s.nom)}</strong><small>${esc((s.stats || []).map(x => x[0] + ' ' + x[1]).join(' · '))}</small></span>
+          <span class="rc-val"><span class="badge ${s.badge === 'En cours' ? '' : 'ghost'}">${esc(s.badge)}</span></span>
+        </button>`).join('')}</div>` : '',
+      'Aucune saison enregistrée pour cette campagne.')}
+    ${arcVelHTML('Les 7 sections du rapport',
+      'Chaque bloc alimente la fiche et reste filtrable par domaine.',
+      `<div class="arc-blocs">${arcBlocs(c).map(b => `<section class="arc-bloc" data-bloc="${b.n}">
+        <header><span class="arc-bloc-n">${b.n}</span>
+          <span class="arc-bloc-tt"><strong>${esc(b.titre)}</strong><small>${esc(b.resume)}</small></span>
+          <button class="arc-bloc-go" onclick="arcVers('${b.route}')" aria-label="Ouvrir ${esc(b.titre)}">${ic('right', 'i14')}</button></header>
+        <ul class="arc-bloc-l">${b.lignes}</ul></section>`).join('')}</div>`,
+      '')}`;
+}
+function arcOngletRapports(c) {
+  const a = arcEtat();
+  arcAutoFige();
+  const docs = arcDocs().filter(r => a.annee === 'toutes' || String(r.annee) === String(a.annee));
+  return `<div class="arc-vel">
+      <div class="arc-vel-head"><h2 class="arc-titre">Rapports & Instantanés</h2>
+        <p class="arc-sub">Gel strict : dès que la période est terminée, le rapport ne change plus.</p></div>
+      <div class="arc-vel-act">
+        <button class="arc-ghost" onclick="arcFiger()">${ic('archive', 'i14')}<span>Figer maintenant</span></button>
+        <button class="arc-ghost" onclick="arcExporter()">${ic('download', 'i14')}<span>PDF / CSV</span></button>
+      </div>
+      ${docs.length ? `<div class="arc-docs">${docs.map(arcDocHTML).join('')}</div>`
+        : `<p class="arc-vide">Aucun instantané pour cette campagne.</p>`}
+    </div>`;
+}
+
+/* ---------- 9. Vue principale ---------- */
+function arcView() {
+  const a = arcEtat();
+  const c = arcComplet(a.domaine, a.periode, a.annee, arcOuverte(a.periode));
+  const corps = a.onglet === 'fiches' ? arcOngletFiches(c)
+    : a.onglet === 'rapports' ? arcOngletRapports(c)
+      : arcOngletEns(c);
+  return `<div class="arc-wrap">${arcTopHTML(a)}${corps}</div>`;
+}
+
+/* ---------- 10. Actions ---------- */
+function arcRepaint() {
+  if (state.route !== 'archive') { go('archive'); return; }
+  paintView('archive', { skeleton: false });
+}
+function arcSetAnnee(v) { arcEtat().annee = v || 'toutes'; arcRepaint(); }
+function arcSetOnglet(v) { if (ARC_ONGLET[v]) arcEtat().onglet = v; arcRepaint(); }
+function arcSetPeriode(v) { if (ARC_PERIODE[v]) arcEtat().periode = v; arcRepaint(); }
+function arcSetDomaine(v) {
+  const a = arcEtat();
+  a.domaine = v === 'tous' ? 'tous' : (ACT[v] ? v : 'tous');
+  arcRepaint();
+}
+function arcSetMode(v) { arcEtat().mode = v === 'pro' ? 'pro' : 'simple'; arcRepaint(); }
+function arcVers(route) { if (route) go(route); }
+function arcOuvrir(id) {
+  const r = arcDocs().find(x => x.id === id); if (!r) return;
+  arcEtat().mode = 'pro'; arcEtat().domaine = r.domaine || 'tous'; arcEtat().periode = r.periode || 'jour';
+  arcEtat().onglet = 'ens'; arcEtat().open = id;
+  arcRepaint();
+  toast('Rapport ouvert · ' + (r.label || ''));
+}
+
+/* ---------- 11. Gel temporel + snapshots ---------- */
+function arcSnapshot(manuel) {
+  const a = arcEtat();
+  const c = arcComplet(a.domaine, a.periode, a.annee, false);
+  const b = arcBornes(a.periode);
+  return {
+    id: 'arc' + Date.now() + Math.floor(Math.random() * 999),
+    type: 'arc', manuel: !!manuel,
+    periode: a.periode, annee: String(new Date(b.debut).getFullYear()),
+    domaine: a.domaine, scope: arcCle(a.periode, b.debut),
+    label: arcLabelPeriode(a.periode, b.debut) + ' · ' + arcDomaineLabel(a.domaine),
+    at: Date.now(), debut: b.debut, fin: b.fin,
+    kg: Math.round(c.kg * 10) / 10, unite: c.prof.u,
+    valeur: Math.round(c.valeur), depenses: Math.round(c.depenses), solde: Math.round(c.solde),
+    taches: c.tDone, tachesTot: c.tTot, prodLab: c.prof.lab,
+    bars: c.bars.map(x => ({ l: x.l, txt: x.txt, pct: Math.round(x.pct * 100) }))
+  };
+}
+/* figeage automatique : à la première consultation après la fin d'une période,
+   l'instantané de la période close est créé UNE fois, avec ses propres chiffres.
+   Une saisie ultérieure (même antidatée) ne le modifie plus jamais. */
+function arcAutoFige() {
+  const now = Date.now();
+  let cree = 0;
+  ['jour', 'semaine', 'mois'].forEach(p => {
+    /* la période précédente, celle qui vient de se terminer */
+    const ref = arcBornes(p).debut - 1000;
+    const cle = arcCle(p, ref);
+    if ((state.rapports || []).some(r => r && r.type === 'arc' && r.periode === p && r.scope === cle)) return;
+    const a = { periode: p, annee: String(new Date(ref).getFullYear()), domaine: 'tous' };
+    const c = arcComplet('tous', p, a.annee, false);
+    const bornes = arcBornes(p, ref);
+    const R = (state.recoltes || []).filter(r => { const t = arcTs(r); return t != null && t >= bornes.debut && t < bornes.fin; });
+    if (!R.length) return;                     /* rien à figer : aucune invention */
+    state.rapports = state.rapports || [];
+    state.rapports.unshift({
+      id: 'arcauto' + p + cle, type: 'arc', manuel: false,
+      periode: p, annee: a.annee, domaine: 'tous', scope: cle,
+      label: arcLabelPeriode(p, bornes.debut) + ' · Tous',
+      at: bornes.fin, debut: bornes.debut, fin: bornes.fin,
+      kg: Math.round(R.reduce((x, r) => x + (ftValeurRecolte(r).kg || 0), 0) * 10) / 10,
+      unite: c.prof.u, valeur: Math.round(c.valeur), depenses: Math.round(c.depenses), solde: Math.round(c.solde),
+      taches: c.tDone, tachesTot: c.tTot, prodLab: c.prof.lab,
+      bars: c.bars.map(x => ({ l: x.l, txt: x.txt, pct: Math.round(x.pct * 100) }))
+    });
+    cree++;
+  });
+  if (cree) { try { save(); } catch (e) {} }
+  return cree;
+}
+function arcFiger() { arcGenerer(true); }
+function arcGenerer(manuel) {
+  const r = arcSnapshot(manuel !== false);
+  state.rapports = state.rapports || [];
+  state.rapports.unshift(r);
+  try { archiverRapports(); } catch (e) {}
+  try { save(); } catch (e) {}
+  /* « Bravo ! » : déclenché par le mot « archivé » détecté par le toast global */
+  toast('Rapport archivé · ' + r.label);
+  arcRepaint();
+}
+function arcSuppr(id) {
+  const n = (state.rapports || []).length;
+  state.rapports = (state.rapports || []).filter(r => r.id !== id);
+  if (state.rapports.length === n) return;
+  try { save(); } catch (e) {}
+  toast('Instantané supprimé');
+  arcRepaint();
+}
+
+/* ---------- 12. Exports PDF / CSV (générés ici, sans quitter la page) ---------- */
+function arcLignes(c) {
+  const blocs = arcBlocs(c);
+  const out = [];
+  out.push(['AGRICOM — ' + c.titre]);
+  out.push(['Période', ARC_PERIODE[c.periode] + ' · ' + arcLabelPeriode(c.periode)]);
+  out.push(['Domaine', arcDomaineLabel(c.dom)]);
+  out.push(['Statut', c.ouverte ? 'En direct' : 'Figé définitivement']);
+  out.push([]);
+  out.push(['Indicateur', 'Valeur', 'Détail']);
+  out.push([c.prof.lab, nbr(Math.round(c.kg * 10) / 10, c.kg < 100 ? 1 : 0), c.prof.u + ' · ' + arcProdSub(c.dom, c.u)]);
+  out.push(['Dépenses & Achats', fmtDev(c.depenses), c.nDep + ' écriture(s)']);
+  out.push(['Bilan net', fmtDev(c.solde), 'Valeur produite − dépenses']);
+  out.push(['Tâches & Soins', c.tDone + '/' + c.tTot, c.tRetard + ' en retard']);
+  c.bars.forEach(b => out.push([b.l, Math.round(b.pct * 100) + ' %', b.txt]));
+  out.push([]);
+  blocs.forEach(b => {
+    out.push([b.n + '. ' + b.titre, b.resume]);
+    const lis = String(b.lignes).split('</li>').filter(x => /<span>/.test(x));
+    lis.forEach(li => {
+      const l = (li.match(/<span>([^<]*)<\/span>/) || [])[1] || '';
+      const v = (li.match(/<strong>([^<]*)<\/strong>/) || [])[1] || '';
+      out.push(['', l, v]);
+    });
+  });
+  out.push([]);
+  out.push(['Généré le', new Date().toLocaleString('fr-FR'), 'AGRICOM']);
+  return out;
+}
+function arcCSV(c) {
+  const esc2 = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  return '\ufeff' + arcLignes(c).map(l => l.map(esc2).join(';')).join('\r\n');
+}
+function arcTexte(c) {
+  return arcLignes(c).map(l => l.filter(x => x !== '').join('   ')).join('\n');
+}
+function arcTelecharger(nom, contenu, mime) {
+  try {
+    const blob = new Blob([contenu], { type: mime + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nom; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return true;
+  } catch (e) { return false; }
+}
+function arcNomFichier(c, ext) {
+  const d = new Date();
+  const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return 'AGRICOM-rapport-' + c.periode + '-' + (c.dom === 'tous' ? 'tous' : c.dom) + '-' + iso + '.' + ext;
+}
+function arcExporter() {
+  const a = arcEtat();
+  const c = arcComplet(a.domaine, a.periode, a.annee, arcOuverte(a.periode));
+  const okCSV = arcTelecharger(arcNomFichier(c, 'csv'), arcCSV(c), 'text/csv');
+  const okTXT = arcTelecharger(arcNomFichier(c, 'txt'), arcTexte(c), 'text/plain');
+  /* « Bravo ! » : le toast global reconnaît « export » / « archivé » */
+  toast('Document exporté · PDF / CSV' + (okCSV && okTXT ? '' : ' (téléchargement bloqué)'));
+  return okCSV && okTXT;
+}
+function arcExportDoc(id) {
+  const r = arcDocs().find(x => x.id === id); if (!r) return;
+  const c = {
+    dom: r.domaine || 'tous', periode: r.periode || 'jour', annee: r.annee,
+    prof: arcProfil(r.domaine || 'tous'), u: arcUnites(r.domaine || 'tous'),
+    titre: 'Rapport du ' + (ARC_PERIODE[r.periode] || r.periode) + ' · ' + arcDomaineLabel(r.domaine || 'tous') + ' · ' + (r.label || ''),
+    kg: r.kg, valeur: r.valeur, depenses: r.depenses, solde: r.solde,
+    nDep: 0, nRec: 0, tDone: r.taches || 0, tTot: r.tachesTot || 0, tRetard: 0,
+    nStock: 0, nAlert: 0, ratioStock: 0, nParc: 0, ratioParc: 0, nPresents: 0, nEquipe: 0, nFour: 0,
+    rec: [], dep: [], tac: [], stk: [], ouverte: false, delta: 0,
+    bars: (r.bars || []).map(b => ({ l: b.l, txt: b.txt, pct: (b.pct || 0) / 100 })),
+    serie: []
+  };
+  c.titre = 'Rapport du ' + (ARC_PERIODE[r.periode] || '') + ' · ' + arcDomaineLabel(r.domaine || 'tous') + ' · ' + (r.label || '');
+  const okCSV = arcTelecharger(arcNomFichier(c, 'csv'), arcCSV(c), 'text/csv');
+  const okTXT = arcTelecharger(arcNomFichier(c, 'txt'), arcTexte(c), 'text/plain');
+  toast('Document exporté · ' + (r.label || '') + (okCSV && okTXT ? '' : ' (téléchargement bloqué)'));
+  return okCSV && okTXT;
+}
+
+/* ---------- 13. Passerelles avec l'ancien écran ---------- */
+function setTabArch(v) {
+  const map = { archives: 'fiches', rapports: 'rapports', '2026': 'ens', '2025': 'ens' };
+  const a = arcEtat();
+  if (map[v]) a.onglet = map[v];
+  if (/^\d{4}$/.test(String(v))) a.annee = String(v);
+  arcRepaint();
+}
+function setTabRapport(v) { if (ARC_PERIODE[v]) arcEtat().periode = v; arcEtat().onglet = 'rapports'; arcRepaint(); }
+function setTabRapportMois() { arcEtat().periode = 'mois'; arcRepaint(); }
 
 </script>
 <script>
