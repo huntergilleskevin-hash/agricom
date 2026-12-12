@@ -6689,7 +6689,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
    v2.91.0 — 1. NAVBAR PLUS AÉRÉE (rail 72 px, 3 blocs, tooltips, actif lime)
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (min-width:768px){
-  .sidebar{width:72px;box-sizing:border-box;padding:16px 8px 12px}
+  .sidebar{width:72px;box-sizing:border-box;padding:16px 4px 12px 12px}
   .sidebar .side-logo{margin-bottom:14px;justify-content:center;padding:4px 0}
   .side-scroll{overflow:visible}
   .side-links{display:flex;flex-direction:column;gap:6px;align-items:center;overflow:visible}
@@ -6718,7 +6718,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   .side-user .u-txt{display:none}
 }
 /* grand écran : le libellé reste masqué, le rail garde la même largeur de 72 px */
-@media (min-width:1200px){ .sidebar{width:72px;box-sizing:border-box;padding:18px 8px 12px} }
+@media (min-width:1200px){ .sidebar{width:72px;box-sizing:border-box;padding:18px 4px 12px 12px} }
 
 /* ---------- barre mobile : verre dépoli, boutons espacés, 360 px serein ---------- */
 @media (max-width:767px){
@@ -7325,72 +7325,6 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   .nav button.on svg{
     filter:none;
   }
-}
-
-/* ============================================================
-   v3.0.0 — NAVBAR LATÉRALE PC : un seul axe vertical
-   ------------------------------------------------------------
-   1. Le logo, les 11 icônes et l'avatar sont centrés sur l'axe de la barre.
-      Le décalage venait du padding asymétrique (12 px à gauche, 4 px à droite) :
-      il est rendu symétrique (8 px / 8 px), donc l'axe des icônes retombe
-      exactement sur le milieu de la barre.
-      Le retrait de 8 px ne s'applique QU'AU CALQUE DE L'ENCOCHE (#050a07),
-      jamais au conteneur des icônes : `left:8px; right:0` sur .side-cut-out,
-      comme avant.
-   2. Boutons de 40 px (h-10), écart régulier de 10 px (gap-2.5), séparateurs
-      à 6 px de marge (my-1.5).
-   3. La colonne d'icônes devient une zone de défilement discrète : sur une
-      fenêtre Chrome de 620 px de haut, les icônes gardent leur espacement et ne
-      se tassent plus (avant : hauteur de bouton réduite à 32,7 px et contenu
-      tronqué). Aucune barre visible.
-   ============================================================ */
-@media (min-width:768px){
-  /* la barre est un couloir de 72 px : 8 px de marge à gauche ET à droite.
-     (Avant : 10 px à gauche, 0 à droite → toutes les icônes étaient décalées
-     de 5 px vers la droite par rapport au milieu de la barre.) */
-  .app-shell > .sidebar.cutout-nav,
-  .sidebar.cutout-nav,
-  .sidebar{
-    padding:16px 8px 12px!important;box-sizing:border-box!important;
-    width:72px!important;flex:0 0 72px!important;
-  }
-  .sidebar.cutout-nav .side-logo{
-    justify-content:center;padding-left:0;padding-right:0;margin-bottom:12px!important;
-  }
-  /* zone centrale : défilement discret, sans barre visible */
-  .sidebar.cutout-nav .side-scroll{
-    display:flex;flex-direction:column;flex:1 1 auto;min-height:0;
-    overflow-y:auto!important;overflow-x:hidden!important;
-    scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;
-  }
-  .sidebar.cutout-nav .side-scroll::-webkit-scrollbar{display:none;width:0;height:0}
-  /* boutons : 40 px, écart 10 px, jamais compressés */
-  .sidebar.cutout-nav .side-links{
-    flex:0 0 auto;justify-content:flex-start!important;gap:10px;
-  }
-  .sidebar.cutout-nav .side-link,
-  .sidebar.cutout-nav .side-link:hover{
-    flex:0 0 auto;height:40px!important;min-height:40px;max-height:40px;
-    width:100%;display:flex;align-items:center;justify-content:center;
-  }
-  .sidebar.cutout-nav .side-link > .sl-ic{
-    width:40px;height:40px;flex:0 0 40px;margin:0 auto;
-  }
-  .sidebar.cutout-nav .side-sep{margin:6px auto!important;flex:0 0 auto}
-  .sidebar.cutout-nav .side-foot{flex:0 0 auto}
-  .sidebar.cutout-nav .side-user{justify-content:center}
-  /* Encoche #050a07 : uniquement un calque de fond, jamais le conteneur des icônes.
-     Retrait de 8 px à gauche (left:8px de la barre) et 0 à droite : le calque va
-     jusqu'au bord droit de la barre. Il vit dans `.side-scroll`, qui est déjà
-     décalé de 8 px par le padding : d'où `left:0` et `right:-8px` ici, ce qui
-     reproduit exactement `left:8px; right:0` par rapport à la barre. */
-  .sidebar.cutout-nav .side-cut-out{
-    left:0;right:-8px;width:auto;
-    transition:transform 320ms cubic-bezier(0.22,1,0.36,1);
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  .sidebar.cutout-nav .side-cut-out{transition:none!important}
 }
 
 </style>
@@ -17746,7 +17680,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.0.0 · navbar PC alignée';
+const BUILD = 'v3.0.1 · navbar PC revenue à la v2.99.2';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -23347,19 +23281,6 @@ function moveSideIndicator() {
   if (!links.length) return;
   const index = links.findIndex(l => l.classList.contains('on'));
   aside.classList.toggle('is-rail', aside.offsetWidth < 120);
-  /* v3.0.0 — la colonne d'icônes peut défiler sur un écran bas (620 px) :
-     l'entrée active est ramenée dans la zone visible, sans saut brusque. */
-  if (index >= 0) {
-    const sc = $('.side-scroll', aside);
-    const l = links[index];
-    if (sc && l) {
-      const haut = l.offsetTop, bas = haut + l.offsetHeight;
-      if (haut < sc.scrollTop || bas > sc.scrollTop + sc.clientHeight) {
-        const doux = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        sc.scrollTo({ top: Math.max(0, haut - (sc.clientHeight - l.offsetHeight) / 2), behavior: doux ? 'smooth' : 'auto' });
-      }
-    }
-  }
   aside.dataset.activeIndex = index < 0 ? '' : String(index);
   /* v2.93.0 — encoche glissante calculée sur le bouton actif (aucun autre changement) */
   const notch = $('.side-cut-out', aside);
