@@ -7211,6 +7211,9 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     transition:width 300ms cubic-bezier(0.22,1,0.36,1);
   }
   .nav-bg-c{
+    /* v2.98.0 — 88 × 64 à l'échelle 1 : cuvette de 30 px de profondeur, fond plat
+       de 60 px et coins de rayon 14. Le fond plat couvre toute la largeur de
+       l'icône active (±23 px) : plus aucun trait d'icône n'est rogné. */
     width:88px;height:64px;flex:0 0 88px;display:block;
     -webkit-backdrop-filter:blur(18px) saturate(140%);
     backdrop-filter:blur(18px) saturate(140%);
@@ -17658,7 +17661,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v2.98.0 · analyses par domaine + navbar verre';
+const BUILD = 'v2.99.0 · analyses par domaine + creux 30 px';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -23175,7 +23178,7 @@ function shellHTML() {
     <span class="nav-bg" aria-hidden="true">
       <span class="nav-bg-l"></span>
       <svg class="nav-bg-c" width="88" height="64" viewBox="0 0 88 64" aria-hidden="true" focusable="false">
-        <path d="M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z" fill="rgba(16,30,22,0.72)"/>
+        <path d="M 0,0 L 0,16 A 14,14 0 0 0 14,30 L 74,30 A 14,14 0 0 0 88,16 L 88,0 L 88,64 L 0,64 Z" fill="rgba(16,30,22,0.72)"/>
       </svg>
       <span class="nav-bg-r"></span>
     </span>
@@ -23311,11 +23314,15 @@ function moveNavPill() {
   const rb = bar.getBoundingClientRect(), ro = on.getBoundingClientRect();
   const notchX = (ro.left - rb.left) + ro.width / 2;
   cradle.style.opacity = '1';
-  if (bgL) bgL.style.width = Math.max(0, notchX - 44) + 'px';
-  /* premier onglet sur petit écran : notchX − 44 < 0. Le bloc gauche est écrêté à 0,
-     mais le SVG doit rester centré sur le creux — il glisse donc de l'écart négatif. */
+  /* v2.98.0 — le moteur du creux est un CERCLE EXACT de rayon 27 centré sur l'icône
+     active : il effleure le haut du cercle #74e82a (r 23, top −9), donc plus aucune
+     icône voisine n'est rognée (l'ancien creux de 36 px mordait sur « Profil » et
+     sur « Accueil » en 360 px). La forme SVG est rognée par le bas de la barre et
+     glissée par pas de 1 px : `marginLeft` entier, jamais de couture. */
+  const notchXr = Math.round(notchX);
+  if (bgL) bgL.style.width = Math.max(0, notchXr - 44) + 'px';
   const bgC = $('.nav-bg-c', bar);
-  if (bgC) bgC.style.marginLeft = Math.min(0, notchX - 44) + 'px';
+  if (bgC) bgC.style.marginLeft = Math.min(0, notchXr - 44) + 'px';
   bar.style.setProperty('--notch-x', notchX + 'px');
   /* cercle : décalage horizontal exact, la transition CSS fait le glissement */
   /* le berceau (46 px) se déplace dans la barre ; le cercle reste centré dedans */
