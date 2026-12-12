@@ -7178,13 +7178,23 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     overflow:visible;
     --notch-x:50%;
   }
-  /* le fond #0c1610 est le SEUL calque creusé : le cercle et les icônes ne sont jamais rognés */
+  /* v2.96.1 — fond en 3 blocs, berceau concave SVG. Aucun masque, aucune distorsion. */
   .nav-bg{
-    position:absolute;inset:0;z-index:0;pointer-events:none;background:#0c1610;
-    box-shadow:0 -10px 26px -18px rgba(0,0,0,.9);
-    -webkit-mask-image:radial-gradient(circle 31px at var(--notch-x) 4px, transparent 30px, black 31px);
-    mask-image:radial-gradient(circle 31px at var(--notch-x) 4px, transparent 30px, black 31px);
-    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    display:flex;align-items:stretch;
+    background:transparent!important;         /* le parent ne masque jamais le creux #050a07 */
+    -webkit-mask-image:none!important;mask-image:none!important;
+  }
+  .nav-bg-l{
+    width:calc(50% - 44px);flex:0 0 auto;background:#0c1610;
+    transition:width 300ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .nav-bg-c{width:88px;height:64px;flex:0 0 88px;display:block}
+  .nav-bg-r{flex:1 1 auto;background:#0c1610}
+  /* préférence système : plus de glissement, positionnement instantané */
+  @media (prefers-reduced-motion:reduce){
+    .nav-bg-l,.nav-cradle{transition:none!important}
+    .nav-circle{transition:none!important}
   }
   .nav::before,.nav::after{content:none!important;display:none!important}
 
@@ -7202,35 +7212,40 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     animation:none!important;transform:none!important;box-shadow:none!important;
   }
   /* icône active : centrée au pixel dans le cercle #74e82a.
-     Le bouton (52 px) la centre ; le cercle est posé à top:-12 px, donc on
-     remonte l'icône de 21 px : les deux centres coïncident au pixel près. */
+     Le bouton (52 px) la centre ; le cercle est posé à top:-16 px, donc on
+     remonte l'icône de 25 px : les deux centres coïncident au pixel près. */
   .nav button.on svg,.nav button.on .sl-ic{
     color:#050a07!important;filter:none!important;animation:none!important;
     margin:0!important;position:static!important;
-    transform:translateY(-21px)!important;
+    transform:translate(var(--nt-ic-dx,0px),-25px)!important;
   }
   .nav button.on::after{content:none!important}
 
   /* cercle actif : 46px #74e82a, halo, posé à top:-12px du haut de la barre */
   .nav-cradle{
     position:absolute;left:0;bottom:0;z-index:1;pointer-events:none;opacity:0;
-    width:58px;height:64px;background:transparent;
+    width:46px;height:64px;background:transparent;
     transition:transform 300ms cubic-bezier(0.22,1,0.36,1),opacity .18s linear;
     will-change:transform;
   }
   .nav-cradle::before{content:none!important}
+  /* cercle actif : 46 px, posé à top:-16px ; son bas arrive à y=30 face au creux
+     du SVG (y=36) → liseré sombre #050a07 de 6 px, obtenu par la géométrie seule. */
   .nav-circle{
-    position:absolute;left:50%;top:-12px;transform:translateX(-50%);
+    position:absolute;left:50%;top:-16px;transform:translateX(-50%);
     width:46px;height:46px;border-radius:50%;
     background:#74e82a;
-    box-shadow:0 0 16px rgba(116,232,42,0.45);
+    box-shadow:0 0 14px rgba(116,232,42,0.35);
     display:flex;align-items:center;justify-content:center;
+    padding:0;margin:0;line-height:0;
   }
   @media (max-width:767px){
     #view{padding-bottom:112px!important}
   }
   @media (max-width:380px){
-    .nav-cradle{width:54px}
+    /* v2.96.1 — la largeur du berceau reste 46 px : c'est elle qui sert au calcul
+       left = notchX − 23. La changer décalait le cercle de 4 px sous 380 px. */
+    .nav-cradle{width:46px}
     .nav button{height:50px}
     .nav button svg{width:21px!important;height:21px!important}
   }
@@ -22722,7 +22737,13 @@ function shellHTML() {
     </div>
   </div></div>
   <nav class="nav" aria-label="Navigation mobile">
-    <span class="nav-bg" aria-hidden="true"></span>
+    <span class="nav-bg" aria-hidden="true">
+      <span class="nav-bg-l"></span>
+      <svg class="nav-bg-c" width="88" height="64" viewBox="0 0 88 64" aria-hidden="true" focusable="false">
+        <path d="M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z" fill="#0c1610"/>
+      </svg>
+      <span class="nav-bg-r"></span>
+    </span>
     <span class="nav-cradle" aria-hidden="true"><span class="nav-circle"></span></span>
     <button data-tab="accueil" onclick="go('accueil')" aria-label="Accueil" aria-current="page">${ic('home')}</button>
     <button data-tab="culture" onclick="go('taches')" aria-label="Cultures et tâches">${ic('leaf')}</button>
@@ -22836,23 +22857,38 @@ function popSideIcon(link) {
   void link.offsetWidth;
   link.classList.add('icon-pop');
 }
-/* v2.93.0 — pilule mobile : glissement horizontal sous les 5 icônes */
+/* v2.96.1 — berceau concave SVG exact (88 × 64).
+   Géométrie imposée, aucune distorsion possible : la pièce centrale est un SVG
+   fixe, seules les largeurs des deux blocs #0c1610 varient.
+     · bloc gauche  : width = notchX − 44
+     · pièce SV      : 88 px, fixe
+     · bloc droit   : le reste (flexible)
+   Le cercle 46 px est posé à left = notchX − 23, top = −16 px.
+   Icônes, routes, clics et responsive : inchangés. */
 function moveNavPill() {
   const bar = $('.nav'), cradle = $('.nav-cradle');
   if (!bar || !cradle) return;
   const on = $('.nav button.on', bar);
-  if (!on) { cradle.style.opacity = '0'; return; }
-  /* mesure demandée : offsetLeft / offsetWidth du bouton actif */
-  const largeur = cradle.offsetWidth;                       /* 58 px : berceau */
-  const centre = on.offsetLeft + on.offsetWidth / 2;
+  const bgL = $('.nav-bg-l', bar);
+  if (!on) { cradle.style.opacity = '0'; if (bgL) bgL.style.width = 'calc(50% - 44px)'; return; }
+  /* mesure demandée : offsetLeft + offsetWidth / 2 du bouton actif */
+  const notchX = on.offsetLeft + on.offsetWidth / 2;
   cradle.style.opacity = '1';
-  /* --notch-x doit être la distance depuis le bord gauche VISIBLE de la barre :
-     offsetLeft est mesuré depuis l'intérieur du padding, donc on publie les deux */
-  const padGauche = bar.clientLeft || 0;
-  bar.style.setProperty('--notch-x', (centre + padGauche) + 'px');
-  cradle.style.transform = 'translateX(' + Math.round(centre - largeur / 2) + 'px)';
-  /* le masque de la barre se creuse exactement sous le cercle */
-  bar.style.setProperty('--notch-x', centre + 'px');
+  if (bgL) bgL.style.width = Math.max(0, notchX - 44) + 'px';
+  /* premier onglet sur petit écran : notchX − 44 < 0. Le bloc gauche est écrêté à 0,
+     mais le SVG doit rester centré sur le creux — il glisse donc de l'écart négatif. */
+  const bgC = $('.nav-bg-c', bar);
+  if (bgC) bgC.style.marginLeft = Math.min(0, notchX - 44) + 'px';
+  bar.style.setProperty('--notch-x', notchX + 'px');
+  /* cercle : décalage horizontal exact, la transition CSS fait le glissement */
+  cradle.style.transform = 'translateX(' + (notchX - 23) + 'px)';
+  /* offsetLeft/offsetWidth sont arrondis au pixel par le navigateur ; l'icône, elle,
+     est centrée sur la position réelle (sous-pixel). On publie l'écart pour que
+     l'icône reste au centre exact du cercle, quelle que soit la largeur. */
+  try {
+    const r = on.getBoundingClientRect();
+    bar.style.setProperty('--nt-ic-dx', (notchX - (r.left + r.width / 2)) + 'px');
+  } catch (e) {}
 }
 
 /* v2.95.0 — le creux est recalculé à chaque changement de largeur (ResizeObserver) */
