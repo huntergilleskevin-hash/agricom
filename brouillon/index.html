@@ -7313,42 +7313,12 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 }
 
 /* ============================================================
-   v2.99.0 — VERRE « INTELLIGENT » de la barre mobile
-   Le verre ne se contente plus d'être translucide : il dose sa propre
-   lisibilité au lieu de bloquer la vue derrière lui.
-     1. bande de lecture sous les icônes — dégradé, jamais une bande pleine ;
-     2. masque radial : la zone du cercle actif et du creux reste nette,
-        le verre s'y efface (le #050a07 du creux reste franc) ;
-     3. liseré de lumière en haut, ombre portée douce en bas ;
-     4. icônes texturées d'une ombre courte : contraste garanti sur les
-        photos claires comme sur le noir, sans assombrir le verre.
+   v2.99.1 — lisibilité des icônes sur le verre
+   Le verre reste celui de la consigne ; seule la couche de texte qui défile
+   derrière est neutralisée, par une ombre courte de 1 px sous chaque trait.
    ============================================================ */
 @media (max-width:767px){
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
-    /* 1 + 2 : bande de lecture, évidée autour du creux actif */
-    .nav::before{
-      content:''!important;display:block!important;
-      position:absolute;left:0;right:0;bottom:0;height:46px;z-index:1;
-      pointer-events:none;border-radius:0 0 26px 26px;
-      background:linear-gradient(180deg,
-        rgba(4,10,7,0) 0%,
-        rgba(4,10,7,.28) 55%,
-        rgba(4,10,7,.46) 100%);
-      -webkit-mask-image:radial-gradient(circle 46px at var(--notch-x,50%) 0px, transparent 98%, #000 100%);
-      mask-image:radial-gradient(circle 46px at var(--notch-x,50%) 0px, transparent 98%, #000 100%);
-    }
-    /* 3 : reflet supérieur discret sur le calque de fond */
-    .nav-bg::before{
-      content:'';position:absolute;left:14px;right:14px;top:0;height:1px;z-index:1;
-      background:linear-gradient(90deg,
-        rgba(255,255,255,0) 0%,
-        rgba(255,255,255,.22) 22%,
-        rgba(255,255,255,.10) 55%,
-        rgba(255,255,255,0) 100%);
-      pointer-events:none;
-    }
-  }
-  /* 4 : icônes lisibles quel que soit le fond qui défile */
+  /* icônes lisibles quel que soit le fond qui défile */
   .nav button svg{
     filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));
   }
@@ -7356,6 +7326,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     filter:none;
   }
 }
+
 
 </style>
 </head>
@@ -17704,7 +17675,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v2.99.0 · verre intelligent + projet allégé';
+const BUILD = 'v2.99.1 · navbar verre + bords 26 px';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
