@@ -9919,6 +9919,83 @@ function ftTuilesTaches(k) {
    de kg/ha ni de ha : leurs unités sont des têtes, kg/m³, kg/ruche,
    sujets, portées, ruches…
    ============================================================ */
+/* v2.98.0 — traduction des cartes « Analyses » par domaine.
+   `lab` = libellé du domaine, `unite` = unité de la mesure, le reste = textes.
+   `nom` sert au libellé de la barre du bas (« Végétal & Maraîchage »…). */
+const ANA_DOM_I18N = {
+  agriculture: { entete: { en: 'kg/ha · kg · ha', es: 'kg/ha · kg · ha' }, par: { fr: 'parcelle', en: 'plot', es: 'parcela' }, nom: { en: 'Agriculture', es: 'Agricultura' },
+    lab: { en: 'Agriculture', es: 'Agricultura' },
+    graph: { en: 'Harvests per month (kg)', es: 'Cosechas por mes (kg)' },
+    mesure: { en: 'Average yield', es: 'Rendimiento medio' },
+    unite: { en: 'kg/ha', es: 'kg/ha' },
+    pied: { en: 'Harvests ÷ plot area · kg/ha', es: 'Cosechas ÷ superficie de la parcela · kg/ha' } },
+  maraichage: { entete: { en: 'kg/m² · kg · beds', es: 'kg/m² · kg · camas' }, par: { fr: 'planche', en: 'bed', es: 'cama' }, nom: { en: 'Market gardening', es: 'Horticultura' },
+    lab: { en: 'Market gardening', es: 'Horticultura' },
+    graph: { en: 'Vegetable harvests (kg)', es: 'Cosechas hortícolas (kg)' },
+    mesure: { en: 'Yield (kg/m²)', es: 'Rendimiento (kg/m²)' },
+    unite: { en: 'kg/m²', es: 'kg/m²' },
+    pied: { en: 'Harvests ÷ bed area · kg/m²', es: 'Cosechas ÷ superficie de las camas · kg/m²' } },
+  arboriculture: { entete: { en: 'kg/tree · kg · orchards', es: 'kg/árbol · kg · huertos' }, par: { fr: 'verger', en: 'orchard', es: 'huerto' }, nom: { en: 'Orchards', es: 'Frutales' },
+    lab: { en: 'Arboriculture', es: 'Arboricultura' },
+    graph: { en: 'Fruit harvests (kg)', es: 'Cosechas de fruta (kg)' },
+    mesure: { en: 'Average per tree (kg)', es: 'Media por árbol (kg)' },
+    unite: { en: 'kg/tree', es: 'kg/árbol' },
+    pied: { en: 'Harvests ÷ trees tracked · kg/arbre', es: 'Cosechas ÷ árboles seguidos · kg/árbol' } },
+  agroforesterie: { entete: { en: 'kg · cover % · ha', es: 'kg · cobertura % · ha' }, par: { fr: 'parcelle', en: 'plot', es: 'parcela' }, nom: { en: 'Agroforestry', es: 'Agroforestería' },
+    lab: { en: 'Agroforestry', es: 'Agroforestería' },
+    graph: { en: 'Agroforestry production (kg)', es: 'Producción agroforestal (kg)' },
+    mesure: { en: 'Cover / Survival (%)', es: 'Cobertura / Supervivencia (%)' },
+    unite: { en: '%', es: '%' },
+    pied: { en: 'Share of tree cover declared on the plots', es: 'Parte de cobertura arbórea declarada en las parcelas' } },
+  pepiniere: { entete: { en: 'survival rate % · seedlings', es: 'tasa de arraigo % · plantas' }, par: { fr: 'planche', en: 'bed', es: 'cama' }, nom: { en: 'Nursery', es: 'Vivero' },
+    lab: { en: 'Nursery', es: 'Vivero' },
+    graph: { en: 'Seedlings produced per month', es: 'Plantas producidas por mes' },
+    mesure: { en: 'Survival rate (%)', es: 'Tasa de arraigo (%)' },
+    unite: { en: '%', es: '%' },
+    pied: { en: 'Ready seedlings ÷ raised seedlings', es: 'Plantas listas ÷ plantas levantadas' } },
+  elevage: { entete: { en: 'heads · kg/L produced · feed', es: 'cabezas · kg/L producidos · ración' }, par: { fr: 'lot', en: 'batch', es: 'lote' }, nom: { en: 'Livestock', es: 'Ganadería' },
+    lab: { en: 'Livestock', es: 'Ganadería' },
+    graph: { en: 'Herd production', es: 'Producción del ganado' },
+    mesure: { en: 'Average per batch', es: 'Media por lote' },
+    unite: { en: 'kg', es: 'kg' },
+    pied: { en: 'Production ÷ number of batches · kg per batch', es: 'Producción ÷ número de lotes · kg por lote' } },
+  pisciculture: { entete: { en: 'kg/m³ · biomass · survival %', es: 'kg/m³ · biomasa · supervivencia %' }, par: { fr: 'bassin', en: 'pond', es: 'estanque' }, nom: { en: 'Fish farming', es: 'Piscicultura' },
+    lab: { en: 'Fish farming', es: 'Piscicultura' },
+    graph: { en: 'Biomass & catches per month (kg)', es: 'Biomasa y capturas por mes (kg)' },
+    mesure: { en: 'Pond yield', es: 'Rendimiento del estanque' },
+    unite: { en: 'kg/m³', es: 'kg/m³' },
+    pied: { en: 'Biomass ÷ pond volume · kg/m³', es: 'Biomasa ÷ volumen del estanque · kg/m³' } },
+  apiculture: { entete: { en: 'kg/hive · honey · hives', es: 'kg/colmena · miel · colmenas' }, par: { fr: 'rucher', en: 'apiary', es: 'colmenar' }, nom: { en: 'Beekeeping', es: 'Apicultura' },
+    lab: { en: 'Beekeeping', es: 'Apicultura' },
+    graph: { en: 'Honey harvests per month (kg)', es: 'Cosechas de miel por mes (kg)' },
+    mesure: { en: 'Average per hive (kg)', es: 'Media por colmena (kg)' },
+    unite: { en: 'kg', es: 'kg' },
+    pied: { en: 'Honey harvested ÷ populated hives · kg/hive', es: 'Miel cosechado ÷ colmenas pobladas · kg/colmena' } },
+  aviculture: { entete: { en: 'eggs / kg · birds · survival %', es: 'huevos / kg · aves · supervivencia %' }, par: { fr: 'bande', en: 'flock', es: 'bandada' }, nom: { en: 'Poultry', es: 'Avicultura' },
+    lab: { en: 'Poultry', es: 'Avicultura' },
+    graph: { en: 'Laying & poultry production', es: 'Puesta y producción avícola' },
+    mesure: { en: 'Laying / survival rate (%)', es: 'Tasa de puesta / supervivencia (%)' },
+    unite: { en: '%', es: '%' },
+    pied: { en: 'Declared laying and flock survival', es: 'Puesta declarada y supervivencia de las bandadas' } },
+  cuniculture: { entete: { en: 'heads / kg · litters · survival %', es: 'sujetos / kg · camadas · supervivencia %' }, par: { fr: 'clapier', en: 'hutch', es: 'conejar' }, nom: { en: 'Rabbitry', es: 'Cunicultura' },
+    lab: { en: 'Rabbitry', es: 'Cunicultura' },
+    graph: { en: 'Rabbit production per month', es: 'Producción cunícola por mes' },
+    mesure: { en: 'Weanings / litters', es: 'Destetes / camadas' },
+    unite: { en: '', es: '' },
+    pied: { en: 'Litters and weanings recorded', es: 'Camadas y destetes registrados' } }
+};
+/* Traduit un champ de la fiche d'un domaine (fr = valeur de ANA_DOM). */
+function anaDomTxt(k, champ, fr) {
+  const L = (typeof langueActive === 'function') ? langueActive() : 'fr';
+  if (L === 'fr') return fr;
+  const F = ANA_DOM_I18N[k] && ANA_DOM_I18N[k][champ];
+  return (F && F[L]) || fr;
+}
+/* Libellé traduit d'un domaine : sert à la barre de filtres et aux sous-titres. */
+function anaDomLabel(k) {
+  const fr = (typeof ACT !== 'undefined' && ACT[k] && ACT[k].label) || k;
+  return anaDomTxt(k, 'lab', fr);
+}
 const ANA_DOM = {
   agriculture: {
     entete: 'kg/ha · kg · ha',
@@ -19958,6 +20035,7 @@ const I18N = {
     'kpi.yield': 'Rendement', 'kpi.water': 'Eau', 'kpi.soil': 'Sol · pH', 'kpi.health': 'Santé',
     'an.title': 'Analyses & Rendements', 'an.growth': 'Croissance & rendement · 30 jours',    'ana.trend': 'Récoltes par mois', 'ana.trend_d': 'Quantités réellement enregistrées, 6 derniers mois',
     'ana.total': 'Total 6 mois', 'ana.months': 'Mois actifs', 'ana.growth': 'Tendance',
+    'ana.m6': 'Total 6 mois', 'ana.trend_t': 'Tendance', 'ana.out_plants': 'Plants sortis', 'ana.byunit': 'Production par', 'ana.prodpar': 'Production par',
     'ana.calc_note': 'Calculé', 'ana.first_half': '1re moitié', 'ana.second_half': '2e moitié',
     'ana.need3': 'Il faut au moins 3 mois avec des récoltes pour calculer une tendance.',
     'ana.byplot_d': 'Récoltes ÷ surface de chaque parcelle · kg/ha',
@@ -20263,6 +20341,7 @@ const I18N = {
     'kpi.yield': 'Yield', 'kpi.water': 'Water', 'kpi.soil': 'Soil · pH', 'kpi.health': 'Health',
     'an.title': 'Analytics & Yields', 'an.growth': 'Growth & yield · 30 days',    'ana.trend': 'Harvests by month', 'ana.trend_d': 'Quantities actually recorded, last 6 months',
     'ana.total': '6-month total', 'ana.months': 'Active months', 'ana.growth': 'Trend',
+    'ana.m6': '6-month total', 'ana.trend_t': 'Trend', 'ana.out_plants': 'Seedlings out', 'ana.byunit': 'Production by', 'ana.prodpar': 'Production per',
     'ana.calc_note': 'Computed', 'ana.first_half': '1st half', 'ana.second_half': '2nd half',
     'ana.need3': 'At least 3 months with harvests are needed to compute a trend.',
     'ana.byplot_d': 'Harvest ÷ plot area · kg/ha',
@@ -20567,6 +20646,7 @@ const I18N = {
     'kpi.yield': 'Rendimiento', 'kpi.water': 'Agua', 'kpi.soil': 'Suelo · pH', 'kpi.health': 'Salud',
     'an.title': 'Análisis y Rendimientos', 'an.growth': 'Crecimiento y rendimiento · 30 días',    'ana.trend': 'Cosechas por mes', 'ana.trend_d': 'Cantidades realmente registradas, últimos 6 meses',
     'ana.total': 'Total 6 meses', 'ana.months': 'Meses activos', 'ana.growth': 'Tendencia',
+    'ana.m6': 'Total 6 meses', 'ana.trend_t': 'Tendencia', 'ana.out_plants': 'Plantas salidas', 'ana.byunit': 'Producción por', 'ana.prodpar': 'Producción por',
     'ana.calc_note': 'Calculado', 'ana.first_half': '1ª mitad', 'ana.second_half': '2ª mitad',
     'ana.need3': 'Se necesitan al menos 3 meses con cosechas para calcular una tendencia.',
     'ana.byplot_d': 'Cosecha ÷ superficie de cada parcela · kg/ha',
@@ -23647,7 +23727,7 @@ function hdrStatus(route) {
     try {
       const k = (typeof secteurAna === 'function') ? secteurAna() : null;
       const AD = (typeof anaDomaine === 'function') ? anaDomaine(k) : null;
-      if (AD && AD.entete) return AD.entete;
+      if (AD && AD.entete) return anaDomTxt(k, 'entete', AD.entete);
       const T = totalRendement(rendementsReels());
       if (T.rendement != null) return nbr(Math.round(T.rendement)) + ' kg/ha · ' + nbr(T.kg) + ' kg · ' + nbr(T.ha, 1) + ' ha';
     } catch (e) {}
@@ -24893,7 +24973,7 @@ function viewAnalyses() {
   const pts = M.slots.map(s => ({ y: s.kg, lab: moisFR(s.m),
     tip: moisFR(s.m) + ' ' + s.y + ' : ' + nbr(s.kg) + ' kg' + (s.n ? ' · ' + s.n + ' ' + TX('rec.records') : '') }));
   const courbe = aucunKg ? '' : courbeSVG(pts, { seed: 'recoltes', h: 138,
-    label: AD ? AD.graph : animalSeul ? 'Production animale par mois' : 'Récoltes par mois', fmt: v => nbr(v) + ' kg', acc });
+    label: AD ? anaDomTxt(sectA, 'graph', AD.graph) : animalSeul ? 'Production animale par mois' : 'Récoltes par mois', fmt: v => nbr(v) + ' kg', acc });
 
   /* ---------- 3. barres : rendement par parcelle (VÉGÉTAL uniquement) ---------- */
   const barres = barresDetail(R.lignes.filter(l => l.rendement != null).map(l => ({
@@ -24986,8 +25066,8 @@ function viewAnalyses() {
     <section class="card col-7 stag ana-card">
       <div class="ana-head">
         <div>
-          <h2 class="card-title">${AD ? esc(AD.graph) : animalSeul ? 'Production animale' : TX('ana.trend')}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(ACT[sectA].label) + ' · ' + esc(AD.entete)
+          <h2 class="card-title">${AD ? esc(anaDomTxt(sectA, 'graph', AD.graph)) : animalSeul ? 'Production animale' : TX('ana.trend')}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(anaDomLabel(sectA)) + ' · ' + esc(anaDomTxt(sectA, 'entete', AD.entete))
             : sectA ? esc(ACT[sectA].label) : catA === 'animal' ? TX('rec.animal') : catA === 'vegetal' ? TX('rec.veg') : TX('ana.trend_d')}</p>
         </div>
         ${srcCalc}
@@ -25009,9 +25089,8 @@ function viewAnalyses() {
     <section class="card col-5 stag ana-card">
       <div class="ana-head">
         <div>
-          <h2 class="card-title">${AD ? 'Production par ' + (AD.pied.indexOf('bassin') >= 0 ? 'bassin' : AD.pied.indexOf('ruche') >= 0 ? 'rucher' : AD.pied.indexOf('arbre') >= 0 ? 'verger' : animalSeul ? 'lot' : 'planche')
-            : animalSeul ? 'Production par unité' : TX('ana.byplot')}</h2>
-          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(AD.pied) : animalSeul ? 'Aucun kg/ha : les animaux ne sont pas des surfaces' : TX('ana.byplot_d')}</p>
+          <h2 class="card-title">${AD ? TX('ana.prodpar') + ' ' + esc(anaDomTxt(sectA, 'par', 'bassin')) : animalSeul ? 'Production par unité' : TX('ana.byplot')}</h2>
+          <p class="tiny muted" style="margin:4px 0 0">${AD ? esc(anaDomTxt(sectA, 'pied', AD.pied)) : animalSeul ? 'Aucun kg/ha : les animaux ne sont pas des surfaces' : TX('ana.byplot_d')}</p>
         </div>
         ${srcCalc}
       </div>
@@ -25033,16 +25112,19 @@ function viewAnalyses() {
           /* v2.98.0 — chaque domaine affiche SES mesures : jamais de kg/ha ni de ha
              sur une filière animale, aquacole ou apicole. */
           const mesure = anaMesure(sectA, { kg: prodFiltre, ha: haFiltre, lots: (state.filieres || {})[sectA] || [] });
+          const uMes = anaDomTxt(sectA, 'unite', AD.rendementU);
+          const lMeas = anaDomTxt(sectA, 'mesure', AD.rendementL);
+          const lTot = TX('ana.m6');
           const t1 = AD.tuiles[0] === 'Plants sortis'
-            ? tile('leaf', AD.tuiles[0], nbr((state.filieres || {}).pepiniere ? ((state.filieres || {}).pepiniere || []).reduce((a, r) => a + (Number(r.prets) || 0), 0) : 0))
-            : tile('chart', AD.tuiles[0], nbr(animalSeul && qteAnimale.n && !qteAnimale.kg ? qteAnimale.n : total6) + ' <small>' + esc(prodUnite) + '</small>');
-          const t2 = tile(AD.rendementU === '%' ? 'check' : 'chart', AD.tuiles[1],
-            (mesure == null ? '—' : nbr(mesure, Number.isInteger(mesure) ? 0 : 1)) + (AD.rendementU ? ' <small>' + esc(AD.rendementU) + '</small>' : ''));
-          const t3 = tile('spark', AD.tuiles[2], C ? (C.pct > 0 ? '+' : '') + C.pct + ' <small>%</small>' : '—');
+            ? tile('leaf', TX('ana.out_plants'), nbr((state.filieres || {}).pepiniere ? ((state.filieres || {}).pepiniere || []).reduce((a, r) => a + (Number(r.prets) || 0), 0) : 0))
+            : tile('chart', lTot, nbr(animalSeul && qteAnimale.n && !qteAnimale.kg ? qteAnimale.n : total6) + ' <small>' + esc(prodUnite) + '</small>');
+          const t2 = tile(uMes === '%' ? 'check' : 'chart', lMeas + (uMes && uMes !== '%' ? ' (' + uMes + ')' : uMes === '%' ? ' (%)' : ''),
+            (mesure == null ? '—' : nbr(mesure, Number.isInteger(mesure) ? 0 : 1)) + (uMes ? ' <small>' + esc(uMes) + '</small>' : ''));
+          const t3 = tile('spark', TX('ana.trend_t'), C ? (C.pct > 0 ? '+' : '') + C.pct + ' <small>%</small>' : '—');
           return t1 + t2 + t3;
         })() : `${tuileRend}${tuileProd}${tuileSurf}${tuileVal}`}
       </div>
-      <p class="ana-note" style="margin:8px 2px 0">${ic('info', 'i12')} ${AD ? esc(AD.pied) : TX('ana.tiles_note')}</p>
+      <p class="ana-note" style="margin:8px 2px 0">${ic('info', 'i12')} ${AD ? esc(anaDomTxt(sectA, 'pied', AD.pied)) : TX('ana.tiles_note')}</p>
     </section>
 
     <!-- ===== Végétal vs Animal, pleine largeur ===== -->
