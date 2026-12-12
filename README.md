@@ -1,6 +1,6 @@
 # AGRICOM
 
-Application Agricom — build `v2.99.1 · navbar verre + bords 26 px`.
+Application Agricom — build `v2.99.2 · globe vectoriel du splash`.
 Cette branche (`gh-pages`) ne contient que l'application statique servie par GitHub Pages :
 `index.html` embarque tout (HTML, CSS, JS, images WebP en base64). Aucun build, aucune dépendance.
 
