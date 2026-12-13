@@ -8090,12 +8090,15 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
   .sidebar .side-logo .mark svg{width:20px; height:20px; color:#74e82a}
 
   /* --- colonne d'icônes : hauteur adaptative, jamais de scrollbar --- */
+  /* v3.2.7 — la colonne d'icônes occupe TOUTE la hauteur disponible entre
+     le logo et l'avatar : les icônes sont réparties régulièrement
+     (justify-content:space-evenly) au lieu d'être tassées au centre. */
   .sidebar .side-scroll{flex:1 1 auto; min-height:0; width:76px;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    overflow:hidden; padding:0; scrollbar-width:none; -ms-overflow-style:none}
+    overflow:hidden; padding:12px 0; scrollbar-width:none; -ms-overflow-style:none}
   .sidebar .side-scroll::-webkit-scrollbar{display:none}
   .sidebar .side-links{display:flex; flex-direction:column; align-items:flex-end;
-    justify-content:center; gap:clamp(1px,.75vh,7px); width:76px; margin:auto 0}
+    justify-content:space-evenly; gap:clamp(1px,.7vh,6px); width:76px; margin:0; height:100%}
 
   /* --- item actif : fond #050a07 collé au bord droit, encoche en U --- */
   .sidebar .side-link{
@@ -8206,6 +8209,48 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
     height:64px!important;padding:0 6px!important;gap:0!important;
     display:flex!important;align-items:center!important;justify-content:space-around!important;
   }
+}
+
+/* ============================================================
+   v3.2.7 — CULTURES & PARCELLES : SÉLECTEUR UNIFIÉ
+   Un seul contrôle : miniature circulaire nette + libellé réel.
+   Aucun carré derrière l'image, aucun défilement horizontal :
+   flex-wrap, retour à la ligne naturel sur PC comme sur mobile.
+   ============================================================ */
+.parc-sel{
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:8px; margin:0 0 16px; padding:0; min-width:0;
+}
+.parc-sel-b{
+  display:inline-flex; align-items:center; gap:8px;
+  height:38px; padding:0 13px 0 5px; border-radius:999px;
+  background:#111513; border:1px solid rgba(255,255,255,.10);
+  color:#d7e0da; font:inherit; font-size:12.5px; font-weight:600;
+  cursor:pointer; white-space:nowrap; flex:0 0 auto; min-width:0;
+  transition:background .22s ease, border-color .22s ease, color .22s ease;
+}
+.parc-sel-b:hover{background:#151b17; border-color:rgba(255,255,255,.18); color:#eaf6ee}
+.parc-sel-b:active{transform:scale(.985)}
+/* miniature : cercle net, aucun conteneur carré */
+.parc-sel-img,.parc-sel-ic{
+  display:grid; place-items:center; width:28px; height:28px; flex:0 0 28px;
+  border-radius:50%; overflow:hidden; background:#0b0f0d;
+}
+.parc-sel-img img{width:100%; height:100%; object-fit:cover; display:block; border-radius:50%}
+.parc-sel-ic{background:rgba(255,255,255,.07); color:#cfdcd4}
+.parc-sel-ic svg{width:15px; height:15px}
+.parc-sel-l{display:block; line-height:1; padding-right:2px}
+/* état actif : lime, texte sombre, image cerclée */
+.parc-sel-b.on{
+  background:#74e82a; border-color:#74e82a; color:#050a07; font-weight:800;
+  box-shadow:0 10px 22px -14px rgba(116,232,42,.75);
+}
+.parc-sel-b.on .parc-sel-ic{background:rgba(5,10,7,.16); color:#050a07}
+.parc-sel-b.on .parc-sel-img{box-shadow:0 0 0 2px rgba(5,10,7,.22)}
+@media (max-width:430px){
+  .parc-sel{gap:7px}
+  .parc-sel-b{height:36px; padding:0 11px 0 4px; font-size:12px}
+  .parc-sel-img,.parc-sel-ic{width:26px; height:26px; flex-basis:26px}
 }
 
 </style>
@@ -18831,7 +18876,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.6 · Profil PC 2 colonnes · Assistant IA mobile · sidebar réécrite';
+const BUILD = 'v3.2.7 · Sélecteur Cultures & Parcelles unifié · sidebar aérée';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -21073,7 +21118,7 @@ const I18N = {
     'tasks.no_plot': 'Aucune parcelle : ajoutez-en une pour suivre une surface.',
     'tasks.yield': 'Rendement', 'tasks.done_pct': 'Tâches terminées',
     'tasks.board': 'État des tâches', 'tasks.board_d': 'Calculé sur les échéances réellement enregistrées',
-    'tasks.f_soon': 'À venir', 'tasks.f_all': 'Toutes',
+    'tasks.f_soon': 'À venir', 'tasks.f_all': 'Toutes', 'plots.filter_aria': 'Filtrer par domaine',
     'tasks.no_late': 'Aucune tâche en retard', 'tasks.no_late_d': 'Tout est à jour sur les échéances enregistrées.',
     'tasks.none_d': 'Créez une tâche : elle apparaîtra ici avec sa date et son état.',
     'tasks.need7': 'besoin indicatif',
@@ -21382,7 +21427,7 @@ const I18N = {
     'tasks.no_plot': 'No plot yet: add one to track an area.',
     'tasks.yield': 'Yield', 'tasks.done_pct': 'Tasks completed',
     'tasks.board': 'Task status', 'tasks.board_d': 'Computed from the due dates actually recorded',
-    'tasks.f_soon': 'Upcoming', 'tasks.f_all': 'All',
+    'tasks.f_soon': 'Upcoming', 'tasks.f_all': 'All', 'plots.filter_aria': 'Filter by domain',
     'tasks.no_late': 'No overdue task', 'tasks.no_late_d': 'Everything is up to date on the recorded due dates.',
     'tasks.none_d': 'Create a task: it will appear here with its date and status.',
     'tasks.need7': 'indicative need',
@@ -21688,7 +21733,7 @@ const I18N = {
     'tasks.no_plot': 'Ninguna parcela: añada una para seguir una superficie.',
     'tasks.yield': 'Rendimiento', 'tasks.done_pct': 'Tareas terminadas',
     'tasks.board': 'Estado de las tareas', 'tasks.board_d': 'Calculado sobre las fechas realmente registradas',
-    'tasks.f_soon': 'Próximas', 'tasks.f_all': 'Todas',
+    'tasks.f_soon': 'Próximas', 'tasks.f_all': 'Todas', 'plots.filter_aria': 'Filtrar por dominio',
     'tasks.no_late': 'Ninguna tarea atrasada', 'tasks.no_late_d': 'Todo está al día según las fechas registradas.',
     'tasks.none_d': 'Cree una tarea: aparecerá aquí con su fecha y su estado.',
     'tasks.need7': 'necesidad indicativa',
@@ -25771,6 +25816,19 @@ function tachesDeParcelleHTML(p) {
       <small>${esc(t.heure || '')}</small></button>`).join('')}
   </div>`;
 }
+/* v3.2.7 — pilule unifiée du sélecteur « Cultures & Parcelles ».
+   Une seule surface : miniature circulaire nette (aucun carré derrière)
+   + libellé réel du domaine. « Toutes » n'a pas d'image : une icône. */
+function parcPilule(k, on) {
+  const toutes = k === 'toutes';
+  const lab = toutes ? TX('tasks.f_all') : esc(ACT[k] ? motTraduit(ACT[k].label) : k);
+  const visuel = toutes
+    ? `<span class="parc-sel-ic">${ic('grid', 'i14')}</span>`
+    : `<span class="parc-sel-img">${photo('d_' + (domainInfo(k) || ACT.agriculture).img, lab)}</span>`;
+  return `<button class="parc-sel-b${on ? ' on' : ''}" role="tab" aria-selected="${on}"
+    data-filtre="${esc(k)}" onclick="setFiltre('${esc(k)}')">${visuel}<span class="parc-sel-l">${lab}</span></button>`;
+}
+
 function viewParcelles() {
   /* v3.2.2 — la barre de sélection liste TOUS les domaines actifs (une puce
      par filière active, même sans parcelle) et jamais un domaine décoché :
@@ -25787,12 +25845,12 @@ function viewParcelles() {
      Le tableau en ligne et sa ligne de sous-titre ont été retirés. */
   const sect = (filtreParcelle !== 'toutes' && FILIERES[filtreParcelle]) ? filtreParcelle : secteurActif();
   return `
-  <div class="tabs no-bar stag" style="margin-bottom:14px">
-    ${domaines.map(c => `<button class="tab ${filtreParcelle === c ? 'lime' : ''}" onclick="setFiltre('${esc(c)}')">${c === 'toutes' ? TX('tasks.f_all') : esc(ACT[c] ? motTraduit(ACT[c].label) : c)}</button>`).join('')}
+  <!-- v3.2.7 — SÉLECTEUR UNIFIÉ : un seul contrôle, miniature ronde + libellé.
+       La pastille de texte ET les cercles ont fusionné : plus de doublon,
+       plus de carré derrière les images, plus de défilement horizontal. -->
+  <div class="parc-sel stag" role="tablist" aria-label="${TX('plots.filter_aria')}">
+    ${domaines.map(c => parcPilule(c, filtreParcelle === c)).join('')}
   </div>
-  <section class="acts no-bar stag" style="margin-bottom:16px">
-    ${allDomainKeys().filter(k => domaineActif(k)).map(k => actCircleSecteur(k)).join('')}
-  </section>
   ${sect ? ftCartesHTML(sect) : `<div class="card stag"><p class="tiny muted" style="margin:0">Choisissez un secteur ci-dessus.</p></div>`}
   ${list.length ? `<div class="hr stag" style="margin:18px 0 14px"></div>
   <h2 class="card-title stag" style="margin:0 0 12px">${TX('plots.count')}</h2>
