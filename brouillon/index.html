@@ -7714,6 +7714,14 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   .ana2-kpi-val{font-size:14.5px}
   .ana2-kpi-lab,.ana2-kpi-sub{font-size:9.5px}
 }
+/* ---- v3.2.0 : les deux cartes d'une même rangée gardent la même hauteur ---- */
+@media (min-width:900px){
+  .ana2-graphes{align-items:stretch}
+  .ana2-graphes > .ana2-card{display:flex;flex-direction:column;min-height:0}
+  .ana2-graphes > .ana2-card:last-child .ana2-bars{margin-bottom:2px}
+  .ana2-graphes > .ana2-card:last-child .ana2-vide{margin-top:auto;margin-bottom:auto}
+  .ana2-graphes > .ana2-card:first-child .ana2-mini{margin-top:auto}
+}
 
 </style>
 </head>
@@ -33070,7 +33078,8 @@ function ana2Sante(ctx) {
    biomasse). */
 function ana2TotalDom(k, ctx) {
   const L2 = (state.filieres || {})[k] || [];
-  const R = (ctx && ctx.R) || (state.recoltes || []).filter(r => ftSecteurDeLigne(r) === k);
+  /* le contexte peut être « Tous » : on ne garde que le secteur demandé */
+  const R = ((ctx && ctx.R) || (state.recoltes || [])).filter(r => ftSecteurDeLigne(r) === k);
   const kgR = R.reduce((a, r) => a + (kgDe(r) || 0), 0);
   if (kgR > 0) return kgR;
   if (k === 'aviculture' || k === 'elevage' || k === 'cuniculture') return ana2Sum(L2, r => effectifDe(k, r));
@@ -33085,7 +33094,7 @@ function ana2TotalDom(k, ctx) {
 /* v3.2.0 — unité de production réelle d'un domaine : jamais de kg pour une
    filière comptée en sujets, têtes, ruches, plants ou m². */
 const ANA2_UNIT = { aviculture: 'sujets', elevage: 'têtes', cuniculture: 'têtes',
-  apiculture: 'kg', pisciculture: 'kg', pepiniere: 'plants', maraichage: 'kg',
+  apiculture: 'kg', pisciculture: 'kg', pepiniere: 'plants', maraichage: 'm²',
   arboriculture: 'kg', agriculture: 'kg', agroforesterie: 'kg', tous: 'kg' };
 function ana2Unite(dom) { return ANA2_UNIT[dom] || 'kg'; }
 
@@ -33102,7 +33111,13 @@ function ana2Tuiles(dom, ctx) {
     return [
       { l: 'Domaines actifs', v: ctx.actifs.length + ' / 10', ic: 'grid', sub: ctx.actifs.length ? ctx.actifs.map(k => ACT[k].label).slice(0, 3).join(', ') + (ctx.actifs.length > 3 ? '…' : '') : 'aucun domaine actif', go: "go('parcelles')" },
       { l: 'Production totale agrégée', v: nbr(kg, ana2Dec(kg)) + ' <small>kg</small>', ic: 'wheat',
-        sub: ctx.actifs.filter(k => ['aviculture', 'elevage', 'cuniculture', 'apiculture'].includes(k)).map(k => ACT[k].label + ' ' + nbr(Math.round(ana2TotalDom(k, ctx) * 10) / 10, ana2Dec(ana2TotalDom(k, ctx))) + ' ' + ana2Unite(k)).join(' · ') || ctx.R.length + ' récolte(s) enregistrée(s)',
+        sub: (() => {
+          /* seules les filières qui ont réellement une unité ET une mesure */
+          const det = ctx.actifs.filter(k => ['aviculture', 'elevage', 'cuniculture'].includes(k) && ctx.lots(k).length)
+            .map(k => { const v = Math.round(ana2TotalDom(k, ctx) * 10) / 10; return v > 0 ? ACT[k].label + ' ' + nbr(v, ana2Dec(v)) + ' ' + ana2Unite(k) : null; })
+            .filter(Boolean);
+          return det.length ? det.join(' · ') : ctx.R.length + ' récolte(s) enregistrée(s)';
+        })(),
         go: "setTabRecoltes('toutes');go('recoltes')" },
       { l: 'Indice de santé global', v: !sante ? '—' : sante.v + ' <small>%</small>', ic: 'health', sub: sante ? 'calculé sur ' + sante.src : ctx.nLots + ' unité(s) suivie(s) sur ' + ctx.actifs.length + ' domaine(s)', go: "go('taches')" },
       { l: 'Efficacité / Marge estimée', v: margePct == null ? '—' : margePct + ' <small>%</small>', ic: 'chart', sub: val > 0 ? 'Valeur ' + fmtDev(val) + ' − charges ' + fmtDev(dep) : 'aucune valeur produite pour le moment', go: "setTabRecoltes('bilan');go('recoltes')" }
@@ -33242,16 +33257,21 @@ function ana2Barres(dom, ctx) {
     const lignes = ACT_KEYS.map(k => {
       const kg = ctx.R.filter(r => ftSecteurDeLigne(r) === k).reduce((a, r) => a + kgDe(r), 0);
       const n = ctx.lots(k).length;
-      return { k, lab: ACT[k].label, kg: Math.round(kg * 10) / 10, n };
-    }).filter(x => x.kg > 0 || x.n > 0 || ctx.actifs.includes(x.k)).sort((a, b) => b.kg - a.kg);
+      /* mesure réelle du domaine dans SON unité (kg, têtes, sujets, m²…) */
+      const tot2 = ana2TotalDom(k, ctx);
+      const u = ana2Unite(k);
+      return { k, lab: ACT[k].label, kg: Math.round(kg * 10) / 10, n, tot2: Math.round(tot2 * 10) / 10, u };
+    }).filter(x => x.kg > 0 || x.n > 0 || ctx.actifs.includes(x.k)).sort((a, b) => b.kg - a.kg || b.n - a.n);
+    /* la contribution en % n'a de sens qu'entre filières pesées en kilos */
     const tot = lignes.reduce((a, x) => a + x.kg, 0);
     return {
       titre: 'Répartition par domaine actif',
       sous: lignes.length ? 'Contribution réelle de chaque filière suivie' : 'Aucune filière active pour le moment',
       lignes: lignes.map(x => ({
         lab: x.lab,
-        pct: tot > 0 ? Math.round((x.kg / tot) * 100) : (x.n ? 0 : 0),
-        val: x.kg > 0 ? nbr(x.kg) + ' kg' : '0 kg',
+        pct: tot > 0 ? Math.round((x.kg / tot) * 100) : 0,
+        val: x.kg > 0 && x.u === 'kg' ? nbr(x.kg, ana2Dec(x.kg)) + ' kg'
+          : (x.tot2 > 0 ? nbr(x.tot2, ana2Dec(x.tot2)) + ' ' + x.u : '—'),
         statut: x.n > 0 ? x.n + ' unité(s)' : (x.kg > 0 ? 'production seule' : 'aucune unité')
       }))
     };
@@ -33280,7 +33300,14 @@ function ana2Barres(dom, ctx) {
   const max = Math.max(1, ...lignes.map(x => x.val));
   return {
     titre: 'Performance par unité',
-    sous: lots.length ? ftSection(k).temoin.charAt(0).toUpperCase() + ftSection(k).temoin.slice(1) + 's de ' + anaDomLabel(k) : 'Aucune unité enregistrée pour ce domaine',
+    sous: lots.length ? (() => {
+      /* « Bassins de pisciculture », « Bandes d’aviculture » : jamais
+         « Bassins de Pisciculture » */
+      const tem = ftSection(k).temoin;
+      const plur = tem.charAt(0).toUpperCase() + tem.slice(1) + 's';
+      const lab = anaDomLabel(k).toLowerCase();
+      return plur + (/^[aeiouéèêhà]/.test(lab) ? ' d’' : ' de ') + lab;
+    })() : 'Aucune unité enregistrée pour ce domaine',
     vide: !lots.length,
     videTxt: 'Aucune mesure enregistrée pour ce domaine',
     action: lots.length ? '' : { lab: 'Créer une unité dans Cultures & Parcelles', go: "go('parcelles')" },
@@ -33295,7 +33322,7 @@ function ana2Cartes(dom, ctx) {
   const eq = state.equipe || [];
   const heures = ana2Sum(eq, e => e.heures);
   const presents = eq.filter(e => /présent|present/i.test(String(e.statut || ''))).length;
-  const prodParH = heures > 0 ? totalKg / heures : null;
+  const prodParH = heures > 0 && totalKg > 0 ? totalKg / heures : null;
   const stocks = (state.stocks || []).filter(s => dom === 'tous' || !s.domaine || s.domaine === dom);
   const bas = stocks.filter(s => Number(s.pct) < Number(s.seuil || 0)).length;
   const aliments = stocks.filter(s => /aliment|provende|intrant|semence|engrais/i.test(s.nom || ''));
@@ -33351,23 +33378,59 @@ function ana2Matrice(dom, ctx) {
   const kgDeLot = (nom) => ctx.R.filter(r => memeNom(r.parcelle || r.culture || '', nom)).reduce((a, r) => a + kgDe(r), 0);
   const depDeLot = (nom) => ctx.D.filter(d => memeNom(d.unite || d.label || '', nom)).reduce((a, d) => a + (Number(d.montant) || 0), 0);
   const valDeLot = (nom) => ctx.R.filter(r => memeNom(r.parcelle || r.culture || '', nom)).reduce((a, r) => a + valeurLigne(r).valeur, 0);
+  /* filières animales & apicoles : chaque unité avec SES métriques réelles */
   if (k === 'pisciculture' || k === 'aviculture' || k === 'elevage' || k === 'cuniculture' || k === 'apiculture') {
-    const head = [ftSection(k).temoin.charAt(0).toUpperCase() + ftSection(k).temoin.slice(1),
-      k === 'apiculture' ? 'Ruches / cadres' : 'Cheptel', 'Effectif', 'FCR / GMQ', 'Mortalité', 'Coût intrants', 'Production'];
+    const temoin = ftSection(k).temoin.charAt(0).toUpperCase() + ftSection(k).temoin.slice(1);
+    const prod = (r) => {
+      const kg = kgDeLot(r.nom || '—');
+      if (kg > 0) return nbr(Math.round(kg * 10) / 10, 1) + ' kg';
+      if (k === 'pisciculture') { const b = FILIERES.pisciculture.biomasse(Object.assign({}, r, { _f: k })); return b ? nbr(b) + ' kg (biomasse)' : '—'; }
+      if (k === 'apiculture') return r.recolte ? nbr(Number(r.recolte), ana2Dec(Number(r.recolte))) + ' kg' : '—';
+      return '—';
+    };
+    if (k === 'pisciculture') {
+      const head = [temoin, 'Volume (m³)', 'Densité (/m³)', 'FCR', 'Mortalité', 'Coût intrants', 'Production'];
+      const rows = lots.map(r => [r.nom || '—',
+        Number(r.volume) ? nbr(Number(r.volume)) : '—',
+        FILIERES.pisciculture.densite(r) != null ? nbr(FILIERES.pisciculture.densite(r), 1) : '—',
+        Number(r.ic) ? nbr(Number(r.ic), 2) : '—',
+        r.mortalite ? nbr(Number(r.mortalite), 1) + ' %' : '—',
+        depDeLot(r.nom || '') ? fmtDev(depDeLot(r.nom || '')) : '—',
+        prod(r)]);
+      return { head, rows, titre: 'Matrice technique · détail des bassins' };
+    }
+    if (k === 'apiculture') {
+      const head = [temoin, 'Cadres actifs', 'Récolte (kg)', 'Varroa', 'Dernière visite', 'Coût intrants', 'Production'];
+      const rows = lots.map(r => [r.nom || '—',
+        Number(r.cadres) ? nbr(Number(r.cadres)) + '/10' : '—',
+        r.recolte ? nbr(Number(r.recolte), ana2Dec(Number(r.recolte))) : '—',
+        r.varroa != null ? nbr(Number(r.varroa), 1) : '—',
+        r.visite || '—',
+        depDeLot(r.nom || '') ? fmtDev(depDeLot(r.nom || '')) : '—',
+        prod(r)]);
+      return { head, rows, titre: 'Matrice technique · détail des ruchers' };
+    }
+    if (k === 'aviculture') {
+      const head = [temoin, 'Effectif (sujets)', 'Ponte (%)', 'Aliment (g/j)', 'Mortalité', 'Coût intrants', 'Production'];
+      const rows = lots.map(r => [r.nom || '—',
+        Number(r.effectif) ? nbr(Number(r.effectif)) : '—',
+        r.ponte ? nbr(Number(r.ponte)) + ' %' : '—',
+        Number(r.aliment) ? nbr(Number(r.aliment)) : '—',
+        r.mortalite ? nbr(Number(r.mortalite), 1) + ' %' : '—',
+        depDeLot(r.nom || '') ? fmtDev(depDeLot(r.nom || '')) : '—',
+        prod(r)]);
+      return { head, rows, titre: 'Matrice technique · détail des bandes' };
+    }
+    const head = [temoin, 'Cheptel (têtes)', 'GMQ (g/j)', 'FCR', 'Mortalité', 'Coût intrants', 'Production'];
     const rows = lots.map(r => {
-      const nom = r.nom || '—';
-      const eff = effectifDe(k, r);
-      const fcr = Number(r.ic);
       const gm = (k === 'elevage' && FILIERES.elevage.gmq) ? FILIERES.elevage.gmq(Object.assign({}, r, { _f: k })) : null;
-      return [nom,
-        k === 'apiculture' ? (Number(r.cadres) ? Number(r.cadres) + '/10 cadres' : '—') : (eff ? nbr(eff) + ' têtes' : '—'),
-        k === 'pisciculture'
-          ? [(Number(r.volume) ? Number(r.volume) + ' m³' : null), (Number(r.effectif) ? Number(r.effectif) + ' sujets' : null)].filter(Boolean).join(' · ') || '—'
-          : (eff ? nbr(eff) + ' sujets' : '—'),
-        fcr ? nbr(fcr, 2) + ' FCR' : (gm != null ? '+' + nbr(gm) + ' g/j' : '—'),
-        (Number(r.mortalite) || 0) ? nbr(Number(r.mortalite), 1) + ' %' : '—',
-        depDeLot(nom) ? fmtDev(depDeLot(nom)) : '—',
-        kgDeLot(nom) ? nbr(Math.round(kgDeLot(nom) * 10) / 10, 1) + ' kg' : '—'];
+      return [r.nom || '—',
+        effectifDe(k, r) ? nbr(effectifDe(k, r)) : '—',
+        gm != null ? '+' + nbr(gm) : '—',
+        Number(r.ic) ? nbr(Number(r.ic), 2) : '—',
+        r.mortalite ? nbr(Number(r.mortalite), 1) + ' %' : '—',
+        depDeLot(r.nom || '') ? fmtDev(depDeLot(r.nom || '')) : '—',
+        prod(r)];
     });
     return { head, rows, titre: 'Matrice technique · détail des ' + ftSection(k).temoin + 's' };
   }
