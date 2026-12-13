@@ -49,7 +49,6 @@
   --ease:cubic-bezier(.22,1,.36,1);
   --sans:'Plus Jakarta Sans',Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
   --nav-h:104px;
-  --side-w:240px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -86,55 +85,16 @@ svg{width:18px;height:18px;flex:0 0 auto;display:block}
 .app-shell{display:flex;min-height:100vh}
 
 /* ---------- Sidebar (tablette + desktop) ---------- */
-.sidebar{display:none}
 @media (min-width:768px){
-  .sidebar{
-    display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex:0 0 auto;
-    width:76px;padding:18px 10px 14px;
-    background:linear-gradient(180deg,var(--halo-1) 0%,var(--halo-2) 42%,var(--bg) 100%);
-    border-right:1px solid var(--line-2);z-index:40;
-  }
 }
 @media (min-width:1200px){
-  .sidebar{width:var(--side-w);padding:22px 16px 16px}
 }
-.side-logo{display:flex;align-items:center;gap:10px;padding:6px 8px 4px;margin-bottom:18px}
-.side-logo .mark{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;background:rgba(168,255,0,.1);border:1px solid rgba(168,255,0,.22)}
-.side-logo .mark svg{width:19px;height:19px;color:var(--lime)}
-.side-logo .name{font-size:15px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
-@media (max-width:1199px){.side-logo .name{display:none}.side-logo{justify-content:center;padding:6px 0}}
+{{}{}}
 
-.side-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding-bottom:8px}
-.side-group{margin-bottom:20px}
-.side-group h4{
-  font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
-  color:rgba(255,255,255,.42);margin:0 0 8px;padding:0 12px;
-}
-@media (max-width:1199px){.side-group h4{display:none}.side-group{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:14px}}
-.side-link{
-  display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:13px;
-  color:rgba(255,255,255,.72);font-size:13.5px;font-weight:500;text-align:left;
-  transition:background .18s,color .18s,transform .12s;position:relative;
-}
-.side-link svg{width:18px;height:18px;flex:0 0 auto;opacity:.9}
-.side-link span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-link:hover{background:rgba(255,255,255,.06);color:#fff}
-.side-link:active{transform:scale(.985)}
-.side-link.on{background:var(--lime);color:var(--ink-on-lime);font-weight:700}
-.side-link.on svg{opacity:1}
+{{}{}}
 @media (max-width:1199px){
-  .side-link{justify-content:center;padding:11px 0;width:46px}
-  .side-link span{display:none}
-  .side-link.on{background:var(--lime)}
 }
-.side-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2)}
-.side-user{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:14px;transition:background .18s}
-.side-user:hover{background:rgba(255,255,255,.06)}
-.side-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:1px solid rgba(255,255,255,.16)}
-.side-user .u-txt{min-width:0;text-align:left}
-.side-user strong{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-user small{display:block;font-size:11px;color:var(--txt-2)}
-@media (max-width:1199px){.side-user .u-txt,.side-user svg{display:none}.side-user{justify-content:center;padding:6px 0}}
+{{}{}}
 
 /* ---------- Main ---------- */
 .main{flex:1 1 auto;min-width:0;position:relative;padding-bottom:calc(var(--nav-h) + 12px)}
@@ -761,7 +721,6 @@ select option{background:#0E120F;color:#fff}
 @media (max-width:767px){.col-5,.col-7,.col-6,.col-12{grid-column:1/-1}}
 #view{position:relative;z-index:1}
 .halo{overflow:hidden}
-.sidebar .side-link.on span{color:var(--ink-on-lime)}
 .pc-foot .f-val.prio-high{color:var(--amber)}
 
 /* ---------- Carte météo (photo + pilules) ---------- */
@@ -932,25 +891,9 @@ details.rowcard[open] summary::after{content:"–"}
 @keyframes navGlow{0%,100%{opacity:.35}50%{opacity:.75}}
 
 /* --- Sidebar PC/tablette : entrée douce des liens + indicateur animé --- */
-.sidebar{animation:sideIn .8s var(--ease) both}
 @keyframes sideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-.side-link{transition:background .34s var(--ease),color .34s var(--ease),transform .22s var(--ease),padding-left .34s var(--ease)}
-.side-link svg{transition:transform .4s var(--ease),color .3s}
-.side-link:hover svg{transform:translateX(2px) scale(1.06)}
-.side-link.on svg{transform:scale(1.08)}
-.side-link.on::before{
-  content:"";position:absolute;left:-16px;top:50%;width:3px;height:22px;border-radius:0 4px 4px 0;
-  background:var(--lime);transform-origin:50% 50%;
-  animation:railMark .5s var(--ease) .05s both;
-}
 @keyframes railMark{from{transform:translateY(-50%) scaleY(0);opacity:0}to{transform:translateY(-50%) scaleY(1);opacity:1}}
-.side-group{animation:grpIn .7s var(--ease) both}
-.side-group:nth-child(1){animation-delay:.08s}
-.side-group:nth-child(2){animation-delay:.18s}
-.side-group:nth-child(3){animation-delay:.28s}
 @keyframes grpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.side-logo{animation:grpIn .7s var(--ease) both}
-.side-foot{animation:grpIn .7s var(--ease) .36s both}
 
 /* --- Pastille de domaine : coche animée --- */
 .act .ring{transition:background .4s var(--ease),transform .35s var(--ease),box-shadow .4s var(--ease)}
@@ -1064,36 +1007,8 @@ details.rowcard[open] summary::after{content:"–"}
 /* ============================================================
    Étape 4 — Sidebar PC animée + barre de recherche animée
    ============================================================ */
-/* --- Pastille lime glissante dans la sidebar (même langage que la navbar mobile) --- */
-.side-scroll{position:relative}
-.side-ind{
-  position:absolute;left:0;right:0;top:0;height:40px;border-radius:13px;z-index:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(168,255,0,.20),rgba(168,255,0,.06) 70%,transparent);
-  border-left:2px solid var(--lime);
-  transition:transform .55s var(--ease),height .4s var(--ease),opacity .3s var(--ease);
-  will-change:transform;
-}
-.side-ind.rail{left:5px;right:5px;border-radius:50%;width:46px;height:46px;
-  background:radial-gradient(circle,rgba(168,255,0,.26),transparent 72%);border-left:0}
-.side-bg-glow{
-  position:absolute;left:-30px;width:200px;height:110px;top:0;border-radius:50%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,rgba(168,255,0,.16),transparent 70%);filter:blur(10px);
-  transition:transform .6s var(--ease);opacity:.9;
-}
-.side-group,.side-link,.side-user,.side-logo,.side-foot{position:relative;z-index:1}
-.side-link{background:transparent}
-.side-link.on{background:transparent}
-.side-link.on.pop{animation:sidePop .55s var(--ease)}
-.side-link.on.pop::after{
-  content:"";position:absolute;inset:-3px;border-radius:15px;border:1px solid rgba(168,255,0,.55);
-  animation:navRing 1s var(--ease) both;pointer-events:none;
-}
 @keyframes sidePop{0%{transform:translateX(-4px) scale(.985)}60%{transform:translateX(0) scale(1.015)}100%{transform:scale(1)}}
-.side-link.on{color:#fff;font-weight:700}
-.side-link.on svg{color:var(--lime);transform:scale(1.1)}
-.side-link.on span{color:#fff}
 @media (max-width:1199px){
-  .side-ind{border-left-width:0}
 }
 
 /* --- Barre de recherche PC : focus animé, halo, raccourci --- */
@@ -1133,34 +1048,11 @@ details.rowcard[open] summary::after{content:"–"}
 .icon-btn:hover{animation:toolHover .5s var(--ease)}
 @keyframes toolHover{to{transform:translateY(-1px)}}
 
-/* --- Nettoyage / renfort de l'état actif de la sidebar (remplace l'ancien marqueur) --- */
-.side-link.on::before{display:none!important}
-.sidebar .side-link.on,.sidebar .side-link.on span{color:#fff!important}
-.sidebar .side-link.on svg{color:var(--lime)!important}
-.side-ind{
-  background:linear-gradient(90deg,rgba(168,255,0,.28),rgba(168,255,0,.10) 62%,rgba(168,255,0,0));
-  border-left:2px solid var(--lime);
-  box-shadow:inset 0 0 0 1px rgba(168,255,0,.10);
-}
-.side-ind::after{
-  content:"";position:absolute;inset:0;border-radius:13px;
-  background:linear-gradient(90deg,rgba(168,255,0,.34),transparent 55%);
-  animation:indPulse 3.6s ease-in-out infinite;
-}
 @keyframes indPulse{0%,100%{opacity:.35}50%{opacity:.85}}
-.side-bg-glow{opacity:.5;height:120px;filter:blur(18px);background:radial-gradient(circle,rgba(168,255,0,.13),transparent 70%)}
 @media (max-width:1199px){
-  .side-ind{border-left:0;background:radial-gradient(circle,rgba(168,255,0,.34),transparent 72%)}
 }
 
 /* Positionnement animé de la pastille (top / taille) */
-.side-ind{
-  transform:none!important;
-  transition:top .58s var(--ease),height .42s var(--ease),left .42s var(--ease),width .42s var(--ease),opacity .3s var(--ease),border-radius .42s var(--ease);
-}
-.side-ind.rail{border-radius:50%}
-.side-bg-glow{transition:top .62s var(--ease),opacity .4s var(--ease)}
-.side-scroll{position:relative;overflow-y:auto}
 
 /* ============================================================
    Étape 5 — Carrousel compact · révélation au scroll · curseurs PC
@@ -1217,9 +1109,6 @@ details.rowcard[open] summary::after{content:"–"}
 /* --- PC : curseur + états de survol sur tous les éléments actifs --- */
 @media (hover:hover) and (pointer:fine){
   button,a,label.searchbox,summary,[role="button"],.dom,.act,.tab,.kpi,.stock-row,.rowcard,.pcard-link,.card-link,
-  .side-link,.side-user,.menu-item,.icon-btn,.mini-check,.nav button,.switch,.tile{
-    cursor:pointer;
-  }
   .kpi:hover,.tile:hover,.stat-tiles .tile:hover{
     background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);transform:translateY(-1px);
     transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
@@ -2556,161 +2445,48 @@ details.rowcard[open] summary::after{content:"–"}
    Étape 24 — centrage géométrique de la lueur et du halo
    des boutons de la barre latérale
    ============================================================ */
-/* Bouton carré identique pour tous les liens quand la sidebar est un rail */
 @media (max-width:1199px){
-  .sidebar .side-group{align-items:center}
-  .side-link{
-    display:flex;align-items:center;justify-content:center;
-    width:44px;height:44px;min-height:44px;margin:0 auto;padding:0;
-    border-radius:14px;gap:0;box-sizing:border-box;
-  }
-  .side-link svg{width:19px;height:19px;margin:0;transform-origin:50% 50%}
-  .side-link:hover svg{transform:scale(1.06)}
-  .side-link.on svg{transform:scale(1.08)}
 }
 /* Sidebar déployée : l'icône occupe un carré de 44 px centré, le libellé suit */
 @media (min-width:1200px){
-  .side-link{
-    display:flex;align-items:center;justify-content:flex-start;gap:0;
-    min-height:44px;padding:0 12px 0 0;border-radius:14px;
-  }
-  .side-link > .sl-ic{
-    display:flex;align-items:center;justify-content:center;
-    width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;
-  }
-  .side-link svg{margin:0}
 }
 /* Lueur active : centrée sur le bouton, jamais rognée par le bord gauche */
-.sidebar .side-link.on,
-.sidebar .side-link.on:hover{
-  background-image:radial-gradient(70% 120% at 50% 50%,rgba(116,232,42,.20),rgba(116,232,42,.06) 62%,transparent 78%);
-  background-position:center;
-  background-size:100% 100%;
-  border-radius:14px;
-  box-shadow:0 0 18px rgba(116,232,42,.35);
-  color:#fff;
-}
 /* Halo diffus : carré centré, déplacé par JS sur le centre du bouton actif */
-.side-bg-glow{
-  left:0;top:0;width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,rgba(116,232,42,.20),rgba(116,232,42,.06) 55%,transparent 72%);
-  filter:blur(14px);opacity:.5;transform:translate3d(0,0,0);
-  transition:left .62s var(--ease),top .62s var(--ease),opacity .4s var(--ease);
-}
 /* Pastille : mêmes dimensions que le bouton, lueur symétrique */
-.side-ind{box-shadow:0 0 18px rgba(116,232,42,.30)!important;border-radius:14px}
-.side-ind.rail{border-radius:14px}
 /* Marqueur vertical (si affiché) : centré verticalement sur le bouton */
-.side-link.on::before{
-  display:block!important;content:"";position:absolute;left:-6px;top:50%;
-  width:3px;height:22px;border-radius:0 4px 4px 0;background:var(--lime);
-  transform:translateY(-50%) scaleY(1);transform-origin:50% 50%;
-}
 
-/* Carré d'icône 44 px : mêmes dimensions sur rail et sidebar déployée */
-.side-link > .sl-ic{
-  display:flex;align-items:center;justify-content:center;
-  width:44px;height:44px;flex:0 0 44px;margin:0;padding:0;
-}
 @media (max-width:1199px){
-  .side-link > .sl-ic{width:44px;height:44px;flex:0 0 44px}
 }
 /* Centrage exact : la pastille et le halo sont positionnés par JS sur le centre du bouton */
-.side-ind,.side-ind.rail{left:auto;right:auto;margin:0;transform:none!important}
-.side-ind{position:absolute}
-.side-bg-glow{position:absolute;right:auto;margin:0}
 /* Centrage horizontal garanti par CSS : pastille et halo partagent l'axe du bouton */
-.side-ind{left:0;right:0;margin:0 auto;width:44px;border-radius:14px}
 /* halo : centré sur l'axe du conteneur de liens (= axe du bouton) */
-.side-bg-glow{left:50%;right:auto;margin:0 0 0 -60px;width:120px}
 @media (max-width:1199px){
-  .side-ind,.side-ind.rail{left:0;right:0;margin:0 auto;width:44px;border-radius:14px}
-  .side-bg-glow{left:50%;right:auto;margin:0 0 0 -60px}
 }
 @media (min-width:1200px){
-  .side-ind{left:4px;right:4px;width:auto;margin:0}
-  .side-bg-glow{left:50%;right:auto;margin:0 0 0 -60px}
 }
-/* Libellés de la sidebar : masqués quand la barre est un rail (< 1200 px) */
 @media (max-width:1199px){
-  .side-link > span:not(.sl-ic){display:none}
 }
 /* ============================================================
    Lueur de la barre latérale : sans bordure, plus douce
    ============================================================ */
 /* La pastille n'a plus aucun trait : ni bordure, ni liseré, ni dégradé à bord net */
-.side-ind,
-.side-ind.rail{
-  border:0!important;border-left:0!important;border-right:0!important;
-  box-shadow:0 0 26px 6px rgba(116,232,42,.16)!important;
-  background:radial-gradient(circle at 50% 50%,rgba(116,232,42,.20),rgba(116,232,42,.07) 52%,rgba(116,232,42,0) 76%)!important;
-  filter:blur(3px);
-  -webkit-mask-image:none;mask-image:none;
-}
-.side-ind::after,.side-ind::before{display:none!important;content:none!important}
 /* Lueur du bouton actif : uniquement un halo diffus, aucun contour */
-.sidebar .side-link.on,
-.sidebar .side-link.on:hover{
-  background-image:radial-gradient(72% 120% at 50% 50%,rgba(116,232,42,.16),rgba(116,232,42,.05) 58%,rgba(116,232,42,0) 82%);
-  box-shadow:0 0 22px 4px rgba(116,232,42,.22);
-  border:0;outline:0;
-}
 /* L'anneau d'animation au clic est supprimé (il dessinait un liseré) */
-.side-link.on.pop::after{display:none;content:none;border:0}
 /* Halo diffus : plus large, plus flou, sans bord visible */
-.side-bg-glow{
-  width:150px;height:150px;margin-left:-75px;
-  background:radial-gradient(circle at 50% 50%,rgba(116,232,42,.16),rgba(116,232,42,.05) 50%,rgba(116,232,42,0) 74%);
-  filter:blur(22px);opacity:.55;
-}
-@media (prefers-reduced-motion:reduce){.side-ind{filter:blur(3px)}}
+{{}}
 /* La lueur est désormais un halo diffus sans forme carrée : la pastille ne peint plus rien,
    c'est son pseudo-élément débordant et flouté qui dessine la lueur. */
-.side-ind,.side-ind.rail{
-  background:none!important;box-shadow:none!important;filter:none!important;border:0!important;
-}
-.side-ind::before{
-  content:"";display:block!important;position:absolute;inset:-14px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,rgba(116,232,42,.26),rgba(116,232,42,.10) 46%,rgba(116,232,42,0) 72%);
-  filter:blur(10px);pointer-events:none;
-}
-.side-ind::after{display:none!important;content:none!important}
 /* Sidebar déployée : même halo, un peu plus large */
 @media (min-width:1200px){
-  .side-ind::before{inset:-16px -10px}
 }
 /* Le bouton actif ne peint plus aucun fond : la lueur est uniquement le halo diffus */
-.sidebar .side-link.on,
-.sidebar .side-link.on:hover{
-  background:none!important;background-image:none!important;
-  box-shadow:none!important;border:0!important;outline:0!important;
-}
 /* Halo : plus large, plus flou, sans bord ni forme carrée */
-.side-ind::before{
-  inset:-26px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,rgba(116,232,42,.30),rgba(116,232,42,.11) 42%,rgba(116,232,42,0) 68%);
-  filter:blur(20px);
-}
 @media (min-width:1200px){
-  .side-ind::before{
-    inset:-30px -12px;
-    background:radial-gradient(circle at 50% 50%,rgba(116,232,42,.34),rgba(116,232,42,.12) 44%,rgba(116,232,42,0) 70%);
-    filter:blur(22px);
-  }
 }
 /* Marqueur vertical adouci : petite lueur, sans trait net */
-.side-link.on::before{
-  background:linear-gradient(180deg,rgba(116,232,42,0),rgba(116,232,42,.65) 25%,rgba(116,232,42,.65) 75%,rgba(116,232,42,0));
-  box-shadow:none;filter:blur(1.2px);width:3px;height:26px;left:-5px;
-}
 /* Halo d'ambiance : plus diffus encore */
-.side-bg-glow{opacity:.45;filter:blur(26px)}
 /* Le halo est porté par ::before : on rétablit explicitement son affichage
    (une règle antérieure le masquait avec !important). */
-.side-ind::before{
-  content:""!important;display:block!important;
-}
-.side-ind::after{display:none!important;content:none!important}
 /* ============================================================
    Dashboard PC : fond d'en-tête identique au mobile, cantonné au header
    et fondu sans bordure dans le fond sombre
@@ -2791,7 +2567,6 @@ details.rowcard[open] summary::after{content:"–"}
      largeur complète en gardant la même réserve à gauche (96 px = 82 + 14).
      Résultat : aucun vide sombre, aucune couture, et le contenu ne bouge pas. */
   /* marges retirées : en fixed, elles décalaient la barre de 28 px vers la droite */
-  .app-shell > .sidebar.cutout-nav{position:fixed;left:14px;top:14px;margin:0}
   /* la zone de contenu garde la même réserve à gauche qu'avant (96 px) */
   .app-shell > .main{margin-left:96px}
   .wrap.hdr-full > .topbar.hdr:not(.b){
@@ -3020,113 +2795,23 @@ details.rowcard[open] summary::after{content:"–"}
   /* ---------- 1. La barre : 82 px, sans fond noir ni panneau opaque ---------- */
   /* Le fond opaque (dégradé jusqu'à #061c0f) et son ombre portée sont retirés :
      la barre laisse voir le fond de l'application, il ne reste que les icônes. */
-  .sidebar.cutout-nav{
-    width:82px;flex:0 0 82px;padding:16px 0 14px;
-    border-radius:28px;border:0;border-right:0;
-    margin:14px 0 14px 14px;height:calc(100vh - 28px);top:14px;
-    background:none;
-    box-shadow:none;
-    z-index:60;
-  }
   /* Barre strictement transparente : c'est le halo du header, désormais étendu
      jusque derrière elle, qui l'éclaire. Aucune lueur propre à la barre, donc
      aucune couture verticale entre la barre et le contenu. */
-  .sidebar.cutout-nav::before{content:none}
-  .sidebar.cutout-nav > *{position:relative;z-index:1}
   /* un seul axe vertical : tout est centré, aucun padding latéral asymétrique */
-  .sidebar.cutout-nav .side-logo{
-    justify-content:center;margin:0 0 14px;padding:0;width:100%;
-  }
-  .sidebar.cutout-nav .side-logo .mark{background:rgba(168,255,0,.12);border-color:rgba(168,255,0,.26)}
-  .sidebar.cutout-nav .side-logo .name,
-  .sidebar.cutout-nav .side-group h4,
-  .sidebar.cutout-nav .sl-lbl,
-  .sidebar.cutout-nav .u-txt,
-  .sidebar.cutout-nav .side-user svg{display:none}
 
   /* ---------- Bouton d'action rapide lumineux ---------- */
-  .sidebar.cutout-nav .side-quick{
-    display:flex;align-items:center;justify-content:center;
-    width:46px;height:46px;min-height:46px;margin:0 auto 16px;padding:0;border:0;
-    border-radius:16px;cursor:pointer;color:#031b0a;
-    background:linear-gradient(135deg,#8df53d,#5ed41b);
-    box-shadow:0 10px 22px -10px rgba(116,232,42,.9),0 0 18px rgba(116,232,42,.35);
-    transition:transform .22s var(--ease);
-  }
-  .sidebar.cutout-nav .side-quick svg{width:22px;height:22px;stroke-width:2.2;transition:transform .3s var(--ease)}
-  .sidebar.cutout-nav .side-quick:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 14px 26px -10px rgba(116,232,42,1),0 0 22px rgba(116,232,42,.45)}
-  .sidebar.cutout-nav .side-quick:hover svg{transform:rotate(90deg)}
-  .sidebar.cutout-nav .side-quick:active{transform:scale(.96)}
 
   /* ---------- 2. Liens : plein cadre, centrés au pixel ---------- */
-  .sidebar.cutout-nav .side-scroll{position:relative;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:0}
-  .sidebar.cutout-nav .side-links{
-    position:relative;z-index:2;display:flex;flex-direction:column;width:100%;
-  }
-  .sidebar.cutout-nav .side-link,
-  .sidebar.cutout-nav .side-link:hover{
-    width:100%;padding:0;margin:0;display:flex;align-items:center;justify-content:center;
-    gap:0;min-height:0;height:52px;border:0;border-radius:0;background:transparent;
-    background-image:none!important;box-shadow:none;color:#bdd8c7;
-    transition:color .3s var(--ease);
-  }
-  .sidebar.cutout-nav .side-link::before{display:none!important}
-  .sidebar.cutout-nav .side-link > .sl-ic{
-    width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;
-    margin:0 auto;padding:0;position:relative;z-index:3;
-  }
-  .sidebar.cutout-nav .side-link svg{
-    width:21px;height:21px;color:inherit;margin:0;transform-origin:50% 50%;
-    transition:transform .3s var(--ease),color .3s var(--ease);
-  }
-  .sidebar.cutout-nav .side-link:hover{color:#eaf6ee}
-  .sidebar.cutout-nav .side-link:hover svg{transform:scale(1.06)}
   /* état actif : icône lime, jamais de texte (barre d'icônes) */
-  .sidebar.cutout-nav .side-link.on,
-  .sidebar.cutout-nav .side-link.on:hover{
-    color:#eaffd8!important;background:transparent!important;box-shadow:none;
-  }
-  .sidebar.cutout-nav .side-link.on svg{color:var(--lime)!important;transform:scale(1.08)}
-  .sidebar.cutout-nav .side-link.on span,
-  .sidebar.cutout-nav .side-link.on .sl-lbl{color:inherit!important}
-  .sidebar.cutout-nav .side-link.on.pop{animation:none}
-  .sidebar.cutout-nav .side-link.on.pop::after{display:none!important;content:none!important}
   /* halo doux de l'icône active (sans bordure) */
-  .sidebar.cutout-nav .side-link.on svg{
-    filter:drop-shadow(0 0 10px rgba(116,232,42,.55));
-  }
 
   /* ---------- 3. Aucun fond, aucune découpe : plus de bloc noir ---------- */
-  .sidebar.cutout-nav .side-bg-glow{display:none}
 
   /* ---------- 4. Animation dédiée de l'icône sélectionnée ---------- */
-  .sidebar.cutout-nav .side-link.icon-pop > .sl-ic{
-    animation:iconSelectPop 520ms cubic-bezier(0.22,1.12,0.36,1) both;
-  }
-  .sidebar.cutout-nav .side-link.on > .sl-ic{filter:drop-shadow(0 0 10px rgba(116,232,42,.45))}
 
   /* ---------- Avatar du bas : même axe ---------- */
-  .sidebar.cutout-nav .side-foot{
-    margin-top:auto;padding:12px 0 0;border-top:0;width:100%;
-    display:flex;justify-content:center;
-  }
-  .sidebar.cutout-nav .side-foot::before{
-    content:"";position:absolute;left:50%;top:0;width:38px;height:1px;transform:translateX(-50%);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
-  }
-  .sidebar.cutout-nav .side-user,
-  .sidebar.cutout-nav .side-user:hover{
-    justify-content:center;gap:0;width:52px;height:52px;margin:0 auto;padding:0;
-    border-radius:16px;background:transparent;
-  }
-  .sidebar.cutout-nav .side-user img{
-    width:38px;height:38px;border-radius:50%;border:1px solid rgba(168,255,0,.35);
-    box-shadow:0 0 14px rgba(116,232,42,.22);
-  }
-  .sidebar.cutout-nav .side-user:hover img{border-color:rgba(168,255,0,.6)}
-  .sidebar.cutout-nav .side-user.on img{border-color:var(--lime);box-shadow:0 0 16px rgba(116,232,42,.5)}
   /* les groupes introducteurs n'existent plus visuellement dans la barre d'icônes */
-  .sidebar.cutout-nav .side-group{margin:0;display:block}
 }
 @keyframes iconSelectPop{
   0%{transform:scale(.82) rotate(-10deg)}
@@ -3134,9 +2819,6 @@ details.rowcard[open] summary::after{content:"–"}
   100%{transform:scale(1.18) rotate(0deg)}
 }
 @media (prefers-reduced-motion:reduce){
-  .sidebar.cutout-nav .side-link.icon-pop > .sl-ic{animation:none!important}
-  .sidebar.cutout-nav .side-link:hover svg,
-  .sidebar.cutout-nav .side-link.on svg{transform:none!important}
 }
 
 /* ============================================================
@@ -3419,16 +3101,9 @@ body.cal-open{overflow:hidden}
    ============================================================ */
 @media (min-width:768px){
   /* plus de bouton d'action rapide dans la barre */
-  .sidebar.cutout-nav .side-quick{display:none!important}
 
   /* la colonne des liens occupe toute la hauteur disponible … */
-  .sidebar.cutout-nav .side-scroll{display:flex;flex-direction:column;min-height:0}
-  .sidebar.cutout-nav .side-links{
-    flex:1 1 auto;min-height:0;
-    justify-content:space-evenly;      /* répartition uniforme, jamais de débordement */
-  }
   /* le logo prend un peu d'air désormais qu'il n'a plus de voisin direct */
-  .sidebar.cutout-nav .side-logo{margin-bottom:6px}
 }
 
 /* ============================================================
@@ -3438,17 +3113,8 @@ body.cal-open{overflow:hidden}
 @media (min-width:768px){
   /* 1. respiration verticale entre les icônes : pas régulier de 11 px
      (on repart du haut pour que l'écart entre deux boutons soit toujours exact) */
-  .sidebar.cutout-nav .side-links{gap:11px;justify-content:flex-start}
   /* petit séparateur discret entre « terrain » et « gestion / IA » */
-  .sidebar.cutout-nav .side-sep{
-    display:block;width:26px;height:1px;margin:4px auto;opacity:.14;flex:0 0 auto;
-    background:linear-gradient(90deg,transparent,#fff,transparent);
-  }
-  .sidebar.cutout-nav .side-logo{margin-bottom:14px}
-  .sidebar.cutout-nav .side-foot{padding-top:14px}
   /* barre toujours propre : pas de barre de défilement visible */
-  .sidebar.cutout-nav .side-scroll{scrollbar-width:none;-ms-overflow-style:none}
-  .sidebar.cutout-nav .side-scroll::-webkit-scrollbar{display:none}
 }
 
 /* ---------- Calendrier : version allégée sur mobile (< 768 px) ---------- */
@@ -6689,36 +6355,12 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
    v2.91.0 — 1. NAVBAR PLUS AÉRÉE (rail 72 px, 3 blocs, tooltips, actif lime)
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (min-width:768px){
-  .sidebar{width:72px;box-sizing:border-box;padding:16px 4px 12px 12px}
-  .sidebar .side-logo{margin-bottom:14px;justify-content:center;padding:4px 0}
-  .side-scroll{overflow:visible}
-  .side-links{display:flex;flex-direction:column;gap:6px;align-items:center;overflow:visible}
-  .side-link{width:52px;height:46px;padding:0;justify-content:center;border-radius:14px;
-    position:relative;color:rgba(255,255,255,.68)}
-  .side-link svg{width:20px;height:20px}
-  .side-link .sl-lbl{display:none}
-  .side-link.on{background:rgba(116,232,42,.14);color:#74e82a;box-shadow:inset 0 0 0 1px rgba(116,232,42,.34)}
   /* trait vertical lime discret sur l'icône active */
-  .side-link.on::before{content:'';position:absolute;left:-10px;top:50%;transform:translateY(-50%);
-    width:3px;height:22px;border-radius:0 3px 3px 0;background:#74e82a}
   /* fins filets entre les 3 blocs */
-  .side-sep{display:block;width:28px;height:1px;margin:7px auto;background:rgba(255,255,255,.10)}
   /* tooltip au survol, à droite de l'icône */
-  .side-link .sl-tip{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) scale(.96);
-    padding:7px 11px;border-radius:10px;background:#111513;border:1px solid rgba(116,232,42,.28);
-    color:#fff;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;
-    opacity:0;visibility:hidden;transition:opacity .16s var(--ease),transform .16s var(--ease),visibility .16s;
-    box-shadow:0 12px 26px -14px rgba(0,0,0,.9);z-index:80}
-  .side-link .sl-tip::before{content:'';position:absolute;left:-4px;top:50%;transform:translateY(-50%) rotate(45deg);
-    width:7px;height:7px;background:#111513;border-left:1px solid rgba(116,232,42,.28);border-bottom:1px solid rgba(116,232,42,.28)}
-  .side-link:hover .sl-tip,.side-link:focus-visible .sl-tip,.side-link.hover .sl-tip{opacity:1;visibility:visible;transform:translateY(-50%) scale(1)}
-  .side-foot{padding-top:10px;margin-top:8px}
-  .side-user{padding:6px;justify-content:center}
-  .side-user img{width:32px;height:32px}
-  .side-user .u-txt{display:none}
 }
 /* grand écran : le libellé reste masqué, le rail garde la même largeur de 72 px */
-@media (min-width:1200px){ .sidebar{width:72px;box-sizing:border-box;padding:18px 4px 12px 12px} }
+{{}}
 
 /* ---------- barre mobile : verre dépoli, boutons espacés, 360 px serein ---------- */
 @media (max-width:767px){
@@ -6946,32 +6588,13 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    v2.91.0 — rail 72 px : on prend le dessus sur la règle historique
-   `.sidebar.cutout-nav{width:82px}` (même spécificité, donc plus bas dans
    la feuille) et on réserve la gouttière gauche pour le trait + le tooltip.
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (min-width:768px){
-  .app-shell > .sidebar.cutout-nav,
-  .sidebar.cutout-nav{
-    width:72px!important;flex:0 0 72px!important;box-sizing:border-box!important;
-    padding:16px 2px 12px 10px!important;overflow:visible!important;
-  }
-  .sidebar.cutout-nav .side-links{gap:6px}
-  .sidebar.cutout-nav .side-link{width:50px;height:44px;padding:0;justify-content:center;overflow:visible}
-  .sidebar.cutout-nav .side-link::before{display:block!important}
-  .sidebar.cutout-nav .side-link.on::before{
-    left:-9px!important;width:3px;height:22px;border-radius:0 3px 3px 0;background:#74e82a;top:50%;transform:translateY(-50%)}
   .app-shell > .main,.main{min-width:0}
 }
 /* tooltip : on force l'affichage au survol quel que soit le bloc gagnant */
 @media (min-width:768px){
-  .sidebar .side-link .sl-tip{display:block;position:absolute;left:calc(100% + 10px);top:50%;z-index:95;
-    transform:translateY(-50%);padding:7px 11px;border-radius:10px;background:#111513;
-    border:1px solid rgba(116,232,42,.3);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;
-    opacity:0;visibility:hidden;pointer-events:none;
-    transition:opacity .16s var(--ease),visibility .16s var(--ease)}
-  .sidebar .side-link:hover .sl-tip,
-  .sidebar .side-link:focus-visible .sl-tip,
-  .sidebar .side-link.hover .sl-tip{opacity:1!important;visibility:visible!important}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -7100,68 +6723,13 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 /* ============ 1. PC : plus AUCUNE bordure/lueur enfermée, raccord à la page ============ */
 @media (min-width:768px){
   /* le rail laisse voir les courbes : rien n'est rogné, rien ne coupe le raccord */
-  .sidebar.cutout-nav,
-  .app-shell > .sidebar.cutout-nav{
-    background:#0c1610!important;
-    border:0!important;border-right:0!important;outline:0!important;
-    box-shadow:none!important;
-    padding-right:0!important;                 /* aucun padding-right ne coupe le raccord */
-    overflow:visible!important;
-  }
-  .sidebar.cutout-nav .side-scroll{
-    overflow-x:visible!important;overflow-y:visible!important;padding-right:0!important;
-  }
-  .sidebar.cutout-nav .side-links{overflow:visible!important}
-  .sidebar.cutout-nav::before,
-  .sidebar.cutout-nav::after{content:none!important}
 
   /* l'ancienne lueur verte (pilule + halo + anneau) est supprimée sur l'onglet actif */
-  .sidebar .side-link.on,
-  .sidebar .side-link.on:hover,
-  .sidebar.cutout-nav .side-link.on,
-  .sidebar.cutout-nav .side-link.on:hover{
-    background:none!important;background-image:none!important;
-    box-shadow:none!important;border:0!important;outline:0!important;border-radius:0!important;
-  }
-  .sidebar .side-link.on::before,
-  .sidebar .side-link.on::after,
-  .sidebar.cutout-nav .side-link.on::before,
-  .sidebar.cutout-nav .side-link.on::after,
-  .side-ind,.side-ind::before,.side-ind::after{content:none!important;display:none!important;background:none!important}
 
   /* calque indicateur : #050a07 exact, collé à right:0, aucune bordure */
-  .side-cut-out{
-    position:absolute;top:0;right:0;left:auto;z-index:0;pointer-events:none;opacity:0;
-    width:calc(100% - 8px);
-    height:44px;
-    background:#050a07!important;
-    border:0!important;outline:0!important;box-shadow:none!important;
-    border-top-left-radius:22px;
-    border-bottom-left-radius:22px;
-    border-top-right-radius:0;
-    border-bottom-right-radius:0;
-    transition:transform 320ms cubic-bezier(0.22,1,0.36,1);
-    will-change:transform;
-  }
-  .side-cut-out::before{
-    content:''!important;position:absolute;top:-18px;right:0;width:18px;height:18px;
-    border:0!important;box-shadow:none!important;pointer-events:none;
-    background:radial-gradient(circle at 0 0, transparent 18px, #050a07 18.5px)!important;
-  }
-  .side-cut-out::after{
-    content:''!important;position:absolute;bottom:-18px;right:0;width:18px;height:18px;
-    border:0!important;box-shadow:none!important;pointer-events:none;
-    background:radial-gradient(circle at 0 100%, transparent 18px, #050a07 18.5px)!important;
-  }
   /* icône active centrée dans l'encoche, en #74e82a, scale 1.06 */
-  .side-link{position:relative;z-index:2}
-  .sidebar.cutout-nav .side-link.on svg,
-  .sidebar .side-link.on svg{
-    color:#74e82a!important;transform:scale(1.06)!important;filter:none!important;
-    animation:none!important;
-  }
 }
-@media (max-width:767px){ .side-cut-out{display:none!important} }
+{{}}
 
 /* ============ 2. Mobile : vrai berceau concave (masque) + icône centrée au pixel ============ */
 @media (max-width:767px){
@@ -7244,11 +6812,6 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   /* icône active : centrée au pixel dans le cercle #74e82a.
      Le bouton (52 px) la centre ; le cercle est posé à top:-16 px, donc on
      remonte l'icône de 25 px : les deux centres coïncident au pixel près. */
-  .nav button.on svg,.nav button.on .sl-ic{
-    color:#050a07!important;filter:none!important;animation:none!important;
-    margin:0!important;position:static!important;
-    transform:translate(var(--nt-ic-dx,0px),-18px) scale(1.06)!important;
-  }
   .nav button.on::after{content:none!important}
 
   /* cercle actif : 46px #74e82a, halo, posé à top:-12px du haut de la barre */
@@ -7283,7 +6846,6 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 
 /* --- accessibilité : aucune animation si l'utilisateur la refuse --- */
 @media (prefers-reduced-motion:reduce){
-  .side-cut-out,.nav-pill{transition:none!important}
 }
 
 /* ============================================================
@@ -7952,65 +7514,11 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 
 /* ---------- A. PC : rail #0c1610, sans bordure ni ombre ---------- */
 @media (min-width:768px){
-  .sidebar,
-  .sidebar.cutout-nav{
-    background:#0c1610!important;            /* la surface de l'image de référence */
-    border:0!important;
-    border-right:0!important;
-    box-shadow:none!important;
-    border-radius:0!important;
-    margin:0!important;
-    top:0!important;
-    height:100vh!important;
-    padding:14px 0!important;
-    width:78px!important;
-    flex:0 0 78px!important;
-  }
   /* logo en haut, avatar en bas : la colonne d'icônes est centrée entre les deux */
-  .sidebar.cutout-nav .side-logo{margin:0 auto 10px!important;padding:0!important;justify-content:center!important;width:100%!important}
-  .sidebar.cutout-nav .side-foot{padding:0!important;margin-top:8px!important;display:flex;justify-content:center}
-  .sidebar.cutout-nav .side-user{margin:0 auto!important;width:48px!important;height:48px!important;justify-content:center!important;padding:0!important}
-  .sidebar.cutout-nav .side-user img{width:34px;height:34px;border-radius:50%;object-fit:cover}
   /* la colonne défile en silence si la fenêtre est courte (~620 px) */
-  .sidebar.cutout-nav .side-scroll{
-    flex:1 1 auto!important;min-height:0!important;
-    display:flex!important;flex-direction:column!important;justify-content:center!important;
-    overflow-y:auto!important;overflow-x:hidden!important;
-    scrollbar-width:none!important;-ms-overflow-style:none!important;
-  }
-  .sidebar.cutout-nav .side-scroll::-webkit-scrollbar{width:0;height:0;display:none}
-  .sidebar.cutout-nav .side-links{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:auto 0}
-  .sidebar.cutout-nav .side-link,
-  .sidebar.cutout-nav .side-link:hover{background:none!important;background-image:none!important;box-shadow:none!important}
-  .sidebar.cutout-nav .side-link,
-  .sidebar.cutout-nav .side-link:hover{height:44px!important;min-height:44px!important}
-  .sidebar.cutout-nav .side-link .sl-ic{width:44px!important;height:44px!important;flex:0 0 44px!important;margin:0 auto!important}
-  .sidebar.cutout-nav .side-link svg{width:20px!important;height:20px!important}
   /* icône active : lime, sans pilule pleine (l'encoche creuse fait le repère) */
-  .sidebar.cutout-nav .side-link.on svg{color:#74e82a!important;transform:none!important}
-  .sidebar.cutout-nav .side-link.on{color:#74e82a!important}
-  .side-link.on::before{display:none!important}
   /* ---------- l'encoche rentrante en U ---------- */
-  .side-cut-out{
-    position:absolute!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;
-    width:calc(100% - 6px)!important;        /* le creux mange 6 px du bord droit */
-    height:54px!important;
-    background:#050a07!important;            /* exactement la couleur du fond principal */
-    border-radius:34px 0 0 34px!important;   /* le U : un demi-arrondi gauche */
-    z-index:0!important;                     /* sous les icônes, au-dessus du rail */
-    transition:transform 320ms cubic-bezier(0.22,1,0.36,1);
-  }
   /* les deux courbes concaves qui raccordent le creux au bord droit, sans couture */
-  .side-cut-out::before{
-    content:''!important;position:absolute;top:-16px;right:0;width:16px;height:16px;
-    background:radial-gradient(circle at 0 0,rgba(5,10,7,0) 15.6px,#050a07 16px)!important;
-    border-radius:0 0 0 34px;
-  }
-  .side-cut-out::after{
-    content:''!important;position:absolute;bottom:-16px;right:0;width:16px;height:16px;
-    background:radial-gradient(circle at 0 100%,rgba(5,10,7,0) 15.6px,#050a07 16px)!important;
-    border-radius:34px 0 0 0;
-  }
   /* le contenu de la page ne fabrique aucune bande parasite sous le rail */
   .main{background:transparent!important}
 }
@@ -8018,10 +7526,10 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 /* ---------- B. MOBILE : capsule de verre + berceau concave SVG ---------- */
 @media (max-width:767px){
   .nav,.low-end .nav{
-    bottom:16px!important;
-    width:calc(100% - 2rem)!important;max-width:380px!important;
+    bottom:12px!important;
+    width:calc(100% - 24px)!important;max-width:380px!important;
     border-radius:26px!important;
-    height:66px!important;
+    height:64px!important;
   }
   .nav-bg,.nav-bg-l,.nav-bg-r{
     background:rgba(16,30,22,.72)!important;
@@ -8036,7 +7544,6 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
     width:46px;height:46px;top:-9px!important;
     box-shadow:0 0 14px rgba(116,232,42,.35), 0 0 0 6px rgba(5,10,7,.72)!important;  /* halo sombre 6 px */
   }
-  .nav button.on svg,.nav button.on .sl-ic{transform:translate(var(--nt-ic-dx,0px),-18px) scale(1.04)!important}
   /* le fond des sections court jusque SOUS la capsule, jamais coupé avant elle */
   #view{padding-bottom:112px!important}
   .wrap,.main{background:transparent!important}
@@ -8073,170 +7580,34 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
    ============================================================ */
 @media (min-width:768px){
   /* --- 1. la barre est un rail fixe, jamais défilante --- */
-  .sidebar,
-  .app-shell > .sidebar.cutout-nav,
-  .sidebar.cutout-nav{
-    position:fixed!important;
-    top:0!important;left:0!important;
-    height:100vh!important;
-    margin:0!important;
-    box-sizing:border-box;
-    overflow:hidden!important;          /* aucun scroll de la barre elle-même */
-    display:flex!important;flex-direction:column!important;
-    padding:clamp(6px,1.4vh,14px) 0!important;
-  }
   /* la colonne d'icônes ne défile plus : elle se comprime (gap/py en vh) */
-  .sidebar.cutout-nav .side-scroll{
-    overflow:visible!important;
-    min-height:0!important;
-    display:flex!important;flex-direction:column!important;
-    /* colonne alignée en haut, comme le rendu validé : l'air libre reste
-       au-dessus de l'avatar, jamais entre les icônes. */
-    justify-content:flex-start!important;
-    padding:0!important;
-  }
-  .sidebar.cutout-nav .side-links{
-    display:flex!important;flex-direction:column!important;align-items:center!important;
-    gap:clamp(1px,.55vh,6px)!important;
-    width:100%;margin:0!important;
-    flex:0 1 auto!important;min-height:0!important;
-  }
   /* --- 2. icônes 32–36 px, boutons de 30–40 px, tout en clamp() --- */
-  .sidebar.cutout-nav .side-link,
-  .sidebar.cutout-nav .side-link:hover{
-    height:clamp(30px,4.6vh,40px)!important;
-    min-height:clamp(30px,4.6vh,40px)!important;
-    width:clamp(34px,4.6vh,44px)!important;
-    padding:0!important;
-    border-radius:12px!important;
-  }
   /* v3.2.2 — le carré d'icône suit le bouton : 32–36 px, JAMAIS plus.
-     (l'ancienne règle `.side-link .sl-ic{44px}` passait après dans la feuille
      et écrasait la valeur : les icônes restaient à 40–42 px.) */
-  .sidebar.cutout-nav .side-link > .sl-ic,
-  .sidebar.cutout-nav .side-link .sl-ic,
-  .sidebar.cutout-nav .sl-ic{
-    width:clamp(32px,4vh,36px)!important;
-    height:clamp(32px,4vh,36px)!important;
-    flex:0 0 auto!important;margin:0 auto!important;
-    max-width:36px!important;max-height:36px!important;
-  }
-  .sidebar.cutout-nav .side-link{max-width:44px!important}
-  .sidebar.cutout-nav .side-link svg{
-    width:clamp(16px,2.1vh,19px)!important;
-    height:clamp(16px,2.1vh,19px)!important;
-  }
   /* séparateurs : utiles, mais ils ne doivent pas coûter la hauteur du rail */
-  .sidebar.cutout-nav .side-sep{
-    display:block!important;
-    height:1px!important;
-    margin:clamp(2px,.5vh,6px) auto!important;
-    width:60%!important;opacity:.5;
-  }
-  .sidebar.cutout-nav .side-logo{margin:0 auto clamp(2px,.8vh,10px)!important;padding:0!important}
-  .sidebar.cutout-nav .side-foot{margin-top:clamp(2px,.8vh,8px)!important;padding-top:0!important;border-top:0!important}
-  .sidebar.cutout-nav .side-user{width:clamp(34px,4.6vh,44px)!important;height:clamp(34px,4.6vh,44px)!important}
-  .sidebar.cutout-nav .side-user img{width:clamp(24px,3.2vh,32px)!important;height:clamp(24px,3.2vh,32px)!important}
 
   /* --- 3. L'ENCROCHE EST PORTÉE PAR L'ITEM ACTIF (position:relative) ---
      Elle n'est plus un calque absolu de la barre : plus aucun calcul JS,
      plus aucun glissement possible quand la page défile. Le ::before et le
      ::after dessinent les deux courbes concaves qui raccordent le creux. */
-  .sidebar.cutout-nav .side-link.on{position:relative!important;z-index:3!important}
-  .sidebar.cutout-nav .side-link.on::before,
-  .sidebar.cutout-nav .side-link.on::after{display:none!important;content:none!important}
-  .sidebar.cutout-nav .side-cut-out{
-    position:absolute!important;
-    top:50%!important;right:0!important;left:auto!important;bottom:auto!important;
-    transform:translateY(-50%)!important;    /* centre le creux sur le bouton */
-    width:calc(100% - 4px)!important;
-    height:clamp(38px,5.6vh,50px)!important;
-    background:#050a07!important;
-    border-radius:26px 0 0 26px!important;
-    z-index:-1!important;                    /* SOUS l'icône, jamais devant */
-    pointer-events:none!important;
-    opacity:1!important;
-    transition:none!important;
-    will-change:auto;
-  }
   /* les deux raccords concaves : même rayon que le creux (16 px) */
-  .sidebar.cutout-nav .side-link.on .side-cut-out::before{
-    content:''!important;position:absolute;top:-16px;right:0;width:16px;height:16px;
-    background:radial-gradient(circle at 0 0,rgba(5,10,7,0) 15.4px,#050a07 15.9px)!important;
-    border:0!important;border-radius:0!important;box-shadow:none!important;
-  }
-  .sidebar.cutout-nav .side-link.on .side-cut-out::after{
-    content:''!important;position:absolute;bottom:-16px;right:0;width:16px;height:16px;
-    background:radial-gradient(circle at 0 100%,rgba(5,10,7,0) 15.4px,#050a07 15.9px)!important;
-    border:0!important;border-radius:0!important;box-shadow:none!important;
-  }
   /* l'icône active reste lisible dans le creux */
-  .sidebar.cutout-nav .side-link.on svg{color:#74e82a!important;transform:none!important}
-  .sidebar.cutout-nav .side-link.on > .sl-ic{filter:drop-shadow(0 0 8px rgba(116,232,42,.35))}
 }
 
 /* v3.2.2 — L'ENCOCHE EN U EST UN ENFANT DU BOUTON ACTIF (rendu final)
    ------------------------------------------------------------
-   Elle est posée dans le bouton (position:relative sur .side-link.on) et
    déborde vers le bord droit du rail : elle ne peut donc PAS se décoller de
    l'item actif, ni glisser avec un scroll de page. L'icône est au-dessus
    (z-index 1), le creux reste dessous. Palette inchangée : #050a07.
    Aucune position calculée en JS, aucune lecture de layout par frame. */
 @media (min-width:768px){
-  .sidebar.cutout-nav{--rail-w:72px}
-  .sidebar.cutout-nav .side-link.on,
-  .sidebar.cutout-nav .side-link.on:hover{
-    background:none!important;background-image:none!important;
-    box-shadow:none!important;border-radius:12px!important;
-    overflow:visible!important;
-  }
-  .sidebar.cutout-nav .side-link.on > .sl-ic{
-    position:relative!important;z-index:2!important;
-    filter:drop-shadow(0 0 9px rgba(116,232,42,.40))!important;
-  }
   /* le creux : du bord gauche du bouton jusqu'au bord droit du rail */
-  .sidebar.cutout-nav .side-link.on .side-cut-out{
-    display:block!important;
-    position:absolute!important;
-    left:auto!important;bottom:auto!important;
-    top:50%!important;
-    transform:translateY(-50%)!important;
-    /* creux circulaire, collé au bord droit du rail (comme la référence) */
-    right:calc((var(--rail-w) - 100%) / -2)!important;
-    width:clamp(46px,6.6vh,54px)!important;
-    height:clamp(46px,6.6vh,54px)!important;
-    background:#050a07!important;
-    border-radius:999px!important;
-    border:0!important;outline:0!important;
-    box-shadow:none!important;
-    z-index:1!important;                 /* sous l'icône (z-index 2), sur le rail */
-    pointer-events:none!important;
-    opacity:1!important;
-    transition:none!important;
-    will-change:auto!important;
-  }
   /* les deux raccords concaves qui fondent le creux dans le rail */
-  .sidebar.cutout-nav .side-link.on .side-cut-out::before{
-    content:''!important;position:absolute;top:-14px;right:0;width:14px;height:14px;
-    background:radial-gradient(circle at 0 0,rgba(5,10,7,0) 13.4px,#050a07 13.9px)!important;
-    border:0!important;border-radius:0!important;box-shadow:none!important;
-  }
-  .sidebar.cutout-nav .side-link.on .side-cut-out::after{
-    content:''!important;position:absolute;bottom:-14px;right:0;width:14px;height:14px;
-    background:radial-gradient(circle at 0 100%,rgba(5,10,7,0) 13.4px,#050a07 13.9px)!important;
-    border:0!important;border-radius:0!important;box-shadow:none!important;
-  }
 }
 
 /* v3.2.2 — le carré d'icône garde exactement sa taille : aucune mise à
-   l'échelle du conteneur .sl-ic (elle gonflait la mesure et débordait du
    bouton). L'animation reste sur le SVG intérieur. */
 @media (min-width:768px){
-  .sidebar.cutout-nav .side-link > .sl-ic,
-  .sidebar.cutout-nav .side-link .sl-ic,
-  .sidebar.cutout-nav .side-link.icon-pop > .sl-ic,
-  .sidebar.cutout-nav .side-link.on > .sl-ic{transform:none!important}
-  .sidebar.cutout-nav .side-link svg{max-width:19px;max-height:19px}
 }
 
 /* ============================================================
@@ -8250,152 +7621,33 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
    vers la droite :  rail = R + D/2,  avec D = diamètre du creux.
    D'où :  gap droit = (R − D/2) / 2,  gap gauche = R − (R − D/2)/2 − D.
    Comme D dépend de la hauteur d'écran (clamp en vh), tout est exprimé avec
-   la MÊME variable --cut : la géométrie ne peut plus se désaccorder.
    ============================================================ */
 @media (min-width:768px){
-  .sidebar.cutout-nav{
-    --rail-w:72px;
-    /* diamètre du creux ET du bouton : un seul chiffre, donc un seul axe */
-    --cut:clamp(44px,6.2vh,52px);
-    /* le creux est TANGENT au bord droit (gap droit 0) et centré sur l'icône :
-       l'axe de la colonne se décale donc de (rail − D)/2 vers la droite —
-       c'est la seule géométrie qui donne à la fois « centré sur l'icône » et
-       « aligné au pixel avec le bord droit de la sidebar ». */
-    --gap-d:0px;
-    --gap-g:calc(var(--rail-w) - var(--cut));
-    padding-left:0!important;padding-right:0!important;
-  }
   /* la colonne d'icônes est plaquée contre le bord droit du rail */
-  .sidebar.cutout-nav .side-scroll,
-  .sidebar.cutout-nav .side-links,
-  .sidebar.cutout-nav .side-group{
-    align-items:flex-end!important;
-    padding-right:var(--gap-d)!important;
-  }
   /* les séparateurs suivent la même marge pour rester centrés sur les icônes */
-  .sidebar.cutout-nav .side-sep{
-    width:calc(var(--cut) * .62)!important;
-    margin:clamp(2px,.45vh,5px) var(--gap-d) clamp(2px,.45vh,5px) auto!important;
-  }
   /* icônes agrandies : bouton 34→44 px de large, 36→46 px de haut, glyphe 20 px */
-  .sidebar.cutout-nav .side-link,
-  .sidebar.cutout-nav .side-link:hover{
-    height:var(--cut)!important;
-    min-height:var(--cut)!important;
-    width:var(--cut)!important;
-    max-width:var(--cut)!important;
-    padding:0!important;
-    border-radius:14px!important;
-  }
-  .sidebar.cutout-nav .side-link > .sl-ic,
-  .sidebar.cutout-nav .side-link .sl-ic{
-    width:var(--cut)!important;height:var(--cut)!important;
-    max-width:var(--cut)!important;max-height:var(--cut)!important;
-    flex:0 0 auto!important;margin:0!important;
-  }
-  .sidebar.cutout-nav .side-link svg,
-  .sidebar.cutout-nav .side-link svg *{
-    width:clamp(18px,2.4vh,21px)!important;
-    height:clamp(18px,2.4vh,21px)!important;
-    max-width:21px!important;max-height:21px!important;
-  }
-  /* --- LE CREUX : cercle de --cut, centré sur l'icône, bord droit au rail --- */
-  .sidebar.cutout-nav .side-link.on{position:relative!important;z-index:3!important;overflow:visible!important}
-  .sidebar.cutout-nav .side-link.on .side-cut-out{
-    position:absolute!important;
-    top:50%!important;bottom:auto!important;
-    transform:translateY(-50%)!important;
-    left:0!important;right:0!important;
-    width:var(--cut)!important;height:var(--cut)!important;
-    background:#050a07!important;
-    border-radius:999px!important;
-    border:0!important;outline:0!important;box-shadow:none!important;
-    z-index:1!important;                 /* sous l'icône (z-index 2) */
-    pointer-events:none!important;opacity:1!important;
-    transition:none!important;will-change:auto!important;
-  }
   /* les deux raccords concaves : rayon = moitié du creux, ancrés au bord droit */
-  .sidebar.cutout-nav .side-link.on .side-cut-out::before,
-  .sidebar.cutout-nav .side-link.on .side-cut-out::after{
-    content:''!important;position:absolute;right:0;
-    width:calc(var(--cut) * .3)!important;height:calc(var(--cut) * .3)!important;
-    border:0!important;border-radius:0!important;box-shadow:none!important;
-    background:none!important;
-  }
-  .sidebar.cutout-nav .side-link.on .side-cut-out::before{
-    top:calc(var(--cut) * -.3)!important;
-    background:radial-gradient(circle at 0 0,
-      rgba(5,10,7,0) calc(var(--cut) * .3 - .7px), #050a07 calc(var(--cut) * .3 - .2px))!important;
-  }
-  .sidebar.cutout-nav .side-link.on .side-cut-out::after{
-    bottom:calc(var(--cut) * -.3)!important;
-    background:radial-gradient(circle at 0 100%,
-      rgba(5,10,7,0) calc(var(--cut) * .3 - .7px), #050a07 calc(var(--cut) * .3 - .2px))!important;
-  }
   /* --- animation d'arrivée : le creux se dessine, l'icône se pose --- */
-  .sidebar.cutout-nav .side-link.on .side-cut-out{
-    animation:cutoutDraw 360ms cubic-bezier(.22,1,.28,1) both;
-  }
   @keyframes cutoutDraw{
     from{opacity:0;transform:translateY(-50%) scale(.72)}
     to{opacity:1;transform:translateY(-50%) scale(1)}
   }
-  .sidebar.cutout-nav .side-link.icon-pop > .sl-ic{
-    animation:iconSelectPop 520ms cubic-bezier(0.22,1.12,0.36,1) both;
-  }
   /* distribution verticale : logo en haut, avatar en bas, icônes au milieu.
      `justify-content:center` répartit l'air libre des DEUX côtés (plus de vide
      entassé sous les icônes) sans jamais créer de défilement. */
-  .sidebar.cutout-nav .side-scroll{
-    flex:1 1 auto!important;
-    display:flex!important;flex-direction:column!important;
-    justify-content:center!important;
-    overflow:visible!important;
-    min-height:0!important;
-  }
   /* les icônes se partagent TOUTE la hauteur libre : plus de vide entassé
      entre le logo et la première icône, ni sous la dernière. */
-  .sidebar.cutout-nav .side-links{
-    flex:1 1 auto!important;
-    justify-content:space-evenly!important;
-    gap:clamp(0px,.4vh,4px)!important;
-    /* sur très grand écran, on rend une part de l'air libre au haut et au bas
-       plutôt que de trop espacer les icônes entre elles */
-    padding-block:clamp(0px, calc((100vh - 880px) / 2), 64px)!important;
-    box-sizing:border-box!important;
-  }
-  .sidebar.cutout-nav .side-logo{margin:0 0 clamp(4px,1.2vh,12px) 0!important}
-  .sidebar.cutout-nav .side-foot{margin-top:clamp(4px,1.2vh,10px)!important}
 }
 
 /* v3.2.3 — la colonne d'icônes occupe toute la largeur du rail : son bord
    droit EST le bord droit du rail (sinon le padding s'additionne à une boîte
    rétrécie par le flex et les icônes se recollent à gauche). */
 @media (min-width:768px){
-  .sidebar.cutout-nav .side-scroll{
-    padding-right:0!important;padding-left:0!important;
-    align-items:stretch!important;
-  }
-  .sidebar.cutout-nav .side-links{
-    width:var(--rail-w)!important;
-    box-sizing:border-box!important;
-    padding:clamp(0px, calc((100vh - 880px) / 2), 64px) var(--gap-d) clamp(0px, calc((100vh - 880px) / 2), 64px) 0!important;
-    margin:0!important;
-    align-items:flex-end!important;
-  }
-  .sidebar.cutout-nav .side-logo,
-  .sidebar.cutout-nav .side-foot,
-  .sidebar.cutout-nav .side-user{
-    align-self:center!important;
-    margin-left:0!important;margin-right:0!important;
-  }
-  .sidebar.cutout-nav .side-logo{padding-right:0!important}
 }
 
 /* ============================================================
    v3.2.5 — PAGE PROFIL (refonte verrouillée)
    Charte stricte : fond #050a07, cartes #111513, accent #74e82a.
-   Aucune règle ne cible .nav / .sidebar / .dock : les navbars sont intactes.
    ============================================================ */
 .prof2{
   --p-fond:#050a07; --p-carte:#111513; --p-lime:#74e82a;
@@ -8527,6 +7779,434 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 /* le contenu de la page ne doit JAMAIS déborder horizontalement */
 .prof2,.prof2 *{min-width:0}
 .prof2{overflow-x:clip}
+
+/* ============================================================
+   v3.2.6 — ASSISTANT IA (MOBILE) : barre de saisie ancrée en bas
+   ------------------------------------------------------------
+   Cause réelle du bug : le retrait de la navbar flottante était appliqué
+   DEUX fois (une fois sur #view, une fois dans .ai-app), et .ai-app gardait
+   une hauteur « auto » : la pilule de saisie flottait au milieu de l'écran,
+   loin de la navbar.
+   Correction : hauteur exacte en dvh, colonne flex, fil de discussion
+   extensible (flex-1 min-h-0), saisie en dernier enfant avec margin-top:auto
+   (shrink-0 mt-auto) et un seul retrait de navbar, plus la zone de sécurité
+   iOS (env(safe-area-inset-bottom)).
+   ============================================================ */
+body.route-ai,
+body.route-ai .app-shell,
+body.route-ai .app{
+  height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+}
+body.route-ai .main,
+body.route-ai .wrap{height:100dvh!important;display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
+body.route-ai #view{
+  flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+}
+body.route-ai .ai-app{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  /* un SEUL retrait : celui de la navbar flottante + la zone de sécurité */
+  padding:8px 10px calc(var(--nav-h,76px) + 8px + env(safe-area-inset-bottom,0px))!important;
+}
+body.route-ai .ai-fil{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+}
+/* la saisie est le dernier bloc : elle est collée au bas de la colonne */
+body.route-ai .ai-saisie{
+  flex:0 0 auto!important;margin-top:auto!important;margin-bottom:0!important;
+}
+/* l'historique et l'aperçu éventuel ne doivent jamais pousser la saisie */
+body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
+@media (min-width:768px){
+  body.route-ai .ai-app{padding:16px 22px 16px!important}
+}
+
+/* v3.2.6 — la pilule de saisie ne coupe plus son texte : les deux boutons
+   ronds passent à la ligne de commande quand la place manque, et le champ
+   garde une largeur minimale lisible (plus de « Écrivez, dictez ou joignez
+   une pho… » tronqué sur un téléphone de 390 px). */
+@media (max-width:479px){
+  body.route-ai .ai-saisie{gap:4px;padding:6px 6px 6px 12px}
+  body.route-ai .ai-saisie input#chat-in{min-width:60px;font-size:13px}
+  body.route-ai .ai-saisie .ai-rond{width:34px;height:34px;flex:0 0 34px}
+  body.route-ai .ai-saisie .ai-rond.send{width:38px;height:38px;flex:0 0 38px}
+}
+
+/* ============================================================
+   v3.2.6 — PROFIL : grille PC symétrique (zéro vide mort)
+   Mobile : une seule colonne, exactement la structure validée.
+   ============================================================ */
+/* --- structure des colonnes --- */
+.prof-grille{display:grid; grid-template-columns:1fr; gap:12px; align-items:stretch}
+.prof-col{display:flex; flex-direction:column; gap:12px; min-width:0}
+.prof-carte-jauges .prof-jauges{margin-top:2px}
+.prof-carte-badges,.prof-carte-securite{display:flex; flex-direction:column; gap:10px}
+.prof-actions{display:flex; flex-direction:column; gap:6px}
+.prof-ligne.statique{cursor:default;background:#0b0f0d}
+.prof-ligne.statique:active{background:#0b0f0d}
+/* les cartes d'onglet n'ont plus de fond propre : elles vivent DANS une carte */
+.prof-carte-reglages .prof-carte{background:#0b0f0d;border-color:rgba(255,255,255,.04);padding:10px}
+.prof-carte-reglages .prof-carte-h{margin-bottom:8px}
+.prof-carte-reglages .prof-corps{gap:8px}
+.prof-carte-filieres .prof-gerer{margin-top:10px}
+/* --- PC : 5/12 à gauche, 7/12 à droite, colonnes de même hauteur --- */
+@media (min-width:1024px){
+  .prof2{max-width:1080px}
+  .prof-grille{grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:16px; align-items:stretch}
+  .prof-col-g,.prof-col-d{height:100%}
+  .prof-carte-badges,.prof-carte-securite{flex:1 1 auto}
+  .prof-carte-jauges .prof-jauges{gap:12px}
+  .prof-g-svg{width:86px;height:86px}
+  .prof-g-c{top:39px;font-size:15px}
+  .prof-badges2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prof-onglets{max-width:520px;margin:0 auto;width:100%}
+  .prof-hero{min-height:300px}
+}
+@media (min-width:1280px){
+  .prof-hero{min-height:330px}
+}
+
+/* --- v3.2.6 : densité des cartes PC (supprimer les hauteurs mortes) --- */
+.prof-cartes-2{display:grid;grid-template-columns:1fr;gap:8px}
+.prof-badges2{display:flex;flex-direction:column;gap:6px}
+.prof-badge2{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;
+  background:#0b0f0d;border:1px solid rgba(255,255,255,.05)}
+.prof-badge2 .prof-badge-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:#111513;color:#7d8b80;flex:none}
+.prof-badge2 .prof-badge-t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.prof-badge2 .prof-badge-t strong{font-size:12.5px;font-weight:600;color:#dfe6e1}
+.prof-badge2 .prof-badge-t small{font-size:11px;color:#7f8d84;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof-badge2 .prof-badge-e{font-size:10.5px;color:#6f7d74;flex:none}
+.prof-badge2.on{border-color:rgba(116,232,42,.30);background:rgba(116,232,42,.07)}
+.prof-badge2.on .prof-badge-ic{background:rgba(116,232,42,.16);color:#74e82a}
+.prof-badge2.on .prof-badge-t strong{color:#eafbe2}
+.prof-badge2.on .prof-badge-e{color:#74e82a}
+@media (min-width:1024px){
+  .prof-cartes-2{grid-template-columns:1fr 1fr}
+  .prof-badge2{padding:7px 10px}
+}
+
+/* --- v3.2.6 : équilibre PC : bannière plus sobre, colonnes resserrées --- */
+@media (min-width:1024px){
+  .prof-hero{min-height:260px;padding-bottom:14px}
+  .prof-carte{padding:12px}
+  .prof-grille{gap:14px}
+  .prof-col{gap:14px}
+}
+@media (min-width:1280px){ .prof-hero{min-height:280px} }
+
+/* --- v3.2.6 : plus aucun trou dans la colonne droite --- */
+.prof-cartes-2 > .prof-carte-coord{grid-column:1 / -1}
+.prof-carte-securite .prof-coord{flex:1 1 auto}
+.prof-carte-securite .prof-actions{margin-top:auto}
+.prof-carte-badges .prof-actions{margin-top:auto}
+
+/* --- v3.2.6 : bannière fondue dans le fond (plus d'arête nette) + répartition Sécurité --- */
+@media (min-width:1024px){
+  .prof-hero{border-radius:20px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.55) 90%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.55) 90%,transparent 100%)}
+  .prof-carte-securite .prof-coord{justify-content:center}
+}
+
+/* ============================================================
+   v3.2.6 — PROFIL : grille PC symétrique (zéro vide mort)
+   Mobile : une seule colonne, exactement la structure validée.
+   ============================================================ */
+/* --- structure des colonnes --- */
+.prof-grille{display:grid; grid-template-columns:1fr; gap:12px; align-items:stretch}
+.prof-col{display:flex; flex-direction:column; gap:12px; min-width:0}
+.prof-carte-jauges .prof-jauges{margin-top:2px}
+.prof-carte-badges,.prof-carte-securite{display:flex; flex-direction:column; gap:10px}
+.prof-actions{display:flex; flex-direction:column; gap:6px}
+.prof-ligne.statique{cursor:default;background:#0b0f0d}
+.prof-ligne.statique:active{background:#0b0f0d}
+/* les cartes d'onglet n'ont plus de fond propre : elles vivent DANS une carte */
+.prof-carte-reglages .prof-carte{background:#0b0f0d;border-color:rgba(255,255,255,.04);padding:10px}
+.prof-carte-reglages .prof-carte-h{margin-bottom:8px}
+.prof-carte-reglages .prof-corps{gap:8px}
+.prof-carte-filieres .prof-gerer{margin-top:10px}
+/* --- PC : 5/12 à gauche, 7/12 à droite, colonnes de même hauteur --- */
+@media (min-width:1024px){
+  .prof2{max-width:1080px}
+  .prof-grille{grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:16px; align-items:stretch}
+  .prof-col-g,.prof-col-d{height:100%}
+  .prof-carte-badges,.prof-carte-securite{flex:1 1 auto}
+  .prof-carte-jauges .prof-jauges{gap:12px}
+  .prof-g-svg{width:86px;height:86px}
+  .prof-g-c{top:39px;font-size:15px}
+  .prof-badges2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prof-onglets{max-width:520px;margin:0 auto;width:100%}
+  .prof-hero{min-height:300px}
+}
+@media (min-width:1280px){
+  .prof-hero{min-height:330px}
+}
+
+/* --- v3.2.6 : densité des cartes PC (supprimer les hauteurs mortes) --- */
+.prof-cartes-2{display:grid;grid-template-columns:1fr;gap:8px}
+.prof-badges2{display:flex;flex-direction:column;gap:6px}
+.prof-badge2{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;
+  background:#0b0f0d;border:1px solid rgba(255,255,255,.05)}
+.prof-badge2 .prof-badge-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:#111513;color:#7d8b80;flex:none}
+.prof-badge2 .prof-badge-t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.prof-badge2 .prof-badge-t strong{font-size:12.5px;font-weight:600;color:#dfe6e1}
+.prof-badge2 .prof-badge-t small{font-size:11px;color:#7f8d84;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof-badge2 .prof-badge-e{font-size:10.5px;color:#6f7d74;flex:none}
+.prof-badge2.on{border-color:rgba(116,232,42,.30);background:rgba(116,232,42,.07)}
+.prof-badge2.on .prof-badge-ic{background:rgba(116,232,42,.16);color:#74e82a}
+.prof-badge2.on .prof-badge-t strong{color:#eafbe2}
+.prof-badge2.on .prof-badge-e{color:#74e82a}
+@media (min-width:1024px){
+  .prof-cartes-2{grid-template-columns:1fr 1fr}
+  .prof-badge2{padding:7px 10px}
+}
+
+/* --- v3.2.6 : équilibre PC : bannière plus sobre, colonnes resserrées --- */
+@media (min-width:1024px){
+  .prof-hero{min-height:260px;padding-bottom:14px}
+  .prof-carte{padding:12px}
+  .prof-grille{gap:14px}
+  .prof-col{gap:14px}
+}
+@media (min-width:1280px){ .prof-hero{min-height:280px} }
+
+/* --- v3.2.6 : plus aucun trou dans la colonne droite --- */
+.prof-cartes-2 > .prof-carte-coord{grid-column:1 / -1}
+.prof-carte-securite .prof-coord{flex:1 1 auto}
+.prof-carte-securite .prof-actions{margin-top:auto}
+.prof-carte-badges .prof-actions{margin-top:auto}
+
+/* --- v3.2.6 : bannière fondue dans le fond (plus d'arête nette) + répartition Sécurité --- */
+@media (min-width:1024px){
+  .prof-hero{border-radius:20px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.55) 90%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.55) 90%,transparent 100%)}
+  .prof-carte-securite .prof-coord{justify-content:center}
+}
+
+/* ============================================================
+   v3.2.6 — PROFIL : grille PC symétrique (zéro vide mort)
+   Mobile : une seule colonne, exactement la structure validée.
+   ============================================================ */
+/* --- structure des colonnes --- */
+.prof-grille{display:grid; grid-template-columns:1fr; gap:12px; align-items:stretch}
+.prof-col{display:flex; flex-direction:column; gap:12px; min-width:0}
+.prof-carte-jauges .prof-jauges{margin-top:2px}
+.prof-carte-badges,.prof-carte-securite{display:flex; flex-direction:column; gap:10px}
+.prof-actions{display:flex; flex-direction:column; gap:6px}
+.prof-ligne.statique{cursor:default;background:#0b0f0d}
+.prof-ligne.statique:active{background:#0b0f0d}
+/* les cartes d'onglet n'ont plus de fond propre : elles vivent DANS une carte */
+.prof-carte-reglages .prof-carte{background:#0b0f0d;border-color:rgba(255,255,255,.04);padding:10px}
+.prof-carte-reglages .prof-carte-h{margin-bottom:8px}
+.prof-carte-reglages .prof-corps{gap:8px}
+.prof-carte-filieres .prof-gerer{margin-top:10px}
+/* --- PC : 5/12 à gauche, 7/12 à droite, colonnes de même hauteur --- */
+@media (min-width:1024px){
+  .prof2{max-width:1080px}
+  .prof-grille{grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:16px; align-items:stretch}
+  .prof-col-g,.prof-col-d{height:100%}
+  .prof-carte-badges,.prof-carte-securite{flex:1 1 auto}
+  .prof-carte-jauges .prof-jauges{gap:12px}
+  .prof-g-svg{width:86px;height:86px}
+  .prof-g-c{top:39px;font-size:15px}
+  .prof-badges2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prof-onglets{max-width:520px;margin:0 auto;width:100%}
+  .prof-hero{min-height:300px}
+}
+@media (min-width:1280px){
+  .prof-hero{min-height:330px}
+}
+
+/* --- v3.2.6 : densité des cartes PC (supprimer les hauteurs mortes) --- */
+.prof-cartes-2{display:grid;grid-template-columns:1fr;gap:8px}
+.prof-badges2{display:flex;flex-direction:column;gap:6px}
+.prof-badge2{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;
+  background:#0b0f0d;border:1px solid rgba(255,255,255,.05)}
+.prof-badge2 .prof-badge-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:#111513;color:#7d8b80;flex:none}
+.prof-badge2 .prof-badge-t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.prof-badge2 .prof-badge-t strong{font-size:12.5px;font-weight:600;color:#dfe6e1}
+.prof-badge2 .prof-badge-t small{font-size:11px;color:#7f8d84;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof-badge2 .prof-badge-e{font-size:10.5px;color:#6f7d74;flex:none}
+.prof-badge2.on{border-color:rgba(116,232,42,.30);background:rgba(116,232,42,.07)}
+.prof-badge2.on .prof-badge-ic{background:rgba(116,232,42,.16);color:#74e82a}
+.prof-badge2.on .prof-badge-t strong{color:#eafbe2}
+.prof-badge2.on .prof-badge-e{color:#74e82a}
+@media (min-width:1024px){
+  .prof-cartes-2{grid-template-columns:1fr 1fr}
+  .prof-badge2{padding:7px 10px}
+}
+
+/* --- v3.2.6 : équilibre PC : bannière plus sobre, colonnes resserrées --- */
+@media (min-width:1024px){
+  .prof-hero{min-height:260px;padding-bottom:14px}
+  .prof-carte{padding:12px}
+  .prof-grille{gap:14px}
+  .prof-col{gap:14px}
+}
+@media (min-width:1280px){ .prof-hero{min-height:280px} }
+
+/* --- v3.2.6 : plus aucun trou dans la colonne droite --- */
+.prof-cartes-2 > .prof-carte-coord{grid-column:1 / -1}
+.prof-carte-securite .prof-coord{flex:1 1 auto}
+.prof-carte-securite .prof-actions{margin-top:auto}
+.prof-carte-badges .prof-actions{margin-top:auto}
+
+/* --- v3.2.6 : bannière fondue dans le fond (plus d'arête nette) + répartition Sécurité --- */
+@media (min-width:1024px){
+  .prof-hero{border-radius:20px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.55) 90%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 72%,rgba(0,0,0,.55) 90%,transparent 100%)}
+  .prof-carte-securite .prof-coord{justify-content:center}
+}
+
+/* ============================================================
+   v3.2.6 — NAVBAR LATÉRALE DESKTOP (réécriture unique)
+   Rail de 76 px : logo en haut, 10 icônes 44 px au centre,
+   avatar en bas. Aucun défilement interne de 680 à 1080 px.
+   L'encoche en U est peinte SUR le bouton actif.
+   ============================================================ */
+.sidebar{display:none}
+@media (min-width:768px){
+  .sidebar{
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    position:fixed; top:0; left:0; height:100vh; height:100dvh;
+    width:76px; box-sizing:border-box; padding:14px 0 12px;
+    background:#0c1610; border:0; z-index:40;
+    overflow:hidden;                     /* aucun défilement : tout tient */
+  }
+  /* la zone de contenu réserve exactement la largeur du rail */
+  .app-shell > .main{margin-left:76px}
+
+  /* --- logo --- */
+  .sidebar .side-logo{display:flex; align-items:center; justify-content:center;
+    width:76px; height:44px; margin:0; padding:0; flex:0 0 auto}
+  .sidebar .side-logo .mark{display:grid; place-items:center; width:38px; height:38px;
+    border-radius:12px; background:rgba(116,232,42,.12); border:1px solid rgba(116,232,42,.26)}
+  .sidebar .side-logo .mark svg{width:20px; height:20px; color:#74e82a}
+
+  /* --- colonne d'icônes : hauteur adaptative, jamais de scrollbar --- */
+  .sidebar .side-scroll{flex:1 1 auto; min-height:0; width:76px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden; padding:0; scrollbar-width:none; -ms-overflow-style:none}
+  .sidebar .side-scroll::-webkit-scrollbar{display:none}
+  .sidebar .side-links{display:flex; flex-direction:column; align-items:flex-end;
+    justify-content:center; gap:clamp(1px,.75vh,7px); width:76px; margin:auto 0}
+
+  /* --- item actif : fond #050a07 collé au bord droit, encoche en U --- */
+  .sidebar .side-link{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    width:68px; height:clamp(38px,4.6vh,44px); margin-left:8px; padding:0;
+    border:0; border-radius:0; background:transparent; color:#8e9b92;
+    cursor:pointer; flex:0 0 auto; transition:color .22s ease, background .22s ease;
+  }
+  .sidebar .side-link:hover{color:#eaf6ee}
+  .sidebar .side-link.on,
+  .sidebar .side-link.on:hover{
+    width:68px; margin-left:8px; border-radius:22px 0 0 22px;
+    background:#050a07; color:#74e82a;
+  }
+  /* courbes rentrantes : deux disques de la couleur du fond, en haut et en bas,
+     peints directement sur le bouton actif */
+  .sidebar .side-link.on::before,
+  .sidebar .side-link.on::after{
+    content:''; position:absolute; right:0; width:22px; height:22px;
+    background:radial-gradient(circle 22px at 0 22px, transparent 0 21.5px, #050a07 22px);
+    pointer-events:none;
+  }
+  .sidebar .side-link.on::before{top:-22px; background:radial-gradient(circle 22px at 0 0, transparent 0 21.5px, #050a07 22px)}
+  .sidebar .side-link.on::after{bottom:-22px; background:radial-gradient(circle 22px at 0 100%, transparent 0 21.5px, #050a07 22px)}
+
+  /* --- icônes 20-22 px dans un carré de 44 px --- */
+  .sidebar .side-link > .sl-ic{display:grid; place-items:center;
+    width:44px; height:44px; flex:0 0 44px; border-radius:14px; transition:transform .25s ease}
+  .sidebar .side-link svg{width:21px; height:21px; display:block; margin:0}
+  .sidebar .side-link:hover > .sl-ic{transform:scale(1.06)}
+  .sidebar .side-link.on > .sl-ic{transform:scale(1.04);
+    filter:drop-shadow(0 0 9px rgba(116,232,42,.34))}
+  .sidebar .side-link .sl-lbl{display:none}
+  /* infobulle au survol (le libellé réel de la section) */
+  .sidebar .side-link .sl-tip{
+    display:block; position:absolute; left:calc(100% + 10px); top:50%;
+    transform:translateY(-50%) scale(.96); transform-origin:left center;
+    padding:6px 10px; border-radius:9px; background:#111513; color:#eaf6ee;
+    font-size:11.5px; font-weight:600; white-space:nowrap; pointer-events:none;
+    opacity:0; visibility:hidden; z-index:60;
+    border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 24px -12px #000;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .sidebar .side-link:hover .sl-tip,
+  .sidebar .side-link:focus-visible .sl-tip{opacity:1; visibility:visible; transform:translateY(-50%) scale(1)}
+  .sidebar .side-sep{display:block; width:26px; height:1px; flex:0 0 auto;
+    margin:clamp(1px,.6vh,6px) auto; background:rgba(255,255,255,.09)}
+
+  /* --- avatar en bas --- */
+  .sidebar .side-foot{flex:0 0 auto; margin:0; padding:0; border:0;
+    display:flex; align-items:center; justify-content:center; width:76px}
+  .sidebar .side-user{display:flex; align-items:center; justify-content:center;
+    width:44px; height:44px; padding:0; border-radius:50%; background:transparent}
+  .sidebar .side-user img{width:36px; height:36px; border-radius:50%; object-fit:cover;
+    border:2px solid rgba(255,255,255,.16); transition:border-color .22s ease}
+  .sidebar .side-user:hover img{border-color:rgba(116,232,42,.6)}
+  .sidebar .side-user.on img{border-color:#74e82a; box-shadow:0 0 14px rgba(116,232,42,.45)}
+  .sidebar .side-user .u-txt{display:none}
+}
+/* très petits écrans de bureau : on resserre plutôt que de faire défiler */
+@media (min-width:768px) and (max-height:700px){
+  .sidebar{padding:8px 0 8px}
+  .sidebar .side-logo{height:36px}
+  .sidebar .side-link{height:36px}
+  .sidebar .side-link > .sl-ic{height:36px; flex-basis:36px}
+  .sidebar .side-link svg{width:19px; height:19px}
+  .sidebar .side-links{gap:0}
+  .sidebar .side-sep{margin:2px auto}
+  .sidebar .side-user img{width:30px; height:30px}
+}
+
+/* --- v3.2.6 : le rail est toujours #0c1610 — aucun état intermédiaire --- */
+.sidebar,.sidebar.is-rail,.sidebar.cutout-nav{background:#0c1610!important;border:0!important;box-shadow:none!important}
+.sidebar.is-rail::before,.sidebar.is-rail::after{content:none!important;display:none!important}
+
+/* ============================================================
+   v3.2.6 — RÉTABLISSEMENT de règles non liées à la sidebar
+   (emportées par le nettoyage : elles citaient la classe de l'icône
+   de la sidebar sur la même ligne que `.nav button`)
+   ============================================================ */
+@media (hover:hover) and (pointer:fine){
+  .side-link,.side-user,.menu-item,.icon-btn,.mini-check,.nav button,.switch,.tile{cursor:pointer}
+}
+/* icône active de la navbar mobile : centrée dans le cercle lime */
+.nav button.on svg,.nav button.on .sl-ic{
+  color:#050a07!important;filter:none!important;animation:none!important;
+  margin:0!important;position:static!important;
+  transform:translate(var(--nt-ic-dx,0px),-18px) scale(1.06)!important;
+}
+@media (max-width:767px){
+  .nav button svg{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+  .nav button.on svg{filter:none}
+  .nav button.on svg,.nav button.on .sl-ic{transform:translate(var(--nt-ic-dx,0px),-18px) scale(1.04)!important}
+}
+
+/* ============================================================
+   v3.2.6 — NAVBAR MOBILE : géométrie FIGÉE sur la version validée
+   (aucune intention de la modifier ; ce verrou garantit qu'elle reste
+   identique à la v3.2.5 : largeur, position, hauteur, centrage)
+   ============================================================ */
+@media (max-width:767px){
+  .nav,.low-end .nav{
+    position:fixed!important;
+    left:50%!important;right:auto!important;
+    bottom:12px!important;
+    transform:translateX(-50%)!important;
+    width:calc(100% - 24px)!important;max-width:380px!important;
+    height:64px!important;padding:0 6px!important;gap:0!important;
+    display:flex!important;align-items:center!important;justify-content:space-around!important;
+  }
+}
 
 </style>
 </head>
@@ -19151,7 +18831,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.5 · Profil refondu · 100 % données réelles';
+const BUILD = 'v3.2.6 · Profil PC 2 colonnes · Assistant IA mobile · sidebar réécrite';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -24664,17 +24344,18 @@ function shellHTML() {
       navBtns += `<button class="side-link" data-route="${r}" onclick="go('${r}')" aria-label="${l}">`
         + `<span class="sl-ic">${ic(i)}</span><span class="sl-lbl">${l}</span>`
         + `<span class="sl-tip" role="tooltip">${l}</span>`
-        /* v3.2.2 — l'encoche en U vit DANS le bouton : elle est donc
-           relative à l'élément de menu actif, jamais à la fenêtre. */
-        + `<span class="side-cut-out" aria-hidden="true"></span></button>`;
+        /* v3.2.6 — l'encoche en U est peinte directement sur le bouton actif
+           (.side-link.on::before / ::after), aucun calque flottant. */
+        + `</button>`;
       k++;
     });
   });
   return `<div class="app"><div class="app-shell">
-    <aside class="sidebar cutout-nav" aria-label="Navigation principale">
-      <span class="side-logo" title="AGRICOM"><span class="mark">${ic('leaf')}</span><span class="name">AGRICOM</span></span>
+    <aside class="sidebar" aria-label="Navigation principale">
+      <span class="side-logo" title="AGRICOM" aria-hidden="true">
+        <span class="mark">${ic('leaf')}</span>
+      </span>
       <div class="side-scroll no-bar">
-        <span class="side-bg-glow" aria-hidden="true"></span>
         <div class="side-links">${navBtns}</div>
       </div>
       <div class="side-foot">
@@ -24788,28 +24469,14 @@ function moveSideIndicator() {
   const index = links.findIndex(l => l.classList.contains('on'));
   aside.classList.toggle('is-rail', aside.offsetWidth < 120);
   aside.dataset.activeIndex = index < 0 ? '' : String(index);
-  /* v3.2.2 — L'ENCOCHE N'EST PLUS POSITIONNÉE PAR JS.
-     Elle est un enfant du bouton actif : `position:relative` sur
-     .side-link.on, et `.side-cut-out` en absolute à l'intérieur. Aucun
-     offsetTop, aucun recalcul après animation, aucun décalage possible
-     quand la page défile. On la retire simplement des boutons inactifs
-     si un ancien rendu en a laissé une. */
-  links.forEach((l, i) => {
-    const n = l.querySelector('.side-cut-out');
-    if (n && i !== index) n.remove();
-    if (i === index && !n) {
-      const s = document.createElement('span');
-      s.className = 'side-cut-out';
-      s.setAttribute('aria-hidden', 'true');
-      l.appendChild(s);
-    }
-  });
+  /* v3.2.6 — l'encoche est peinte en CSS sur `.side-link.on` (::before/::after).
+     Aucun élément flottant, donc aucun recalage possible au défilement. */
   bindCutoutNav();
 }
 /* Chaque clic rejoue l'animation de l'icône, même sur l'onglet déjà ouvert */
 function bindCutoutNav() {
   if (cutBound) return;
-  const aside = $('.sidebar.cutout-nav'); if (!aside) return;
+  const aside = $('.sidebar'); if (!aside) return;
   cutBound = true;
   aside.addEventListener('click', e => {
     const b = e.target.closest('.side-link'); if (!b) return;
@@ -35012,7 +34679,7 @@ function viewProfil2() {
 
   /* ---------------- corps des trois onglets ---------------- */
   const corpsReglages = `
-    <div class="prof-cartes">
+    <div class="prof-cartes prof-cartes-2">
       <section class="prof-carte" data-cle="activite">
         <div class="prof-carte-h"><span class="prof-c-ic">${ic('users', 'i15')}</span>
           <span class="prof-c-t"><strong>Activité</strong><small data-val="activite">${esc(typeLbl)}</small></span></div>
@@ -35044,15 +34711,10 @@ function viewProfil2() {
             <span class="prof-l-t"><small>${TX('profile.email')}</small><strong>${esc(email || profNonRens())}</strong></span>
             ${ic('right', 'i14')}
           </button>
-          <button class="prof-ligne" onclick="openProfilEdit('nom')" data-champ="nom">
-            <span class="prof-l-ic">${ic('user', 'i14')}</span>
-            <span class="prof-l-t"><small>${TX('profile.shown')}</small><strong>${esc(nom || profNonRens())}</strong></span>
-            ${ic('right', 'i14')}
-          </button>
         </div>
-        <button class="prof-gerer" onclick="openProfilEdit('tel')">${ic('edit', 'i14')} Gérer</button>
       </section>
-    </div>`;
+    </div>
+    <button class="prof-gerer" onclick="openProfilEdit('tel')">${ic('edit', 'i14')} Gérer mes coordonnées</button>`;
 
   const corpsFilieres = `
     <div class="prof-fil-wrap" data-bloc="filieres">
@@ -35128,25 +34790,90 @@ function viewProfil2() {
           aria-selected="${PROF_TAB === k}" onclick="profTab('${k}')">${l}</button>`).join('')}
     </nav>
 
-    <!-- 4. TROIS JAUGES ------------------------------------------------- -->
-    <section class="prof-jauges" aria-label="Repères réels">
+    <!-- 4. GRILLE PC : colonne gauche (jauges + badges) / droite (réglages + filières + sécurité) -->
+    <div class="prof-grille">
+
+    <!-- colonne GAUCHE -->
+    <div class="prof-col prof-col-g">
+    <section class="prof-carte prof-carte-jauges" aria-label="Repères réels">
+    <h3 class="prof-h3">${ic('chart', 'i14')} Statistiques &amp; Progression</h3>
+    <div class="prof-jauges">
       ${profAnneau('filieres', nbDoms, nbDomsTotal || 10, nbDoms + '/' + (nbDomsTotal || 10), 'Filières', 'arc')}
       ${profAnneau('serie', Math.min(serie, 30), 30, serie + ' j', 'Série', 'serie')}
       ${profAnneau('badges', badgesOn, nbBadges, badgesOn + '/' + nbBadges, 'Badges', 'arc')}
+    </div>
     </section>
 
-    <!-- 5. ONGLET ACTIF -------------------------------------------------- -->
-    <section class="prof-corps" data-onglet-actif="${PROF_TAB}">
-      ${PROF_TAB === 'reglages' ? corpsReglages : PROF_TAB === 'filieres' ? corpsFilieres : corpsBadges}
-    </section>
-
-    <!-- filières actives réelles, toujours visibles sous les onglets -->
-    ${PROF_TAB !== 'filieres' ? `<section class="prof-fil-bloc">
-      <h3 class="prof-h3">${ic('leaf', 'i14')} Mes filières actives <span>${nbDoms}</span></h3>
+    <!-- carte « Mes filières actives » (réelle) -->
+    <section class="prof-carte prof-carte-filieres">
+      <h3 class="prof-h3">${ic('leaf', 'i14')} Mes filières actives <span>${nbDoms}/${nbDomsTotal}</span></h3>
       <div class="prof-fil-wrap" data-bloc="filieres-bas">
         ${nbDoms ? doms.map(profPil).join('') : `<span class="prof-vide">Aucune filière active pour le moment.</span>`}
       </div>
-    </section>` : ''}
+      <button class="prof-gerer" onclick="openSecteurs()">${ic('grid', 'i14')} Gérer mes filières</button>
+    </section>
+
+    <!-- carte « Badges, Export & Assistance » : flex-1 pour fermer la colonne -->
+    <section class="prof-carte prof-carte-badges">
+      <h3 class="prof-h3">${ic('spark', 'i14')} Badges, Export &amp; Assistance <span>${badgesOn}/${nbBadges}</span></h3>
+      <div class="prof-badges2" data-bloc="badges">
+        ${badges.map(b => `<div class="prof-badge2${b.on ? ' on' : ''}" data-badge="${b.k}">
+          <span class="prof-badge-ic">${ic(b.on ? 'check' : 'lock', 'i14')}</span>
+          <span class="prof-badge-t"><strong>${esc(b.l)}</strong><small>${esc(b.d)}</small></span>
+          <span class="prof-badge-e">${b.on ? 'Obtenu' : 'À débloquer'}</span>
+        </div>`).join('')}
+      </div>
+      <div class="prof-resume"><span>Série réelle : ${serie} j</span><span>${badgesOn}/${nbBadges} badges obtenus</span></div>
+      <div class="prof-actions">
+        <button class="prof-ligne" onclick="exporterFiche('bilan','')">
+          <span class="prof-l-ic">${ic('docs', 'i14')}</span>
+          <span class="prof-l-t"><small>Exporter</small><strong>Mes données (bilan PDF)</strong></span>
+          ${ic('right', 'i14')}
+        </button>
+        <button class="prof-ligne" onclick="openAide()">
+          <span class="prof-l-ic">${ic('info', 'i14')}</span>
+          <span class="prof-l-t"><small>${TX('profile.help')}</small><strong>Centre d’aide AGRICOM</strong></span>
+          ${ic('right', 'i14')}
+        </button>
+      </div>
+    </section>
+    </div>
+
+    <!-- colonne DROITE -->
+    <div class="prof-col prof-col-d">
+
+    <!-- carte « Activité & Paramètres » -->
+    <section class="prof-carte prof-carte-reglages">
+      <h3 class="prof-h3">${ic('sliders', 'i14')} Activité &amp; Paramètres</h3>
+      <div class="prof-corps" data-onglet-actif="${PROF_TAB}">
+        ${PROF_TAB === 'reglages' ? corpsReglages : PROF_TAB === 'filieres' ? corpsFilieres : corpsBadges}
+      </div>
+    </section>
+
+    <!-- carte « Sécurité & Compte » : ferme la colonne droite à la même hauteur -->
+    <section class="prof-carte prof-carte-securite">
+      <h3 class="prof-h3">${ic('lock', 'i14')} Sécurité &amp; Compte</h3>
+      <div class="prof-coord">
+        <div class="prof-ligne statique">
+          <span class="prof-l-ic">${ic('check', 'i14')}</span>
+          <span class="prof-l-t"><small>Statut de connexion</small><strong data-val="statut">${esc(etatConn)}</strong></span>
+        </div>
+        <div class="prof-ligne statique">
+          <span class="prof-l-ic">${ic('user', 'i14')}</span>
+          <span class="prof-l-t"><small>Identifiant membre</small><strong data-val="id2">${esc(profIdentifiant())}</strong></span>
+        </div>
+        
+      </div>
+      <div class="prof-actions">
+        <button class="prof-ligne" onclick="openPrivacy()">
+          <span class="prof-l-ic">${ic('lock', 'i14')}</span>
+          <span class="prof-l-t"><small>${TX('profile.privacy')}</small><strong>${TX('profile.privacy_d')}</strong></span>
+          ${ic('right', 'i14')}
+        </button>
+      </div>
+    </section>
+    </div>
+    </div>
 
     <button class="prof-sortie" onclick="logout()">${ic('logout', 'i15')} ${TX('profile.logout')}</button>
   </div>
