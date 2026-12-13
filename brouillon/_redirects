@@ -1,0 +1,2 @@
+/.netlify/functions/*  /.netlify/functions/:splat  200
+/api/forum/*  /.netlify/functions/forum/:splat  200
