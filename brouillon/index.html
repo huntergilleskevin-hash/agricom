@@ -7526,7 +7526,7 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   .arc-per-b{padding:0 6px;font-size:11.5px;text-align:center}
   .arc-doms{flex:1 1 auto;width:100%;flex-wrap:wrap;overflow:visible;gap:6px;row-gap:6px;
     -webkit-mask-image:none;mask-image:none}
-  .arc-dom{height:30px;padding:0 10px;font-size:11px;flex:0 0 auto;max-width:100%}
+  .arc-dom{height:30px;padding:0 10px;font-size:11px;flex:0 0 auto;max-width:100%;white-space:nowrap}
   .arc-dom span{white-space:nowrap}
 
   /* ---- 4. en-tête de la carte rapport : 2 sous-lignes ---- */
@@ -7721,6 +7721,315 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
   .ana2-graphes > .ana2-card:last-child .ana2-bars{margin-bottom:2px}
   .ana2-graphes > .ana2-card:last-child .ana2-vide{margin-top:auto;margin-bottom:auto}
   .ana2-graphes > .ana2-card:first-child .ana2-mini{margin-top:auto}
+}
+
+/* ============================================================
+   v3.2.1 — ARCHIVE DES SAISONS : AÉRATION MOBILE UNIQUEMENT (< 640 px)
+   L'alignement vertical actuel est conservé (les blocs du haut ne sont pas
+   forcés sur une même ligne). Le rendu PC (≥ 640 px) est identique au pixel :
+   toutes les règles ci-dessous sont enfermées dans une requête de largeur.
+   ============================================================ */
+@media (max-width:639px){
+  /* 1. contrôles du haut : 14 px d'air entre année, export, onglets, période, domaines */
+  .arc-top{gap:14px}
+  .arc-wrap{gap:14px}
+  .arc-line1{gap:14px}
+  .arc-line2{gap:14px}
+  .arc-line2 .arc-per{margin-bottom:2px}
+  .arc-btn-generer{padding-top:10px;padding-bottom:10px}
+  /* 2. pilules de domaines : flex-wrap, écart constant (l'écart horizontal sert
+     aussi verticalement : une grille régulière, jamais de rangées irrégulières) */
+  .arc-doms{gap:8px}
+  /* 3. en-tête du rapport & actions : 12 px entre titre, barre d'actions et tuiles */
+  .arc-head{margin-bottom:12px;row-gap:12px}
+  .arc-head-a{column-gap:10px;row-gap:10px;flex-wrap:wrap}
+  .arc-seg{flex-wrap:nowrap}
+  .arc-kpis{margin-top:16px}
+  /* 4. tuiles : 1 colonne, 2 dès 390 px, 4 au-delà de 992 px · 12 px / 14 px */
+  .arc-kpis{grid-template-columns:minmax(0,1fr);column-gap:12px;row-gap:14px}
+  .arc-kpi{padding:14px;column-gap:12px}
+  .arc-kpi-tx{line-height:1.35}
+  .arc-kpi-lab{line-height:1.3}
+  .arc-kpi-sub{line-height:1.3}
+  /* 5. marge basse : 112 px de respiration au-dessus de la pilule flottante */
+  .arc-wrap{padding-bottom:112px}
+}
+@media (min-width:390px) and (max-width:639px){
+  .arc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:640px) and (max-width:991px){
+  .arc-kpis{column-gap:12px;row-gap:14px}
+}
+@media (min-width:992px){
+  .arc-kpis{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:14px}
+}
+
+/* v3.2.1 — Archive mobile : la barre d'actions tient sur UNE ligne
+   (segmenté à gauche, Figer + PDF à droite). Aucun chevauchement possible :
+   les libellés courts sont utilisés et les boutons ne se compriment pas. */
+@media (max-width:639px){
+  .arc-head-a{flex-wrap:nowrap;justify-content:space-between;column-gap:8px;width:100%}
+  .arc-head-a .arc-seg{flex:0 1 auto;min-width:0}
+  .arc-head-a .arc-seg button{padding:0 9px;font-size:11px;white-space:nowrap}
+  .arc-head-a .arc-ghost{flex:0 0 auto;height:32px;padding:0 9px;font-size:11px;white-space:nowrap}
+  .arc-head-a .arc-ghost svg{width:13px;height:13px}
+}
+/* v3.2.1 — Archive mobile : les pilules de domaines tiennent sur 2 rangées
+   régulières (6 + 5). Les libellés courts restent entiers, l'écart est
+   constant (8 px) dans les deux directions. */
+@media (max-width:639px){
+  .arc-doms{column-gap:8px;row-gap:8px}
+  .arc-dom{height:29px;padding:0 9px;font-size:10.5px}
+}
+
+/* ============================================================
+   v3.2.1 — STOCKS & MATÉRIEL : une seule page, 100 % responsive
+   Palette AGRICOM : fond #050a07, cartes #111513 / #151b17, lime #74e82a.
+   ============================================================ */
+.stk-wrap{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}
+.stk-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0}
+.stk-tete-t{min-width:0}
+.stk-h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#fff}
+.stk-sub{margin:3px 0 0;font-size:12px;color:var(--txt-3);line-height:1.4}
+.stk-tete-a{display:flex;gap:8px;flex-wrap:wrap}
+.stk-add{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;
+  border:0;background:#74e82a;color:#050a07;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.stk-add:hover{filter:brightness(1.05)}
+.stk-add.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#eaf5ee;font-weight:700}
+.stk-add.ghost:hover{background:rgba(116,232,42,.14);border-color:rgba(116,232,42,.35)}
+.stk-add svg{width:14px;height:14px}
+
+/* ---- 4 tuiles ---- */
+.stk-kpis{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+.stk-kpi{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 12px;border-radius:16px;
+  background:#111513;border:1px solid rgba(255,255,255,.08)}
+.stk-kpi-ic{width:36px;height:36px;border-radius:50%;background:#fff;color:#050a07;display:grid;place-items:center;flex:0 0 auto}
+.stk-kpi-ic svg{width:17px;height:17px}
+.stk-kpi-tx{display:flex;flex-direction:column;min-width:0}
+.stk-kpi-lab{font-size:10.5px;color:var(--txt-3);text-transform:uppercase;letter-spacing:.04em;line-height:1.2}
+.stk-kpi-val{font-size:15px;font-weight:800;color:#fff;line-height:1.25;font-variant-numeric:tabular-nums}
+.stk-kpi-s{font-size:10.5px;color:var(--txt-3);line-height:1.25}
+
+/* ---- cartes ---- */
+.stk-card{background:#111513;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px;min-width:0}
+.stk-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stk-card-h h3{margin:0;font-size:14px;font-weight:800;color:#fff}
+.stk-card-h p{margin:3px 0 0;font-size:11px;color:var(--txt-3);line-height:1.4}
+.stk-card-a{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ---- lignes de stock ---- */
+.stk-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.stk-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 11px;align-items:center;
+  padding:10px;border-radius:14px;background:#151b17;border:1px solid rgba(255,255,255,.07);min-width:0}
+.stk-vis{width:var(--s,44px);height:var(--s,44px);border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(120% 120% at 30% 20%,rgba(116,232,42,.20),rgba(116,232,42,.05) 62%,rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.09);color:#bff59a}
+.stk-vis svg{width:calc(var(--s,44px) * .52);height:calc(var(--s,44px) * .52)}
+.stk-vis-photo{padding:0;overflow:hidden;color:#fff}
+.stk-vis-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stk-row-t{min-width:0}
+.stk-row-t strong{display:block;font-size:12.5px;color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-row-t small{display:block;font-size:10.5px;color:var(--txt-3);line-height:1.3;margin-top:1px}
+.stk-jauge{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.stk-jauge i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#74e82a,#3ec46b)}
+.stk-jauge.bas i{background:linear-gradient(90deg,#ffb020,#ff7a45)}
+.stk-row-q{grid-column:2;display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.stk-row-q strong{font-size:13px;color:#fff;font-variant-numeric:tabular-nums}
+.stk-row-q strong small{font-size:10px;color:var(--txt-3);font-weight:600}
+.stk-row-q span{font-size:10.5px;color:var(--txt-3);font-variant-numeric:tabular-nums}
+.stk-row-a{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stk-step{display:inline-flex;align-items:center;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.stk-step button{width:30px;height:30px;border:0;background:rgba(255,255,255,.06);color:#eaf5ee;font-size:15px;
+  font-weight:800;line-height:1;cursor:pointer}
+.stk-step button+button{border-left:1px solid rgba(255,255,255,.12)}
+.stk-step button:hover{background:rgba(116,232,42,.18);color:#bff59a}
+.stk-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:10px;
+  border:1px solid rgba(116,232,42,.35);background:rgba(116,232,42,.12);color:#bff59a;
+  font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.stk-btn:hover{background:rgba(116,232,42,.2)}
+.stk-btn.ghost{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dfeee4}
+.stk-btn.ghost:hover{background:rgba(255,255,255,.1)}
+.stk-btn.danger{border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.12);color:#ffb3b3;padding:0 8px}
+.stk-btn.danger:hover{background:rgba(255,107,107,.22)}
+.stk-btn svg{width:12px;height:12px}
+
+/* ---- cartes matériel ---- */
+.stk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+.stk-mat{padding:11px;border-radius:15px;background:#151b17;border:1px solid rgba(255,255,255,.07);min-width:0}
+.stk-mat-h{display:flex;align-items:center;gap:10px;min-width:0}
+.stk-mat-t{min-width:0;flex:1 1 auto}
+.stk-mat-t strong{display:block;font-size:12.5px;color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-mat-t small{display:block;font-size:10.5px;color:var(--txt-3);line-height:1.3}
+.stk-etat{flex:0 0 auto;height:21px;display:inline-flex;align-items:center;padding:0 8px;border-radius:99px;font-size:10px;font-weight:700}
+.stk-etat.ok{background:rgba(116,232,42,.16);color:#9ef06a;border:1px solid rgba(116,232,42,.35)}
+.stk-etat.warn{background:rgba(255,176,32,.16);color:#ffcb70;border:1px solid rgba(255,176,32,.35)}
+.stk-etat.bad{background:rgba(255,107,107,.16);color:#ffb3b3;border:1px solid rgba(255,107,107,.35)}
+.stk-mat-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stk-mat-k span{display:flex;flex-direction:column;min-width:0}
+.stk-mat-k small{font-size:9.5px;color:var(--txt-3);text-transform:uppercase;letter-spacing:.03em}
+.stk-mat-k strong{font-size:11.5px;color:#fff;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-mat-n{display:flex;align-items:center;gap:5px;margin:8px 0 0;font-size:10.5px;color:var(--txt-3);line-height:1.35}
+.stk-mat-a{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* ---- états vides & notes ---- */
+.stk-vide{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:22px 14px;
+  border:1px dashed rgba(255,255,255,.14);border-radius:15px;color:var(--txt-3)}
+.stk-vide svg{width:34px;height:34px;color:#8fdc62}
+.stk-vide strong{font-size:13px;color:#fff}
+.stk-vide span{font-size:11.5px;line-height:1.45;max-width:42ch}
+.stk-vide .stk-add{margin-top:4px}
+.stk-note{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:11px;color:#ffcb70;line-height:1.4}
+.stk-note.ok{color:#9ef06a}
+.stk-note svg{width:13px;height:13px;flex:0 0 auto}
+
+/* ---- formulaire ---- */
+.stk-form{display:flex;flex-direction:column;gap:9px}
+.stk-form-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.stk-form .fld-l span{font-size:11px;color:var(--txt-3)}
+.stk-form .inp,.stk-form .sel{width:100%}
+
+/* ---- paliers ---- */
+@media (min-width:560px){
+  .stk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:768px){
+  .stk-row{grid-template-columns:auto minmax(0,1.4fr) minmax(0,.7fr);align-items:center}
+  .stk-row-q{grid-column:auto;flex-direction:column;align-items:flex-end;gap:2px}
+  .stk-row-a{grid-column:1/-1;justify-content:flex-end}
+}
+@media (min-width:900px){
+  .stk-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stk-row{grid-template-columns:auto minmax(0,1.2fr) minmax(0,.6fr) auto}
+  .stk-row-a{grid-column:auto;flex-wrap:nowrap;justify-content:flex-end}
+}
+@media (max-width:559px){
+  .stk-tete-a{width:100%}
+  .stk-tete-a .stk-add{flex:1 1 0;justify-content:center}
+  .stk-row-a .stk-btn span{display:none}
+  .stk-row-a .stk-btn{padding:0 9px}
+  .stk-wrap{padding-bottom:8px}
+}
+
+/* ============================================================
+   v3.2.1 — NAVBARS : CONFORMITÉ STRICTE À L'IMAGE DE RÉFÉRENCE
+   A. PC   : rail #0c1610 sans bordure ni ombre, icônes centrées sur un axe
+             vertical, encoche rentrante en U (#050a07) dans le bord droit.
+   B. MOBILE : capsule de verre flottante + cercle lime perché dans son
+             berceau concave SVG, fond des sections visible derrière.
+   ============================================================ */
+
+/* ---------- A. PC : rail #0c1610, sans bordure ni ombre ---------- */
+@media (min-width:768px){
+  .sidebar,
+  .sidebar.cutout-nav{
+    background:#0c1610!important;            /* la surface de l'image de référence */
+    border:0!important;
+    border-right:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    margin:0!important;
+    top:0!important;
+    height:100vh!important;
+    padding:14px 0!important;
+    width:78px!important;
+    flex:0 0 78px!important;
+  }
+  /* logo en haut, avatar en bas : la colonne d'icônes est centrée entre les deux */
+  .sidebar.cutout-nav .side-logo{margin:0 auto 10px!important;padding:0!important;justify-content:center!important;width:100%!important}
+  .sidebar.cutout-nav .side-foot{padding:0!important;margin-top:8px!important;display:flex;justify-content:center}
+  .sidebar.cutout-nav .side-user{margin:0 auto!important;width:48px!important;height:48px!important;justify-content:center!important;padding:0!important}
+  .sidebar.cutout-nav .side-user img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+  /* la colonne défile en silence si la fenêtre est courte (~620 px) */
+  .sidebar.cutout-nav .side-scroll{
+    flex:1 1 auto!important;min-height:0!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    scrollbar-width:none!important;-ms-overflow-style:none!important;
+  }
+  .sidebar.cutout-nav .side-scroll::-webkit-scrollbar{width:0;height:0;display:none}
+  .sidebar.cutout-nav .side-links{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;margin:auto 0}
+  .sidebar.cutout-nav .side-link,
+  .sidebar.cutout-nav .side-link:hover{background:none!important;background-image:none!important;box-shadow:none!important}
+  .sidebar.cutout-nav .side-link,
+  .sidebar.cutout-nav .side-link:hover{height:44px!important;min-height:44px!important}
+  .sidebar.cutout-nav .side-link .sl-ic{width:44px!important;height:44px!important;flex:0 0 44px!important;margin:0 auto!important}
+  .sidebar.cutout-nav .side-link svg{width:20px!important;height:20px!important}
+  /* icône active : lime, sans pilule pleine (l'encoche creuse fait le repère) */
+  .sidebar.cutout-nav .side-link.on svg{color:#74e82a!important;transform:none!important}
+  .sidebar.cutout-nav .side-link.on{color:#74e82a!important}
+  .side-link.on::before{display:none!important}
+  /* ---------- l'encoche rentrante en U ---------- */
+  .side-cut-out{
+    position:absolute!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;
+    width:calc(100% - 6px)!important;        /* le creux mange 6 px du bord droit */
+    height:54px!important;
+    background:#050a07!important;            /* exactement la couleur du fond principal */
+    border-radius:34px 0 0 34px!important;   /* le U : un demi-arrondi gauche */
+    z-index:0!important;                     /* sous les icônes, au-dessus du rail */
+    transition:transform 320ms cubic-bezier(0.22,1,0.36,1);
+  }
+  /* les deux courbes concaves qui raccordent le creux au bord droit, sans couture */
+  .side-cut-out::before{
+    content:''!important;position:absolute;top:-16px;right:0;width:16px;height:16px;
+    background:radial-gradient(circle at 0 0,rgba(5,10,7,0) 15.6px,#050a07 16px)!important;
+    border-radius:0 0 0 34px;
+  }
+  .side-cut-out::after{
+    content:''!important;position:absolute;bottom:-16px;right:0;width:16px;height:16px;
+    background:radial-gradient(circle at 0 100%,rgba(5,10,7,0) 15.6px,#050a07 16px)!important;
+    border-radius:34px 0 0 0;
+  }
+  /* le contenu de la page ne fabrique aucune bande parasite sous le rail */
+  .main{background:transparent!important}
+}
+
+/* ---------- B. MOBILE : capsule de verre + berceau concave SVG ---------- */
+@media (max-width:767px){
+  .nav,.low-end .nav{
+    bottom:16px!important;
+    width:calc(100% - 2rem)!important;max-width:380px!important;
+    border-radius:26px!important;
+    height:66px!important;
+  }
+  .nav-bg,.nav-bg-l,.nav-bg-r{
+    background:rgba(16,30,22,.72)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+    backdrop-filter:blur(18px) saturate(140%)!important;
+  }
+  /* le berceau SVG garde exactement le même verre que les deux blocs latéraux */
+  .nav-bg-c path{fill:rgba(16,30,22,.72)!important}
+  .nav-bg{border-radius:26px!important}
+  .nav-cradle{width:46px;height:66px}
+  .nav-circle{
+    width:46px;height:46px;top:-9px!important;
+    box-shadow:0 0 14px rgba(116,232,42,.35), 0 0 0 6px rgba(5,10,7,.72)!important;  /* halo sombre 6 px */
+  }
+  .nav button.on svg,.nav button.on .sl-ic{transform:translate(var(--nt-ic-dx,0px),-18px) scale(1.04)!important}
+  /* le fond des sections court jusque SOUS la capsule, jamais coupé avant elle */
+  #view{padding-bottom:112px!important}
+  .wrap,.main{background:transparent!important}
+}
+/* v3.2.1 — le verre du berceau épouse EXACTEMENT la courbe : le flou est rogné
+   par le tracé (sinon un rectangle flouté apparaissait au-dessus de la capsule). */
+@media (max-width:767px){
+  .nav-bg-c{
+    -webkit-clip-path:path('M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z');
+    clip-path:path('M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z');
+  }
+}
+
+/* v3.2.1 — le liseré de la capsule SUIT le berceau : plus aucun trait qui
+   traverse le creux. Les deux blocs portent le liseré haut/bas, le SVG porte
+   la courbe (stroke du tracé), et le calque ::after ne garde que les flancs. */
+@media (max-width:767px){
+  .nav-bg::after{
+    border:0!important;
+    box-shadow:inset 1px 0 0 rgba(255,255,255,.14), inset -1px 0 0 rgba(255,255,255,.14),
+               inset 0 -1px 0 rgba(255,255,255,.12)!important;
+  }
+  .nav-bg-l{box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.12)}
+  .nav-bg-r{box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.12)}
 }
 
 </style>
@@ -18076,7 +18385,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.0 · Analyses & Rendements multi-domaines';
+const BUILD = 'v3.2.1 · Stocks & Matériel unifiés · navbars conformes';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -23595,6 +23904,8 @@ function shellHTML() {
       <span class="nav-bg-l"></span>
       <svg class="nav-bg-c" width="88" height="64" viewBox="0 0 88 64" aria-hidden="true" focusable="false">
         <path d="M 0,0 C 16,0 17,36 44,36 C 71,36 72,0 88,0 L 88,64 L 0,64 Z" fill="rgba(16,30,22,0.72)"/>
+        <path d="M 0,0.5 C 16,0.5 17,36 44,36 C 71,36 72,0.5 88,0.5" fill="none"
+          stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-linecap="round"/>
       </svg>
       <span class="nav-bg-r"></span>
     </span>
@@ -23652,6 +23963,10 @@ function paintNav() {
   moveNavPill();
   observeNavPill();
   scheduleSideIndicator();
+  /* v3.2.1 — la barre a une animation d'entrée : on recale l'encoche une fois
+     la mise en page stabilisée (polices, icônes, colonne). */
+  clearTimeout(paintNav.tRecal);
+  paintNav.tRecal = setTimeout(() => { try { moveSideIndicator(); } catch (e) {} }, 420);
   try { traduireArbre($('#nav')); traduireArbre($('#topbar')); } catch (e) {}
 }
 /* Recalage après stabilisation de la mise en page (polices, icônes, colonnes) */
@@ -23680,16 +23995,27 @@ function moveSideIndicator() {
   aside.classList.toggle('is-rail', aside.offsetWidth < 120);
   aside.dataset.activeIndex = index < 0 ? '' : String(index);
   /* v2.93.0 — encoche glissante calculée sur le bouton actif (aucun autre changement) */
-  const notch = $('.side-cut-out', aside);
+  let notch = $('.side-cut-out', aside);
+  if (notch && notch.parentElement !== aside) {
+    /* v3.2.1 — l'encoche vit dans la barre, pas dans la zone défilante :
+       sinon `overflow-y:auto` rognait ses deux courbes concaves. */
+    aside.appendChild(notch);
+  }
   if (notch) {
     if (index < 0) { notch.style.opacity = '0'; }
     else {
-      /* mesure demandée : offsetTop / offsetHeight du bouton actif
-         (les séparateurs des 3 groupes sont donc pris en compte sans décalage) */
+      /* position réelle du bouton actif par rapport au haut de la barre */
       const l = links[index];
+      /* v3.2.1 — mesures relatives (offsetTop), insensibles à l'animation
+         d'entrée de la barre : l'encoche ne se décale jamais. */
+      const sc = $('.side-scroll', aside);
+      const lb = l.getBoundingClientRect();
+      const haut = sc
+        ? Math.round(sc.offsetTop + l.offsetTop - sc.scrollTop + (l.offsetHeight - 54) / 2)
+        : Math.round(lb.top - aside.getBoundingClientRect().top + (lb.height - 54) / 2);
       notch.style.opacity = '1';
-      notch.style.height = l.offsetHeight + 'px';
-      notch.style.transform = 'translateY(' + l.offsetTop + 'px)';
+      notch.style.height = '54px';
+      notch.style.transform = 'translateY(' + haut + 'px)';
     }
   }
   bindCutoutNav();
@@ -24300,7 +24626,7 @@ function viewHTML(route) {
     case 'taches': return viewTaches();
     case 'analyses': return (typeof viewAna2 === 'function') ? viewAna2() : viewAnalyses();
     case 'recoltes': return viewRecoltes();
-    case 'stocks': return viewStocks();
+    case 'stocks': return (typeof viewStk === 'function') ? viewStk() : viewStocks();
     case 'equipe': return viewEquipe();
     case 'assistant': return viewAssistant();
     case 'academie': return viewAcademie();
@@ -25723,10 +26049,10 @@ function viewRecoltes() {
   <div class="grid g-12">
     <div class="col-7 stack-gap">
     <section class="card stag">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0">
+      <div class="rec-tete" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;margin-bottom:16px">
         <h2 class="card-title titre-large" style="min-width:0">${TX('rec.title')}</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
-          <button class="link" style="white-space:nowrap;display:inline-flex;align-items:center;gap:5px" onclick="openSasPay('sac_semence_mais')">${ic('wallet', 'i14')}<span style="white-space:nowrap">${TX('pay.pay')}</span></button>
+          <!-- v3.2.1 — aucun bouton « Payer » ici : l'achat passe par Réseau & Fournisseurs -->
           ${(() => {
             /* v2.76.0 — le kg/ha ne concerne QUE le végétal : un bovin n'a pas
                de rendement à l'hectare. En mode animal on affiche le badge du
@@ -25742,14 +26068,14 @@ function viewRecoltes() {
       </div>
       <!-- v2.79.0 — la barre de pastilles remplace les 5 onglets :
            la nature de la vue passe par les tuiles, le domaine par les pastilles -->
-      <div class="ft-fbar" role="group" aria-label="Filtre par domaine" style="margin:10px 0 0">
+      <div class="ft-fbar rec-doms" role="group" aria-label="Filtre par domaine" style="margin:12px 0 20px;gap:8px;row-gap:10px">
         <button class="ft-dot ft-dot-all${secteur ? '' : ' on'}" onclick="setSecteurRecoltes('')" aria-pressed="${!secteur}"
           title="Tous les domaines">${ic('grid', 'i12')}<span>Tous</span></button>
         ${ACT_PARCELLE.map(k => `<button class="ft-dot${secteur === k ? ' on' : ''}"
           onclick="setSecteurRecoltes('${secteur === k ? '' : k}')" aria-pressed="${secteur === k}"
           title="${esc(ACT[k].label)}">${ic(ACT[k].ic, 'i12')}<span>${esc(ACT[k].label)}</span></button>`).join('')}
       </div>
-      ${!isDep && !isBilan ? `<p class="ana-note" style="margin:10px 0 0">${ic('info', 'i12')}
+      ${!isDep && !isBilan ? `<p class="ana-note rec-split" style="margin:0 0 10px">${ic('info', 'i12')}
         ${TX('rec.split')} <strong>${TX('rec.veg')} ${nbr(kgVeg)} kg</strong> ·
         <strong>${TX('rec.animal')} ${nbr(kgAni)} kg</strong></p>` : ''}
       <div class="big-num" style="margin:12px 0 2px">${head}</div>
@@ -25933,9 +26259,11 @@ function viewStocks() {
           ? `<div style="display:flex;align-items:center;gap:9px;font-size:12px;color:var(--amber)">${ic('alert', 'i15')} ${esc(bas[0].nom)} · ${TX('stocks.below')} (${bas[0].pct}%)</div>`
           : `<div style="display:flex;align-items:center;gap:9px;font-size:12px;color:var(--lime)">${ic('check', 'i15')} ${TX('stocks.allok')}</div>`;
       })()}
+      <!-- v3.2.1 — « Payer » retiré : l'achat passe exclusivement par Réseau & Fournisseurs.
+           « Réapprovisionner » ouvre l'annuaire déjà filtré sur l'article. -->
       <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="glass-btn" style="height:40px;font-size:12.5px;flex:1" onclick="reappro('${(state.stocks || [])[0] ? state.stocks[0].id : ''}')">${TX('stocks.restock')}</button>
-        <button class="glass-btn" style="height:40px;font-size:12.5px;flex:1" onclick="openSasPay('engrais_npk_50')">${ic('wallet', 'i14')} ${TX('pay.pay')}</button>
+        <button class="glass-btn" style="height:40px;font-size:12.5px;flex:1"
+          onclick="stkReapproAlerte()">${ic('store', 'i14')} ${TX('stocks.restock')}</button>
       </div>
     </section>
     <section class="col-6 stag">
@@ -25951,10 +26279,10 @@ function viewStocks() {
           <span class="th" style="width:34px;height:34px;border-radius:50%;overflow:hidden"><img src="${IMG.field}" alt=""></span>
           <span class="tt" style="flex:1"><strong style="font-size:13.5px">${TX('stocks.warehouse')}</strong>
             <small style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--txt-2)">${ic('pin', 'i11')}${esc(LOCC())}</small></span>
-          <span class="badge">7 200 kg/ha</span>
+          <span class="badge">Stockage</span>
         </div>
         <div class="photo" style="border-radius:16px;overflow:hidden;aspect-ratio:16/9">${photo('warehouse')}</div>
-        <div class="pc-foot"><div><span class="f-lab">${TX('stocks.volume')}</span><span class="f-val">3 600 kg/ha</span></div>
+        <div class="pc-foot"><div><span class="f-lab">${TX('stocks.volume')}</span><span class="f-val">${nbr(stkVolumeEntrepot())} kg</span></div>
           <div class="right"><span class="f-lab">${TX('stocks.status')}</span><span class="f-val">${TX('stocks.operational')}</span></div></div>
       </div>
     </section>` : `
@@ -29060,28 +29388,12 @@ function openDepense(id) {
 }
 const STOCK_EXTRA = { s1: ['Semences Maïs', 85, 'seed'], s2: ['Engrais NPK', 62, 'bag'], s3: ['Eau', 74, 'drop'], s4: ['Aliments du bétail', 74, 'bag'] };
 /* Réapprovisionner : met à jour le stock, crée une dépense et archive la fiche */
+/* v3.2.1 — l'achat passe exclusivement par l'annuaire : ce raccourci ouvre
+   Réseau & Fournisseurs déjà filtré sur l'article concerné. */
 function reappro(id) {
-  const x = (state.stocks || []).find(y => y.id === id) || (state.stocks || [])[0];
+  const x = (state.stocks || []).find(y => y.id === id) || stkArticleAlerte();
   if (!x) { toast('Aucun stock à réapprovisionner'); return; }
-  openSheet(TX('stocks.restock') + ' — ' + x.nom, `
-    <div class="sh-head">
-      <span class="sh-img sh-ic">${ic(x.ic || 'bag')}</span>
-      <span class="sh-tt"><strong>${esc(x.nom)}</strong><small>Niveau actuel : ${x.pct}%</small></span>
-      <span class="badge">${esc(x.unite || 'kg')}</span>
-    </div>
-    <label class="field" style="cursor:text;margin-top:12px">${ic('bag')}
-      <input id="re-qte" type="number" min="1" value="${Math.max(1, Math.round((Number(x.qte) || 0) * 0.5))}" aria-label="Quantité à ajouter">
-    </label>
-    <label class="field" style="cursor:text;margin-top:8px">${ic('wallet')}
-      <input id="re-prix" type="number" min="0" value="${Number(x.prixU) || 1000}" aria-label="Prix unitaire">
-    </label>
-    <p class="tiny muted" style="margin:8px 0 0">Le montant est ajouté aux dépenses et une fiche est archivée.</p>
-    <div class="sh-actions">
-      <button class="btn-lime" onclick="reapproDo('${x.id}')">Valider le réapprovisionnement</button>
-      <button class="glass-btn" onclick="closeSheet()">Annuler</button>
-    </div>`, s2 => {
-      const i = s2.querySelector('.prog i'); if (i) requestAnimationFrame(() => i.style.width = x.pct + '%');
-    });
+  stkReappro(x.nom);
 }
 function reapproDo(id) {
   const x = (state.stocks || []).find(y => y.id === id); if (!x) return;
@@ -29404,9 +29716,13 @@ function materielAdd() {
   }]);
   save(); closeSheet(); toast('Matériel ajouté'); try { render(); } catch (e) {}
 }
+/* volume réellement stocké : somme des quantités dont l'unité est massique */
+function stkVolumeEntrepot() {
+  return (state.stocks || []).reduce((t, x) => t + (/^(kg|g|tonne)$/i.test(stkUnite(x.unite)) ? (Number(x.qte) || 0) : 0), 0);
+}
 function openEntrepot() {
   openSheet(TX('stocks.warehouse'), `
-    ${sheetHead('warehouse', 'Mon Entrepôt', `${ic('pin', 'i12')} ${esc(LOC())}`, '7 200 kg/ha')}
+    ${sheetHead('warehouse', 'Mon Entrepôt', `${ic('pin', 'i12')} ${esc(LOC())}`, 'Stockage')}
     <div class="sh-photo">${photo('warehouse')}</div>
     <div class="stat-tiles" style="margin-top:12px">
       ${tile('archive', TX('stocks.volume'), '3 600 kg')}
@@ -33655,6 +33971,451 @@ function viewAna2() {
           : `<tr><td colspan="${matrice.head.length}" class="ana2-vide-cell">Aucune mesure enregistrée pour ce domaine.</td></tr>`}</tbody>
       </table></div>
     </section>` : ''}` : ''}
+  </div>`;
+}
+
+</script>
+<script>
+/* ============================================================================
+   AGRICOM v3.2.1 — STOCKS & MATÉRIEL : UNE SEULE PAGE, GESTION COMPLÈTE
+   ----------------------------------------------------------------------------
+   · Le STOCK (intrants, semences, engrais, aliments, produits phytosanitaires
+     et vétérinaires, récoltes stockées) et le MATÉRIEL (moteurs, motopompes,
+     tracteurs, outils, cuves, équipements) vivent sur la MÊME page.
+   · Créer, modifier, supprimer et QUANTIFIER sur place, pour les deux.
+   · Aucun bouton « Payer » : l'achat passe exclusivement par Réseau &
+     Fournisseurs. « Réapprovisionner » ouvre l'annuaire déjà filtré sur
+     l'article ou l'outil concerné.
+   · Unités réelles uniquement (kg, L, sacs, unités…) : jamais de kg/ha sur un
+     entrepôt ou un stock.
+   · Visuels strictement adaptés à l'objet : un moteur n'affiche jamais un
+     tracteur ; à défaut de correspondance exacte, une icône SVG dédiée.
+   Aucune autre page n'est modifiée par ce module.
+   ============================================================================ */
+'use strict';
+
+/* ---------- 0. Visuels exacts par type d'objet ---------- */
+/* SVG dédiés (tracés 24 × 24, même facture que les icônes de l'app) :
+   ils remplacent toute photo dès qu'aucune image ne correspond vraiment. */
+const STK_SVG = {
+  moteur: '<rect x="3.4" y="9" width="10.4" height="7.2" rx="1.6"/><path d="M13.8 11.2h2.6l2.2 2.1v3.3h-4.8"/><path d="M6 9V6.6h4.4V9"/><path d="M5 16.2v2.1M12.2 16.2v2.1"/><path d="M16.4 13.4h2.4"/>',
+  pompe: '<circle cx="10.4" cy="12.4" r="4.6"/><path d="M10.4 12.4 15.6 7.4"/><path d="M15.6 7.4h3.2v3.4"/><path d="M6.2 16.8 4 19"/><path d="M4.4 8.6h1.9"/>',
+  tracteur: '<circle cx="7.2" cy="16.8" r="3.4"/><circle cx="17.4" cy="18.2" r="2.4"/><path d="M3.8 16.8V9.4h4.4l2.2 4.6h6.4V7.2h-3"/><path d="M6.4 9.4V6.2h4.2"/>',
+  entrepot: '<path d="M3.2 10.4 12 6.2l8.8 4.2"/><path d="M4.6 10.4v9.2h14.8v-9.2"/><path d="M8 19.6v-4.4h8v4.4"/><path d="M8 12.6h8"/>',
+  semence: '<path d="M12 20.4V11"/><path d="M12 11c0-3.6 2.6-6.4 6.2-7.2C18.2 7.8 15.6 11 12 11Z"/><path d="M12 11C12 7.4 9.4 4.6 5.8 3.8 5.8 7.8 8.4 11 12 11Z"/>',
+  engrais: '<path d="M6.4 8.4h11.2l-1 11.6H7.4Z"/><path d="M9 8.4V6.2c0-.9.7-1.6 1.6-1.6h2.8c.9 0 1.6.7 1.6 1.6v2.2"/><path d="M9.6 13.6h4.8"/>',
+  recolte: '<path d="M12 20.6V9.2"/><path d="M12 9.2c1.6-1.4 3.8-1.9 5.8-1.3"/><path d="M12 13.2c-1.6-1.4-3.8-1.9-5.8-1.3"/><path d="M8.6 20.6h6.8"/><path d="M12 20.6c-2.6 0-4.4-1.8-4.4-4.4"/>',
+  outil: '<path d="M14.6 4.4a4 4 0 0 0 5 5l-9.4 9.4-2.2-2.2Z"/><path d="M7.4 16.6 4.6 19.4"/>',
+  cuve: '<path d="M7 5.6h10l1.2 12.2c.1 1.2-.9 2.2-2.1 2.2H7.9c-1.2 0-2.2-1-2.1-2.2Z"/><path d="M6.6 11.4h10.8"/><path d="M9.4 3.4h5.2"/>',
+  solaire: '<rect x="3.6" y="13.2" width="16.8" height="6.6" rx="1"/><path d="M3.6 16.5h16.8M12 13.2v6.6"/><circle cx="12" cy="7.4" r="2.6"/><path d="M12 2.6v1.2M17 4l-.8.8M7 4l.8.8"/>',
+  irrigation: '<path d="M4 19.4c2.6 0 3.4-1.8 5.2-1.8s2.4 1.8 5 1.8 2.6-1.8 5.6-1.8"/><path d="M8 15.4V7.8a3.4 3.4 0 0 1 6.8 0v3"/><path d="M14.8 10.8h3.4"/>',
+  generique: '<path d="M4.4 8.6 12 4.6l7.6 4v7l-7.6 4-7.6-4Z"/><path d="M4.4 8.6 12 12.6l7.6-4M12 12.6v7"/>'
+};
+/* Correspondance par mot-clé EXACT (accent-insensible, mot entier ou radical).
+   L'ordre compte : « motopompe » avant « pompe », « groupe électrogène » avant
+   « moteur ». `photo` n'est renseigné QUE si une image embarquée colle vraiment
+   à l'objet. */
+const STK_TYPES = [
+  { re: /(motopompe|motopompes)/, ic: 'pompe', cat: 'pompe' },
+  { re: /(pompe|pompes|surpresseur|surpresseurs)/, ic: 'pompe', cat: 'pompe' },
+  { re: /(moteur|moteurs|moteur thermique|groupe electrogene|electrogene|compresseur|alternateur)/, ic: 'moteur', cat: 'moteur' },
+  { re: /(tracteur|tracteurs|motoculteur|motoculteurs|chenillard)/, ic: 'tracteur', photo: 'tractor', cat: 'tracteur' },
+  { re: /(moissonneuse|semoir|charrues?|herse|sous-soleuse|butteur|remorque|benne)/, ic: 'tracteur', cat: 'tracteur' },
+  { re: /(panneau|panneaux|solaire|photovoltaique|onduleur|batterie)/, ic: 'solaire', cat: 'energie' },
+  { re: /(cuve|cuves|reservoir|citernes?|bidon|tonneau)/, ic: 'cuve', cat: 'stockage' },
+  { re: /(entrepot|hangar|magasin|stockage|silo|silos|grenier)/, ic: 'entrepot', cat: 'stockage' },
+  { re: /(semence|semences|graine|graines|bouture|boutures|plant|plants)/, ic: 'semence', cat: 'intrant' },
+  { re: /(engrais|npk|uree|compost|fumure|chaux|amendement)/, ic: 'engrais', cat: 'intrant' },
+  { re: /(phytosanitaire|pesticide|herbicide|insecticide|fongicide|pulverisateur)/, ic: 'engrais', cat: 'intrant' },
+  { re: /(aliment|aliments|provende|tourteau|son de ble|mais concasse|concentre|mineral|vitamine)/, ic: 'engrais', cat: 'aliment' },
+  { re: /(vaccin|vaccins|veto|veterinaire|vermifuge|antibiotique|desinfectant)/, ic: 'health', cat: 'veterinaire' },
+  { re: /(recolte|recoltes|mais|riz|ble|mil|sorgho|manioc|igname|cacao|cafe|arachide|haricot|tomate|oignon)/, ic: 'recolte', photo: 'field', cat: 'recolte' },
+  { re: /(outil|outils|houe|machette|pelle|râteau|rateau|arrosoir|pulverisateur|cisailles|brouette)/, ic: 'outil', cat: 'outil' },
+  { re: /(irrigation|arroseur|goutte|asperseur|tuyau|tuyaux|vanne)/, ic: 'irrigation', cat: 'irrigation' }
+];
+const stkNorm = v => String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/* visuel d'un objet : icône SVG dédiée, et la photo SEULEMENT si elle est juste */
+function stkVisuel(nom) {
+  const n = stkNorm(nom);
+  const t = STK_TYPES.find(x => x.re.test(n));
+  const ic = t ? t.ic : 'generique';
+  return { ic, photo: (t && t.photo) ? t.photo : null, cat: t ? t.cat : 'autre' };
+}
+function stkIcone(nom, cls) {
+  const v = stkVisuel(nom);
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"
+    stroke-linejoin="round" class="${cls || ''}" aria-hidden="true">${STK_SVG[v.ic] || STK_SVG.generique}</svg>`;
+}
+/* vignette : photo exacte si elle existe, sinon icône dédiée sur dégradé sombre */
+function stkVignette(nom, taille) {
+  const v = stkVisuel(nom);
+  const ph = v.photo && typeof IMG !== 'undefined' ? IMG[v.photo] : null;
+  if (ph) return `<span class="stk-vis stk-vis-photo" style="--s:${taille || 44}px"><img src="${ph}" alt="" decoding="async"></span>`;
+  return `<span class="stk-vis" style="--s:${taille || 44}px">${stkIcone(nom)}</span>`;
+}
+
+/* ---------- 1. Unités autorisées (jamais de kg/ha) ---------- */
+const STK_UNITES = ['kg', 'g', 'tonne', 'L', 'cl', 'sac', 'sachet', 'botte', 'unité', 'unites', 'm³'];
+function stkUnite(u) {
+  const x = String(u || 'kg').trim();
+  return /^(unites|unités|unite)$/i.test(x) ? 'unité' : x;
+}
+/* valeur d'une ligne de stock : quantité × prix unitaire */
+function stkVal(x) { return (Number(x && x.qte) || 0) * (Number(x && x.prixU) || 0); }
+function stkPct(x) {
+  const seuil = Number(x && x.seuilQte) || 10;
+  const q = Number(x && x.qte) || 0;
+  return Math.max(0, Math.min(100, Math.round((q / Math.max(1, seuil * 2)) * 100)));
+}
+function stkBas(x) { return (Number(x && x.qte) || 0) <= (Number(x && x.seuilQte) || 10); }
+function stkAlertes() {
+  const st = (state.stocks || []).filter(stkBas).length;
+  const mat = (state.materiel || []).filter(m => m.statut === 'Entretien' || m.statut === 'Hors service').length;
+  return { st, mat, tot: st + mat };
+}
+
+/* ---------- 2. Quantification rapide (+ / −) avec sauvegarde + base ---------- */
+function stkQte(kind, id, delta) {
+  const coll = kind === 'mat' ? (state.materiel || []) : (state.stocks || []);
+  const it = coll.find(x => x.id === id);
+  if (!it) return;
+  const v = (Number(it.qte) || 0) + delta;
+  it.qte = Math.max(0, Math.round(v * 100) / 100);
+  if (kind !== 'mat') { it.pct = stkPct(it); it.seuil = 50; }
+  try { save(); } catch (e) {}
+  stkSync(kind, it);
+  try { paintView(state.route, { skeleton: false }); } catch (e) { try { render(); } catch (e2) {} }
+}
+/* même écriture que les autres écrans : agrispaces/{uid}/stocks|materiel/{id} */
+function stkSync(kind, it) {
+  try {
+    if (typeof fb !== 'undefined' && fb && fb.mode === 'real' && fb.uid && fb.db && window.__fbmod) {
+      const M = window.__fbmod;
+      M.set(M.ref(fb.db, 'agrispaces/' + fb.uid + '/' + (kind === 'mat' ? 'materiel' : 'stocks') + '/' + it.id), it).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+/* ---------- 3. Suppression (avec confirmation) ---------- */
+function stkSupprimer(kind, id) {
+  const coll = kind === 'mat' ? (state.materiel || []) : (state.stocks || []);
+  const it = coll.find(x => x.id === id);
+  if (!it) return;
+  openSheet('Supprimer', `
+    <div class="sh-head">
+      <span class="sh-img sh-ic">${kind === 'mat' ? stkIcone(it.nom) : stkIcone(it.nom)}</span>
+      <span class="sh-tt"><strong>${esc(it.nom)}</strong>
+        <small>${kind === 'mat' ? 'Matériel' : 'Stock'} · cette action retire la ligne de votre exploitation</small></span>
+    </div>
+    <p class="tiny muted" style="margin:12px 0 0;line-height:1.55">
+      ${kind === 'mat' ? 'Les interventions et les heures enregistrées sur cet équipement seront perdues.'
+        : 'La quantité et la valeur associées seront retirées du stock. Les dépenses déjà saisies restent dans Récoltes & Finances.'}
+    </p>
+    <div class="sh-actions">
+      <button class="btn-lime" style="background:#ff6b6b;color:#1a0505" onclick="stkSupprimerDo('${kind}','${id}')">Supprimer définitivement</button>
+      <button class="glass-btn" onclick="closeSheet()">Annuler</button>
+    </div>`);
+}
+function stkSupprimerDo(kind, id) {
+  if (kind === 'mat') state.materiel = (state.materiel || []).filter(x => x.id !== id);
+  else state.stocks = (state.stocks || []).filter(x => x.id !== id);
+  try { save(); } catch (e) {}
+  try {
+    if (typeof fb !== 'undefined' && fb && fb.mode === 'real' && fb.uid && fb.db && window.__fbmod) {
+      const M = window.__fbmod;
+      M.remove(M.ref(fb.db, 'agrispaces/' + fb.uid + '/' + (kind === 'mat' ? 'materiel' : 'stocks') + '/' + id)).catch(() => {});
+    }
+  } catch (e) {}
+  closeSheet();
+  toast(kind === 'mat' ? 'Matériel supprimé' : 'Article supprimé');
+  try { paintView(state.route, { skeleton: false }); } catch (e) { try { render(); } catch (e2) {} }
+}
+
+/* ---------- 4. Formulaire STOCK (création / modification / quantification) ---------- */
+function stkFormStock(id) {
+  const s0 = id ? (state.stocks || []).find(x => x.id === id) : null;
+  const v = s0 || {};
+  const domLab = s0 && ACT[s0.domaine] ? ACT[s0.domaine].label : '';
+  return `
+    <div class="stk-form">
+      <label class="fld-l"><span>Nom de l’article</span>
+        <input id="sk-nom" class="inp" value="${esc(v.nom || '')}" placeholder="Ex. Engrais NPK 20-10-10" autocomplete="off"></label>
+      <label class="fld-l"><span>Domaine concerné</span>
+        <input id="sk-dom" class="inp" list="dl-sk-dom" value="${esc(domLab)}" placeholder="Ex. Maraîchage" autocomplete="off"></label>
+      <datalist id="dl-sk-dom">${ACT_KEYS.map(k => `<option>${ACT[k].label}</option>`).join('')}</datalist>
+      <div class="stk-form-2">
+        <label class="fld-l"><span>Quantité en stock</span>
+          <input id="sk-qte" class="inp" type="number" min="0" step="any" value="${Number(v.qte) || 0}"></label>
+        <label class="fld-l"><span>Unité réelle</span>
+          <select id="sk-unite" class="sel">${STK_UNITES.map(u => `<option value="${u}"${stkUnite(v.unite || 'kg') === u ? ' selected' : ''}>${u}</option>`).join('')}</select></label>
+      </div>
+      <div class="stk-form-2">
+        <label class="fld-l"><span>Seuil d’alerte</span>
+          <input id="sk-seuil" class="inp" type="number" min="0" step="any" value="${v.seuilQte != null ? Number(v.seuilQte) : 10}"></label>
+        <label class="fld-l"><span>Prix unitaire (${esc(devise())})</span>
+          <input id="sk-prix" class="inp" type="number" min="0" step="any" value="${Number(v.prixU) || 0}"></label>
+      </div>
+      <p class="tiny muted" style="margin:2px 0 0;line-height:1.5">L’unité est celle de l’entrepôt (kg, L, sacs, unités…). Un stock ne s’exprime jamais en kg/ha.</p>
+    </div>
+    <div class="sh-actions">
+      <button class="btn-lime" onclick="stkSaveStock('${id || ''}')">${s0 ? 'Enregistrer' : 'Ajouter au stock'}</button>
+      <button class="glass-btn" onclick="closeSheet()">Annuler</button>
+    </div>`;
+}
+function stkOuvrirStock(id) { openSheet(id ? 'Modifier l’article' : 'Nouvel article en stock', stkFormStock(id)); }
+function stkSaveStock(id) {
+  const val = k => { const e = $('#' + k); return e ? String(e.value || '').trim() : ''; };
+  const nom = val('sk-nom');
+  if (nom.length < 2) { toast('Indiquez le nom de l’article'); return; }
+  const domLab = val('sk-dom');
+  const domaine = ACT_KEYS.find(k => ACT[k].label.toLowerCase() === domLab.toLowerCase()) || (state.stocks.length ? 'maraichage' : 'maraichage');
+  const qte = Math.max(0, Number(val('sk-qte').replace(',', '.')) || 0);
+  const unite = stkUnite(val('sk-unite') || 'kg');
+  const seuilQte = Math.max(0, Number(val('sk-seuil').replace(',', '.')) || 0);
+  const prixU = Math.max(0, Number(val('sk-prix').replace(',', '.')) || 0);
+  state.stocks = state.stocks || [];
+  let it = id ? state.stocks.find(x => x.id === id) : null;
+  if (!it) { it = { id: 's' + Date.now().toString(36) }; state.stocks.push(it); }
+  Object.assign(it, { nom, domaine, qte, unite, seuilQte, prixU, pct: stkPct({ qte, seuilQte }), seuil: 50 });
+  try { save(); } catch (e) {}
+  stkSync('stock', it);
+  closeSheet();
+  toast(id ? 'Article mis à jour' : 'Article ajouté · ' + nom);
+  try { paintView(state.route, { skeleton: false }); } catch (e) {}
+}
+
+/* ---------- 5. Formulaire MATÉRIEL (création / modification / quantification) ---------- */
+function stkFormMat(id) {
+  const m0 = id ? (state.materiel || []).find(x => x.id === id) : null;
+  const m = m0 || {};
+  return `
+    <div class="stk-form">
+      <label class="fld-l"><span>Désignation</span>
+        <input id="skm-nom" class="inp" value="${esc(m.nom || '')}" placeholder="Ex. Moteur thermique 5,5 CV" autocomplete="off"></label>
+      <div class="stk-form-2">
+        <label class="fld-l"><span>Quantité</span>
+          <input id="skm-qte" class="inp" type="number" min="0" step="any" value="${m.qte != null ? Number(m.qte) : 1}"></label>
+        <label class="fld-l"><span>Unité</span>
+          <select id="skm-unite" class="sel">${['unité', 'moteur', 'pompe', 'tracteur', 'outil', 'cuve', 'kit'].map(u => `<option value="${u}"${stkUnite(m.unite || 'unité') === u ? ' selected' : ''}>${u}</option>`).join('')}</select></label>
+      </div>
+      <div class="stk-form-2">
+        <label class="fld-l"><span>État</span>
+          <select id="skm-statut" class="sel">${['Opérationnel', 'Entretien', 'Hors service'].map(o => `<option${(m.statut || 'Opérationnel') === o ? ' selected' : ''}>${o}</option>`).join('')}</select></label>
+        <label class="fld-l"><span>Affectation</span>
+          <input id="skm-loc" class="inp" value="${esc(m.loc || '')}" placeholder="Parcelle, atelier…"></label>
+      </div>
+      <div class="stk-form-2">
+        <label class="fld-l"><span>Valeur estimée (${esc(devise())})</span>
+          <input id="skm-valeur" class="inp" type="number" min="0" value="${Number(m.valeur) || 0}"></label>
+        <label class="fld-l"><span>Prochaine révision</span>
+          <input id="skm-rev" class="inp" type="date" value="${esc(m.revision || '')}"></label>
+      </div>
+      <label class="fld-l"><span>Note (panne, entretien…)</span>
+        <input id="skm-note" class="inp" value="${esc(m.note || '')}" placeholder="Facultatif"></label>
+      <p class="tiny muted" style="margin:2px 0 0;line-height:1.5">Le visuel suit l’objet : un moteur affiche l’icône moteur, jamais un tracteur.</p>
+    </div>
+    <div class="sh-actions">
+      <button class="btn-lime" onclick="stkSaveMat('${id || ''}')">${m0 ? 'Enregistrer' : 'Ajouter le matériel'}</button>
+      <button class="glass-btn" onclick="closeSheet()">Annuler</button>
+    </div>`;
+}
+function stkOuvrirMat(id) { openSheet(id ? 'Modifier le matériel' : 'Nouveau matériel', stkFormMat(id)); }
+function stkSaveMat(id) {
+  const val = k => { const e = $('#' + k); return e ? String(e.value || '').trim() : ''; };
+  const nom = val('skm-nom');
+  if (nom.length < 2) { toast('Indiquez la désignation du matériel'); return; }
+  const qte = Math.max(0, Number(val('skm-qte').replace(',', '.')) || 0);
+  const unite = val('skm-unite') || 'unité';
+  const statut = val('skm-statut') || 'Opérationnel';
+  const loc = val('skm-loc');
+  state.materiel = state.materiel || [];
+  let it = id ? state.materiel.find(x => x.id === id) : null;
+  if (!it) { it = { id: 'm' + Date.now().toString(36), heures: 0, img: 'machine' }; state.materiel.push(it); }
+  Object.assign(it, {
+    nom, qte, unite, statut, loc,
+    valeur: Math.max(0, Number(val('skm-valeur')) || 0),
+    revision: val('skm-rev'), note: val('skm-note'),
+    sub: [statut === 'Entretien' ? 'En entretien' : statut === 'Hors service' ? 'Hors service' : 'En service', loc].filter(Boolean).join(' — ')
+  });
+  try { save(); } catch (e) {}
+  stkSync('mat', it);
+  closeSheet();
+  toast(id ? 'Matériel mis à jour' : 'Matériel ajouté · ' + nom);
+  try { paintView(state.route, { skeleton: false }); } catch (e) {}
+}
+
+/* ---------- 6. Réapprovisionner : direction Réseau & Fournisseurs, pré-filtré ---------- */
+/* L'achat passe exclusivement par l'annuaire : on y ouvre directement la
+   recherche sur l'article ou l'outil sélectionné. Aucun paiement ici. */
+function stkReappro(nom, motcle) {
+  const q = String(nom || motcle || '').trim();
+  if (!q) { toast('Sélectionnez d’abord un article en alerte'); return; }
+  if (typeof closeSheet === 'function') { try { closeSheet(); } catch (e) {} }
+  let fait = false;
+  try {
+    /* même état d'écran que l'annuaire, mais déjà ciblé sur le produit */
+    if (typeof frMem !== 'undefined') {
+      frMem = { onglet: 'articles', q, zone: '', cat: '', ville: '', page: 1, pagination: true, ouvert: null };
+      fait = true;
+    }
+  } catch (e) {}
+  try { go('reseau'); } catch (e) { try { render(); } catch (e2) {} }
+  if (!fait && typeof frOuvrir === 'function') { try { frOuvrir(null, q); } catch (e) {} }
+  setTimeout(() => {
+    const champ = document.getElementById('fr-q');
+    if (champ) { champ.value = q; }
+    const r = document.getElementById('reseau-liste');
+    if (r && typeof frArticlesHTML === 'function') {
+      try { r.innerHTML = frArticlesHTML(); } catch (e) {}
+    }
+    try { toast('Réseau & Fournisseurs · recherche « ' + q + ' »'); } catch (e) {}
+  }, 260);
+}
+/* le premier article en alerte (ou le sélectionné) sert au bouton principal */
+function stkArticleAlerte() {
+  const st = state.stocks || [];
+  return st.filter(stkBas).sort((a, b) => (Number(a.qte) || 0) - (Number(b.qte) || 0))[0] || st[0] || null;
+}
+function stkReapproAlerte() {
+  const x = stkArticleAlerte();
+  if (!x) { toast('Aucun article à réapprovisionner'); return; }
+  stkReappro(x.nom);
+}
+
+/* ---------- 7. Lignes de la page ---------- */
+function stkLigneStock(x) {
+  const pct = stkPct(x);
+  const bas = stkBas(x);
+  const val = stkVal(x);
+  const cat = stkVisuel(x.nom).cat;
+  const CAT = { intrant: 'Intrant', aliment: 'Aliment', veterinaire: 'Vétérinaire', recolte: 'Récolte stockée',
+    stockage: 'Stockage', pompe: 'Pompe', moteur: 'Moteur', tracteur: 'Matériel', outil: 'Outil',
+    irrigation: 'Irrigation', energie: 'Énergie', autre: 'Article' };
+  return `<article class="stk-row" data-stock="${esc(x.id)}">
+    ${stkVignette(x.nom, 46)}
+    <div class="stk-row-t">
+      <strong>${esc(x.nom)}</strong>
+      <small>${esc(CAT[cat] || 'Article')}${x.domaine && ACT[x.domaine] ? ' · ' + esc(ACT[x.domaine].label) : ''}
+        ${x.seuilQte != null ? ' · seuil ' + fmt(Number(x.seuilQte)) + ' ' + esc(stkUnite(x.unite)) : ''}</small>
+      <div class="stk-jauge${bas ? ' bas' : ''}"><i style="width:${Math.max(3, pct)}%"></i></div>
+    </div>
+    <div class="stk-row-q">
+      <strong>${fmt(Number(x.qte) || 0)} <small>${esc(stkUnite(x.unite))}</small></strong>
+      <span>${val > 0 ? fmtDev(val) : '—'}</span>
+    </div>
+    <div class="stk-row-a">
+      <div class="stk-step" role="group" aria-label="Quantifier ${esc(x.nom)}">
+        <button onclick="stkQte('stock','${x.id}',-1)" aria-label="Retirer une unité">−</button>
+        <button onclick="stkQte('stock','${x.id}',1)" aria-label="Ajouter une unité">+</button>
+      </div>
+      <button class="stk-btn" onclick="stkReappro('${esc(x.nom).replace(/'/g, '&#39;')}')">${ic('store', 'i12')}<span>Réapprovisionner</span></button>
+      <button class="stk-btn ghost" onclick="stkOuvrirStock('${x.id}')">${ic('edit', 'i12')}<span>Modifier</span></button>
+      <button class="stk-btn danger" onclick="stkSupprimer('stock','${x.id}')" aria-label="Supprimer ${esc(x.nom)}">${ic('trash', 'i12')}</button>
+    </div>
+  </article>`;
+}
+function stkCarteMat(m) {
+  const qte = m.qte != null ? Number(m.qte) : 1;
+  const u = m.unite || 'unité';
+  const cat = stkVisuel(m.nom).cat;
+  const CAT = { pompe: 'Pompe / irrigation', moteur: 'Moteur', tracteur: 'Matériel motorisé', outil: 'Outillage',
+    stockage: 'Stockage', energie: 'Énergie', irrigation: 'Irrigation' };
+  return `<article class="stk-mat" data-mat="${esc(m.id)}">
+    <div class="stk-mat-h">${stkVignette(m.nom, 54)}
+      <div class="stk-mat-t">
+        <strong>${esc(m.nom)}</strong>
+        <small>${esc(CAT[cat] || 'Matériel')}${m.loc ? ' · ' + esc(m.loc) : ''}</small>
+      </div>
+      <span class="stk-etat ${m.statut === 'Opérationnel' || !m.statut ? 'ok' : m.statut === 'Entretien' ? 'warn' : 'bad'}">${esc(m.statut || 'Opérationnel')}</span>
+    </div>
+    <div class="stk-mat-k">
+      <span><small>Quantité</small><strong>${fmt(qte)} ${esc(u)}${qte > 1 && !/s$/.test(u) ? 's' : ''}</strong></span>
+      <span><small>Valeur</small><strong>${Number(m.valeur) ? fmtDev(Number(m.valeur)) : '—'}</strong></span>
+      <span><small>Révision</small><strong>${m.revision ? esc(m.revision) : '—'}</strong></span>
+    </div>
+    ${m.note ? `<p class="stk-mat-n">${ic('info', 'i12')} ${esc(m.note)}</p>` : ''}
+    <div class="stk-mat-a">
+      <div class="stk-step" role="group" aria-label="Quantifier ${esc(m.nom)}">
+        <button onclick="stkQte('mat','${m.id}',-1)" aria-label="Retirer une unité">−</button>
+        <button onclick="stkQte('mat','${m.id}',1)" aria-label="Ajouter une unité">+</button>
+      </div>
+      <button class="stk-btn" onclick="stkReappro('${esc(m.nom).replace(/'/g, '&#39;')}')">${ic('store', 'i12')}<span>Réapprovisionner</span></button>
+      <button class="stk-btn ghost" onclick="stkOuvrirMat('${m.id}')">${ic('edit', 'i12')}<span>Modifier</span></button>
+      <button class="stk-btn danger" onclick="stkSupprimer('mat','${m.id}')" aria-label="Supprimer ${esc(m.nom)}">${ic('trash', 'i12')}</button>
+    </div>
+  </article>`;
+}
+
+/* ---------- 8. La page ---------- */
+function viewStk() {
+  const st = state.stocks || [];
+  const mat = state.materiel || [];
+  const al = stkAlertes();
+  const valeur = st.reduce((t, x) => t + stkVal(x), 0);
+  const okMat = mat.filter(m => (m.statut || 'Opérationnel') === 'Opérationnel').length;
+  const alerte = stkArticleAlerte();
+  return `
+  <div class="stk-wrap">
+    <div class="stk-tete">
+      <div class="stk-tete-t">
+        <h2 class="stk-h2">Stocks &amp; Matériel</h2>
+        <p class="stk-sub">Stock et matériel sur une seule page · quantités réelles de l’entrepôt</p>
+      </div>
+      <div class="stk-tete-a">
+        <button class="stk-add" onclick="stkOuvrirStock('')">${ic('plus', 'i14')}<span>Ajouter un article</span></button>
+        <button class="stk-add ghost" onclick="stkOuvrirMat('')">${ic('tractor', 'i14')}<span>Ajouter du matériel</span></button>
+      </div>
+    </div>
+
+    <div class="stk-kpis">
+      <div class="stk-kpi"><span class="stk-kpi-ic">${ic('seed', 'i16')}</span>
+        <span class="stk-kpi-tx"><span class="stk-kpi-lab">Références en stock</span>
+          <span class="stk-kpi-val">${st.length}</span><span class="stk-kpi-s">${st.filter(x => stkBas(x)).length} sous le seuil</span></span></div>
+      <div class="stk-kpi"><span class="stk-kpi-ic">${ic('wallet', 'i16')}</span>
+        <span class="stk-kpi-tx"><span class="stk-kpi-lab">Valeur du stock</span>
+          <span class="stk-kpi-val">${valeur > 0 ? fmtDev(valeur) : '—'}</span><span class="stk-kpi-s">quantité × prix unitaire</span></span></div>
+      <div class="stk-kpi"><span class="stk-kpi-ic">${ic('tractor', 'i16')}</span>
+        <span class="stk-kpi-tx"><span class="stk-kpi-lab">Matériel opérationnel</span>
+          <span class="stk-kpi-val">${okMat}/${mat.length}</span><span class="stk-kpi-s">${mat.length} équipement(s) suivi(s)</span></span></div>
+      <div class="stk-kpi"><span class="stk-kpi-ic">${ic('alert', 'i16')}</span>
+        <span class="stk-kpi-tx"><span class="stk-kpi-lab">Alertes</span>
+          <span class="stk-kpi-val">${al.tot}</span><span class="stk-kpi-s">${al.st} stock · ${al.mat} matériel</span></span></div>
+    </div>
+
+    <section class="stk-card">
+      <div class="stk-card-h">
+        <div>
+          <h3>Stock</h3>
+          <p>Intrants, semences, engrais, aliments, phytosanitaires &amp; vétérinaires, récoltes stockées</p>
+        </div>
+        <div class="stk-card-a">
+          <button class="stk-btn" onclick="stkReapproAlerte()">${ic('store', 'i12')}<span>Réapprovisionner${alerte ? ' · ' + esc(String(alerte.nom).split(' ').slice(0, 2).join(' ')) : ''}</span></button>
+          <button class="stk-btn ghost" onclick="stkOuvrirStock('')">${ic('plus', 'i12')}<span>Ajouter</span></button>
+        </div>
+      </div>
+      ${st.length ? `<div class="stk-list">${st.map(stkLigneStock).join('')}</div>`
+        : `<div class="stk-vide">${stkIcone('entrepot')}<strong>Aucun article en stock</strong>
+            <span>Ajoutez vos semences, engrais, aliments ou récoltes stockées : la quantité et l’unité de l’entrepôt suffisent.</span>
+            <button class="stk-add" onclick="stkOuvrirStock('')">${ic('plus', 'i14')} Ajouter le premier article</button></div>`}
+      ${al.st ? `<p class="stk-note">${ic('alert', 'i12')} ${al.st} article(s) sous le seuil — « Réapprovisionner » ouvre Réseau &amp; Fournisseurs déjà filtré sur le produit.</p>`
+        : `<p class="stk-note ok">${ic('check', 'i12')} Tous les articles sont au-dessus de leur seuil.</p>`}
+    </section>
+
+    <section class="stk-card">
+      <div class="stk-card-h">
+        <div>
+          <h3>Matériel</h3>
+          <p>Moteurs, motopompes, tracteurs, outils, cuves et équipements</p>
+        </div>
+        <div class="stk-card-a">
+          <button class="stk-btn ghost" onclick="stkOuvrirMat('')">${ic('plus', 'i12')}<span>Ajouter</span></button>
+        </div>
+      </div>
+      ${mat.length ? `<div class="stk-grid">${mat.map(stkCarteMat).join('')}</div>`
+        : `<div class="stk-vide">${stkIcone('moteur')}<strong>Aucun matériel enregistré</strong>
+            <span>Enregistrez un moteur, une motopompe, un tracteur ou un outil : le visuel et l’icône suivent l’objet.</span>
+            <button class="stk-add" onclick="stkOuvrirMat('')">${ic('plus', 'i14')} Ajouter le premier équipement</button></div>`}
+    </section>
   </div>`;
 }
 
