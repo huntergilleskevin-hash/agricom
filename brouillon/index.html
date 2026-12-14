@@ -6102,10 +6102,12 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
 .pub.onboarding .chip-tx strong{white-space:normal;line-height:1.2;text-align:left}
 .pub.onboarding .ob-chip{max-width:100%}
 
-/* v2.84.0 — onboarding : « Passer » discret, à côté de Suivant / Commencer */
+/* v2.84.0 — onboarding : « Passer » est un lien discret de 40 px,
+   sans plaque rectangulaire héritée des styles globaux pour pointeur fin. */
 .ob-skip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;
-  padding:0 10px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72)}
-.ob-skip:hover{color:#74e82a}
+  padding:0 10px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);
+  background:transparent;border:0;box-shadow:none;transform:none}
+.ob-skip:hover{color:#74e82a;background:transparent;border-color:transparent;box-shadow:none;transform:none}
 .ob-skip[hidden]{display:none}
 @media (max-width:560px){ .ob-skip{font-size:12px;padding:0 6px} }
 
@@ -8542,6 +8544,374 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
 
 /* --- v3.2.11 : bloc du deck (conteneur de la section domaines) --- */
 .dash-bloc{min-width:0}
+
+
+/* ============================================================
+   v3.2.12 — ALIGNEMENT SUR LE NOUVEAU VISUEL (image-2)
+   Controls nets, header AGRICOM, deck grand format et vedette concave.
+   Les navbars ne sont pas ciblées par ce bloc.
+   ============================================================ */
+
+/* CTA primaires : vrais boutons pleins, sans carré ni plaque translucide */
+.btn-lime:not(.btn-danger){
+  min-height:40px;height:40px;padding:0 16px;border-radius:999px;
+  background:#74e82a;color:#050a07;border:1px solid transparent;
+  font-size:14px;font-weight:600;box-shadow:none;
+}
+.btn-lime:not(.btn-danger):hover{background:#7bed36;filter:none;box-shadow:none}
+.splash .pill-dark.solid,.onboarding .pill-dark.solid{
+  min-height:40px;height:40px;padding:0 16px;border-radius:999px;
+  background:#74e82a;color:#050a07;border:1px solid transparent;
+  font-weight:600;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.splash .pill-dark.solid:hover,.onboarding .pill-dark.solid:hover{
+  background:#7bed36;border-color:transparent;box-shadow:none;transform:translateY(-1px)
+}
+.onboarding .pill-dark.ghost{height:40px;border-radius:999px;box-shadow:none}
+
+/* La recherche et les icônes de barre partagent une seule hauteur de 40 px. */
+.topbar.hdr .searchbox{height:40px}
+.topbar.hdr .hdr-bell,.topbar.hdr .hdr-cal{
+  width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+  background:#151b17;border:1px solid rgba(255,255,255,.10);color:#f2f5f3;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.topbar.hdr .hdr-bell:hover,.topbar.hdr .hdr-cal:hover{
+  background:#1b241e;border-color:rgba(255,255,255,.18);transform:none
+}
+
+/* En-tête Simplifié : barre pleine largeur, logo partagé avec le repère de sidebar,
+   mode, recherche, CTA et profil réel. Le mode Complet n'est pas modifié. */
+.topbar.hdr.hdr-simple{
+  position:relative;isolation:isolate;display:block!important;
+  width:100%;height:90px;min-height:90px;padding:0!important;
+  overflow:visible;border:0;border-radius:0!important;box-shadow:none;
+  background:linear-gradient(180deg,#09160f 0%,#07130d 100%);
+}
+.topbar.hdr.hdr-simple::after{display:none!important}
+.topbar.hdr.hdr-simple>.hdr-row{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  width:100%;height:90px;min-width:0;padding:0 28px 0 0;flex-wrap:nowrap;
+}
+.topbar.hdr.hdr-simple .hdr-gauche{
+  display:flex;align-items:center;gap:30px;min-width:0;flex:0 0 auto
+}
+.topbar.hdr.hdr-simple .hdr-brand{
+  display:inline-flex!important;align-items:center;gap:8px;flex:0 0 auto;
+  margin:0 0 0 96px;padding:0;border:0;border-radius:0;background:transparent;
+  color:#f5f7f5;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1;
+  white-space:nowrap;box-shadow:none
+}
+.topbar.hdr.hdr-simple .hdr-brand-ic{display:none}
+.topbar.hdr.hdr-simple .hdr-brand strong{font:inherit}
+.topbar.hdr.hdr-simple .dash-switch{
+  display:inline-flex;align-items:center;gap:2px;height:36px;padding:3px;
+  border-radius:999px;background:#151b17;border:1px solid rgba(255,255,255,.10)
+}
+.topbar.hdr.hdr-simple .dash-sw{
+  height:28px;padding:0 13px;border-radius:999px;font-size:12px;font-weight:600
+}
+.topbar.hdr.hdr-simple .hdr-droite{
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  flex:0 0 auto;min-width:0;margin-left:auto
+}
+.topbar.hdr.hdr-simple .searchbox{
+  display:flex;align-items:center;gap:8px;flex:0 1 225px;
+  width:225px;min-width:190px;max-width:225px;height:40px;padding:0 12px;
+  border-radius:999px;background:#151b17;border:1px solid rgba(255,255,255,.10);
+  box-shadow:none;transform:none
+}
+.topbar.hdr.hdr-simple .searchbox:hover{background:#151b17;border-color:rgba(255,255,255,.16);transform:none}
+.topbar.hdr.hdr-simple .searchbox:focus-within{background:#151b17;border-color:rgba(255,255,255,.22);box-shadow:0 0 0 2px rgba(116,232,42,.12)}
+.topbar.hdr.hdr-simple .searchbox svg{width:16px;height:16px;color:#aab5ae}
+.topbar.hdr.hdr-simple .searchbox input{height:100%;min-width:0;background:transparent;border:0;outline:0;color:#f4f7f5;font:inherit;font-size:12px}
+.topbar.hdr.hdr-simple .searchbox input::placeholder{color:#89958d;opacity:1}
+.topbar.hdr.hdr-simple .hdr-add{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;min-width:max-content;width:auto;height:40px;padding:0 15px;
+  border:0;border-radius:999px;background:#74e82a;color:#050a07;
+  font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:none
+}
+.topbar.hdr.hdr-simple .hdr-add:hover{background:#7bed36;filter:none;transform:none}
+.topbar.hdr.hdr-simple .hdr-add svg{width:15px;height:15px;flex:0 0 15px}
+.topbar.hdr.hdr-simple .hdr-bell,.topbar.hdr.hdr-simple .hdr-cal{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+  border-radius:50%!important;background:#151b17!important;
+  border:1px solid rgba(255,255,255,.10)!important;box-shadow:none!important;
+}
+.topbar.hdr.hdr-simple .hdr-prof{
+  display:inline-flex!important;align-items:center;justify-content:flex-start;gap:8px;
+  flex:0 0 auto;min-width:0;height:40px;margin:0;padding:0;border:0;border-radius:999px;
+  background:transparent;color:#f4f6f4;box-shadow:none;white-space:nowrap
+}
+.topbar.hdr.hdr-simple .hdr-prof-photo{
+  position:relative;display:grid;place-items:center;flex:0 0 36px;
+  width:36px;height:36px;border-radius:50%;overflow:visible;
+  background:#202923;border:1px solid rgba(255,255,255,.16)
+}
+.topbar.hdr.hdr-simple .hdr-prof-photo img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover
+}
+.topbar.hdr.hdr-simple .hdr-prof-fallback{
+  display:grid;place-items:center;width:100%;height:100%;border-radius:50%;
+  color:#eef4f0;font-size:13px;font-weight:700
+}
+.topbar.hdr.hdr-simple .hdr-online-dot{
+  position:absolute;right:-1px;bottom:0;width:9px;height:9px;border-radius:50%;
+  background:#74e82a;border:1.5px solid #08150f
+}
+.topbar.hdr.hdr-simple .hdr-online-dot[hidden]{display:none!important}
+.topbar.hdr.hdr-simple .hdr-nom{
+  display:inline!important;color:#eef2ef;font-size:12px;font-weight:600;line-height:1.2
+}
+
+/* Desktop dashboard content is widened for the 206 px / 52–65 px card fan. */
+@media (min-width:768px){
+  .wrap.hdr-full>.topbar.hdr.hdr-simple{
+    padding-top:0!important;padding-bottom:0!important;
+    padding-left:0!important;padding-right:0!important
+  }
+  .wrap.hdr-full>.topbar.hdr.hdr-simple>.hdr-row{padding-right:28px;padding-left:0}
+  .wrap.hdr-full>#view.view-simple{max-width:1280px}
+}
+@media (min-width:1244px){
+  #view.view-simple .dash-simple{grid-template-columns:minmax(0,1fr) 398px;gap:28px}
+}
+@media (min-width:1140px) and (max-width:1243px){
+  #view.view-simple .dash-simple{grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+}
+@media (max-width:1139px){
+  #view.view-simple .dash-simple{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+
+/* Harmonisation finale image-2 : le bandeau AGRICOM commence au bord écran,
+   au-dessus de l’empreinte haute du rail; la sidebar et sa navbar ne changent pas. */
+@media (min-width:768px){
+  .wrap.hdr-full>.topbar.hdr.hdr-simple{
+    position:relative;z-index:45;
+    margin-left:-76px!important;width:calc(100% + 76px)!important;
+    padding-left:0!important;padding-right:0!important
+  }
+  .wrap.hdr-full>.topbar.hdr.hdr-simple>.hdr-row{
+    padding-left:28px!important;padding-right:28px!important
+  }
+  .topbar.hdr.hdr-simple .hdr-gauche{gap:35px}
+  .topbar.hdr.hdr-simple .hdr-brand{
+    margin:0!important;gap:10px;font-size:20px
+  }
+  .topbar.hdr.hdr-simple .hdr-brand-ic{
+    display:grid!important;place-items:center;width:28px;height:28px;color:#74e82a
+  }
+  .topbar.hdr.hdr-simple .hdr-brand-ic svg{width:28px;height:28px}
+  #view.view-simple{padding-left:28px;padding-right:28px}
+}
+@media (min-width:1244px){
+  #view.view-simple .dash-simple{
+    grid-template-columns:minmax(0,1fr) 396px;gap:28px;align-items:start
+  }
+  #view.view-simple .dash-vedette{height:612px;min-height:612px}
+}
+@media (min-width:901px){
+  #view.view-simple .dash-col{gap:32px}
+  #view.view-simple .dash-deck{padding-bottom:0}
+  #view.view-simple .dash-activite .dash-head{margin-bottom:10px}
+  #view.view-simple .dash-bloc-act{padding:13px 16px}
+  #view.view-simple .dash-tr{padding:7px 2px}
+  #view.view-simple .dash-vd-panneau{margin:16px;padding:20px 16px}
+}
+
+/* Fan horizontal : toutes les tuiles font 206 × 280 px, même ligne de base.
+   Le pas est fixé après mesure à 52–65 px; aucun décalage vertical en escalier. */
+@media (min-width:901px){
+  #view.view-simple .dash-deck{
+    display:flex;align-items:flex-start;overflow:visible;overflow-y:visible;
+    padding:10px 0 0;scroll-snap-type:none
+  }
+  #view.view-simple .dash-dom{
+    flex:0 0 var(--cw,206px);width:var(--cw,206px);height:280px;
+    border-radius:24px;transform:rotate(var(--deg,0deg));transform-origin:50% 100%;
+  }
+  #view.view-simple .dash-dom.on{transform:rotate(0deg) translateY(-6px)}
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-tete{
+    top:18px;left:auto;right:3px;width:max(42px,calc(var(--pas,65px) - 6px));
+    justify-content:center;gap:0;opacity:1;pointer-events:none
+  }
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-ic{display:none}
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-nom{
+    display:block;width:100%;max-height:none;overflow:visible;text-overflow:clip;
+    white-space:normal;overflow-wrap:anywhere;word-break:normal;
+    font-size:9.5px;line-height:1.08;text-align:center;letter-spacing:-.015em;
+    -webkit-line-clamp:unset;-webkit-box-orient:initial
+  }
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-bulles,
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-pil{
+    opacity:0;pointer-events:none
+  }
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-pied{justify-content:flex-end}
+  #view.view-simple .dash-dom-pied{left:8px;right:8px;bottom:14px;gap:5px;flex-wrap:nowrap}
+  #view.view-simple .dash-pil{
+    flex:0 0 auto;min-width:max-content;max-width:none;padding:4px 8px;
+    overflow:visible;text-overflow:clip;white-space:nowrap;font-size:10.5px
+  }
+  #view.view-simple .dash-rond{width:32px;height:32px;flex:0 0 32px}
+}
+
+/* Sur tablette étroite et mobile : carrousel tactile, cartes entières et lisibles. */
+@media (max-width:900px){
+  .topbar.hdr.hdr-simple .searchbox{display:none!important}
+  #view.view-simple .dash-deck{display:flex;gap:10px;overflow-x:auto!important;overflow-y:hidden;
+    align-items:flex-start;padding:10px 1px 14px;scroll-snap-type:x mandatory}
+  #view.view-simple .dash-dom{flex:0 0 180px!important;width:180px!important;height:245px;
+    margin-left:0!important;transform:none!important;scroll-snap-align:start}
+  #view.view-simple .dash-dom+.dash-dom{margin-left:0!important}
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-tete,
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-bulles,
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-pil{opacity:1;pointer-events:auto}
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-tete{top:16px;left:9px;right:7px;width:auto}
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-ic{display:grid}
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-nom{
+    display:-webkit-box;width:auto;max-height:none;overflow:hidden;text-overflow:clip;
+    white-space:normal;overflow-wrap:anywhere;font-size:11px;text-align:left;
+    -webkit-line-clamp:3;-webkit-box-orient:vertical
+  }
+  #view.view-simple .dash-dom-pied{left:7px;right:7px;bottom:8px;gap:4px}
+  #view.view-simple .dash-pil{flex:0 0 auto;min-width:max-content;max-width:none;
+    padding:4px 6px;overflow:visible;text-overflow:clip;white-space:nowrap;font-size:8.5px}
+  #view.view-simple .dash-rond{width:32px;height:32px;flex:0 0 32px}
+  #view.view-simple .dash-vedette{min-height:460px}
+}
+@media (max-width:767px){
+  .topbar.hdr.hdr-simple{
+    height:auto;min-height:120px;padding:15px 18px 17px!important;
+    border-radius:0 0 24px 24px!important;overflow:hidden
+  }
+  .topbar.hdr.hdr-simple>.hdr-row{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    height:auto;gap:12px;padding:0
+  }
+  .topbar.hdr.hdr-simple .hdr-gauche{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+  .topbar.hdr.hdr-simple .hdr-brand{margin:0;font-size:17px}
+  .topbar.hdr.hdr-simple .hdr-brand-ic{display:grid;place-items:center;width:22px;height:22px;color:#74e82a}
+  .topbar.hdr.hdr-simple .hdr-brand-ic svg{width:22px;height:22px}
+  .topbar.hdr.hdr-simple .dash-switch{height:34px}
+  .topbar.hdr.hdr-simple .dash-sw{height:26px;padding:0 10px;font-size:11px}
+  .topbar.hdr.hdr-simple .hdr-droite{width:100%;justify-content:flex-start;gap:8px}
+  .topbar.hdr.hdr-simple .searchbox{display:none!important}
+  .topbar.hdr.hdr-simple .hdr-add{margin-left:auto;padding:0 12px}
+  .topbar.hdr.hdr-simple .hdr-nom{display:none!important}
+  #view.view-simple .dash-simple{padding-bottom:112px}
+  #view.view-simple .dash-vedette{min-height:420px}
+}
+@media (max-width:360px){
+  .topbar.hdr.hdr-simple .hdr-brand{font-size:15px}
+  .topbar.hdr.hdr-simple .hdr-brand-ic{width:20px;height:20px}
+  .topbar.hdr.hdr-simple .dash-sw{padding:0 8px;font-size:10px}
+}
+
+/* Vedette : encoche Bézier large, image entièrement masquée par le rayon 28 px. */
+#view.view-simple .dash-vedette{
+  min-height:612px;border-radius:28px;overflow:hidden;
+  clip-path:inset(0 round 28px);background:#070907
+}
+#view.view-simple .dash-cut-vd{top:0;height:22px;z-index:3}
+#view.view-simple .dash-vd-haut{position:absolute;top:0;left:0;right:0;z-index:1;padding:24px 22px 0}
+#view.view-simple .dash-vd-actions{top:22px;right:20px;gap:8px}
+#view.view-simple .dash-vd-panneau{position:absolute;left:0;right:0;bottom:0;margin:12px;padding:18px}
+#view.view-simple .dash-vd-panneau h3{margin-bottom:11px}
+#view.view-simple .dash-jauge{margin-bottom:12px}
+#view.view-simple .dash-vd-ligne{margin-bottom:12px}
+#view.view-simple .dash-jb.seule{height:8px;margin-top:6px}
+#view.view-simple .dash-vd-rond{width:36px;height:36px;flex:0 0 36px;border-radius:12px}
+#view.view-simple .dash-vd-panneau{margin:12px;padding:16px;border-radius:20px}
+#view.view-simple .dash-vd-panneau h3{font-size:14px}
+#view.view-simple .dash-vd-ville{font-size:27px}
+#view.view-simple .dash-vd-meteo{font-size:14px}
+#view.view-simple .dash-vd-date{font-size:12px}
+#view.view-simple .dash-pil2{font-size:11.5px;padding:5px 9px}
+#view.view-simple .dash-vd-cta{width:38px;height:38px;flex-basis:38px}
+#view.view-simple .dash-head h2{font-size:18px}
+#view.view-simple .dash-head{margin-bottom:10px}
+#view.view-simple .dash-bloc-act{padding:14px 16px;border-radius:18px}
+#view.view-simple .dash-ong{height:27px;padding:0 12px;font-size:12px}
+#view.view-simple .dash-tr{padding:10px 2px;gap:12px}
+#view.view-simple .dash-td-t strong{font-size:13px}
+#view.view-simple .dash-td-d,#view.view-simple .dash-td-q{font-size:11.5px}
+#view.view-simple .dash-td-e{font-size:10px;padding:3px 9px}
+@media (max-width:1243px){
+  #view.view-simple .dash-vedette{min-height:520px}
+  #view.view-simple .dash-vd-haut{padding:28px 20px 0}
+}
+@media (max-width:900px){
+  #view.view-simple .dash-vedette{min-height:460px}
+}
+@media (max-width:767px){
+  #view.view-simple .dash-vedette{min-height:420px;border-radius:26px;clip-path:inset(0 round 26px)}
+  #view.view-simple .dash-vd-ville{font-size:23px}
+}
+
+
+/* v3.2.12 — corrections finales de géométrie (image-2, desktop). */
+@media (min-width:768px){
+  .wrap.hdr-simple-wrap{z-index:41}
+  .app-shell>.main.dashboard-simple-layout{padding-bottom:26px!important}
+  .wrap.hdr-simple-wrap>#view.view-simple{padding-left:28px!important;padding-right:28px!important}
+  .wrap.hdr-simple-wrap>.topbar.hdr.hdr-simple .hdr-gauche{gap:40px}
+}
+@media (min-width:901px){
+  #view.view-simple .dash-bloc-act{padding:13px 16px!important}
+  #view.view-simple .dash-tr{padding:7px 2px!important}
+  #view.view-simple .dash-vd-panneau{margin:15px 13px!important;padding:20px 16px!important}
+}
+
+@media (min-width:768px){
+  /* La barre de navigation latérale reste strictement inchangée; seule la
+     pile principale du Dashboard Simplifié la recouvre dans le bandeau haut. */
+  .app-shell>.main.dashboard-simple-layout{z-index:41!important;padding-bottom:8px!important}
+}
+@media (min-width:901px){
+  #view.view-simple .dash-vd-haut{padding-left:20px!important}
+}
+@media (min-width:768px){
+  .wrap.hdr-simple-wrap>.topbar.hdr.hdr-simple{background-color:#08150f!important}
+}
+@media (min-width:768px){
+  /* Conserver la sidebar au premier plan et dans son flux d’origine. Le mot
+     AGRICOM commence juste après son rail, sans superposer ni couper ses icônes. */
+  .wrap.hdr-simple-wrap{z-index:1!important}
+  .app-shell>.main.dashboard-simple-layout{z-index:auto!important;padding-bottom:8px!important}
+  .wrap.hdr-simple-wrap>.topbar.hdr.hdr-simple .hdr-gauche{gap:26px}
+  .wrap.hdr-simple-wrap>.topbar.hdr.hdr-simple .hdr-brand{margin-left:14px!important}
+}
+@media (min-width:1244px){
+  #view.view-simple .dash-vedette{height:610px;min-height:610px}
+}
+@media (min-width:901px){
+  #view.view-simple .dash-dom-pied{bottom:11px}
+  #view.view-simple .dash-vd-panneau{margin:14px 13px!important;padding:19px 16px!important}
+}
+
+/* v3.2.12 — noms complets sur les lames : césures sémantiques, jamais « … ». */
+@media (min-width:901px){
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-tete{
+    width:max(42px,calc(var(--pas,65px) - 4px))
+  }
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-nom{
+    font-size:10px;line-height:1.05;letter-spacing:-.025em;
+    overflow-wrap:normal;word-break:normal
+  }
+}
+
+/* Rendu de référence à 1024 CSS px : titres lisibles malgré la mise à l'échelle
+   géométrique du Dashboard; les points de césure des noms restent sémantiques. */
+@media (min-width:901px) and (max-width:1139px){
+  #view.view-simple .dash-dom:not(.front):not(.on) .dash-dom-nom{
+    font-size:var(--dash-title-back,10px)!important
+  }
+  #view.view-simple .dash-dom.front .dash-dom-nom,
+  #view.view-simple .dash-dom.on .dash-dom-nom{
+    font-size:var(--dash-title-front,11.5px)!important
+  }
+}
 
 </style>
 </head>
@@ -19188,7 +19558,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.11 · Dashboard Simplifié par défaut · aligné pixel sur la référence';
+const BUILD = 'v3.2.12 · fan horizontal image-2 · commandes arrondies sans carrés';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -25307,19 +25677,31 @@ function paintTopbar(route) {
   const t = $('#topbar'); if (!t) return;
   /* Modèle B pour toutes les sections ; le tableau de bord garde son en-tête d'origine */
   t.classList.toggle('b', route !== 'accueil');
-  t.classList.toggle('hdr-simple', route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie());
-  /* le bandeau du dashboard couvre toute la largeur de la zone de contenu */
+  const simpleDashboard = route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie();
+  t.classList.toggle('hdr-simple', simpleDashboard);
+  /* le bandeau Simplifié couvre l’écran; la pile du contenu passe au-dessus
+     du rail uniquement dans les 90 px de l’en-tête. La sidebar reste intacte. */
   const wrapEl = t.parentElement;
-  if (wrapEl && wrapEl.classList.contains('wrap')) wrapEl.classList.add('hdr-full');
-  if (route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie()) {
-    /* v3.2.9 — en-tête du mode SIMPLIFIÉ, calqué sur la référence :
-       logo + bascule à gauche ; recherche, « + Ajouter », cloche,
-       calendrier et profil à droite. Le mode Complet garde l'en-tête d'origine. */
+  if (wrapEl && wrapEl.classList.contains('wrap')) {
+    wrapEl.classList.add('hdr-full');
+    wrapEl.classList.toggle('hdr-simple-wrap', simpleDashboard);
+    if (wrapEl.parentElement) wrapEl.parentElement.classList.toggle('dashboard-simple-layout', simpleDashboard);
+  }
+  if (simpleDashboard) {
+    /* v3.2.12 — en-tête aligné sur le nouveau visuel : marque + bascule,
+       recherche, ajout, notifications, calendrier et identité du compte réel. */
     t.classList.remove('b');
+    const nomProfil = String(typeof nomAffiche === 'function' ? (nomAffiche() || '') : (state.nom || state.prenom || '')).trim();
+    const motsProfil = nomProfil.split(/\s+/).filter(Boolean);
+    const nomCourt = motsProfil.length > 1 ? motsProfil[0] + ' ' + motsProfil[1].charAt(0).toUpperCase() + '.' : (motsProfil[0] || '');
+    const photoProfil = (state && state.photo) || (state && state.avatar && IMG[state.avatar]) || '';
+    const avatarAlt = nomCourt ? `Profil de ${esc(nomCourt)}` : TX('nav.profil');
     t.innerHTML = `
       <div class="hdr-row">
         <div class="hdr-gauche">
-          <h1 class="hdr-titre">Tableau de bord</h1>
+          <button class="hdr-brand" type="button" onclick="go('accueil')" aria-label="AGRICOM — Tableau de bord">
+            <span class="hdr-brand-ic">${ic('leaf')}</span><strong>AGRICOM</strong>
+          </button>
           ${dashBascule()}
         </div>
         <div class="hdr-droite">
@@ -25328,8 +25710,12 @@ function paintTopbar(route) {
             <span class="s-glow" aria-hidden="true"></span>
           </div>
           <button class="hdr-add" onclick="openSheetTache()">${ic('plus')}<span>${TX('common.add')}</span></button>
-          <button class="glass-circle hdr-bell" onclick="openNotifs()" aria-label="${TX('hdr.notifs')}" data-bell>${ic('bell')}<span class="dot"${simUnread() ? '' : ' hidden'}></span></button>
-          <button class="glass-circle hdr-cal" onclick="openCalendrier()" aria-label="${TX('cal.title')}">${ic('calendar')}</button>
+          <button class="glass-circle hdr-bell" onclick="openNotifs()" aria-label="${TX('hdr.notifs')}" title="${TX('hdr.notifs')}" data-bell>${ic('bell')}<span class="dot"${simUnread() ? '' : ' hidden'}></span></button>
+          <button class="glass-circle hdr-cal" onclick="openCalendrier()" aria-label="${TX('cal.title')}" title="${TX('cal.title')}">${ic('calendar')}</button>
+          <button class="hdr-prof" type="button" onclick="go('profil')" aria-label="${avatarAlt}" title="${avatarAlt}">
+            <span class="hdr-prof-photo">${photoProfil ? `<img src="${photoProfil}" alt="">` : `<span class="hdr-prof-fallback">${nomCourt ? esc(nomCourt.charAt(0)) : ''}</span>`}<i class="hdr-online-dot"${typeof navigator !== 'undefined' && navigator.onLine ? '' : ' hidden'}></i></span>
+            ${nomCourt ? `<span class="hdr-nom">${esc(nomCourt)}</span>` : ''}
+          </button>
         </div>
       </div>`;
     return;
@@ -31228,6 +31614,7 @@ function paintView(route, { skeleton = false } = {}) {
   if (typeof dashAjuste === 'function') { requestAnimationFrame(dashAjuste); setTimeout(dashAjuste, 260); }
   // marqueur de vue : permet de cibler le tableau de bord sans toucher aux autres sections
   v.classList.toggle('route-dash', route === 'accueil');
+  v.classList.toggle('view-simple', route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie());
   /* la vue Assistant occupe l'écran entier : la page ne défile plus, seuls les messages roulent */
   document.body.classList.toggle('route-ai', route === 'assistant');
   /* AgriFlow est immersif : ni en-tête, ni barre, ni défilement de page */
@@ -35732,11 +36119,10 @@ function viewStk() {
 }
 
 /* ============================================================
-   v3.2.11 — TABLEAU DE BORD : MODE « SIMPLIFIÉ » (alignement pixel)
+   v3.2.12 — TABLEAU DE BORD : MODE « SIMPLIFIÉ » (image-2)
    ------------------------------------------------------------
    · Mode Simplifié PAR DÉFAUT (state.dashMode = 'simple').
-   · Zéro doublon d'en-tête : ni logo AGRICOM ni avatar en haut,
-     ils vivent déjà dans la sidebar.
+   · En-tête choisi : marque AGRICOM + profil réel, bascule et commandes arrondies.
    · Deck : cartes de MÊME LARGEUR, chevauchement en éventail
      (margin-left négatif calculé de 1 à 10 domaines), inclinaison
      progressive, encoche concave SVG douce, 3 bulles rondes en
@@ -35791,7 +36177,7 @@ function dashDomaineValeurs(k) {
   const surfHa = (r) => (typeof surfNum === 'function' ? surfNum(r) : (Number(r.surface) || 0));
   const U = (s, p) => (n > 1 ? p : s);              /* singulier / pluriel */
 
-  let un0 = 'parcelle', un1 = 'ha', v0 = n, v1 = sum(surfHa);
+  let un0 = U('parcelle', 'parcelles'), un1 = 'ha', v0 = n, v1 = sum(surfHa);
   if (k === 'elevage') { un0 = U('enclos', 'enclos'); un1 = 'têtes'; v1 = sum(r => r.effectif); }
   else if (k === 'aviculture') { un0 = U('bande', 'bandes'); un1 = 'sujets'; v1 = sum(r => r.effectif); }
   else if (k === 'cuniculture') { un0 = U('clapier', 'clapiers'); un1 = 'lapins'; v1 = sum(r => r.lapereaux); }
@@ -35815,18 +36201,19 @@ function dashDomaineValeurs(k) {
     { n: dashCompact(prod), u: 'kg', full: nbr(prod) + ' kg' }
   ];
   /* pilules du bas : les deux valeurs les plus parlantes, abrégées */
-  return { bulles, pil: [nbr(v0) + ' ' + (ABBR[un0] || un0), nbr(v1, Number.isInteger(v1) ? 0 : 1) + ' ' + (ABBR[un1] || un1)] };
+  return { bulles, pil: [nbr(v0) + ' ' + un0, nbr(v1, Number.isInteger(v1) ? 0 : 1) + ' ' + un1] };
 }
 
 /* ---------- 3. Encoches concaves en SVG (Bézier doux) ---------- */
 function dashEncoche(id, w, h, prof, rayon) {
-  /* prof = profondeur de la courbe au centre, rayon = rayon des coins */
-  const cx = w / 2, r = rayon || 14, p = prof;
-  const d = `M0,${h} L0,${r} Q0,0 ${r},0 L${cx - r * 1.6},0 `
+  /* Le path ne peint QUE la découpe concave au centre; les coins restent
+     transparents et sont arrondis par overflow:hidden sur la carte. */
+  const cx = w / 2, r = rayon || 14, p = prof, half = r * 1.6;
+  const d = `M${cx - half},0 `
     + `C${cx - r * 0.7},${p * 0.9} ${cx - r * 0.55},${p} ${cx},${p} `
-    + `C${cx + r * 0.55},${p} ${cx + r * 0.7},${p * 0.9} ${cx + r * 1.6},0 `
-    + `L${w - r},0 Q${w},0 ${w},${r} L${w},${h} Z`;
-  return `<svg class="dash-cut${id}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="#050a07"/></svg>`;
+    + `C${cx + r * 0.55},${p} ${cx + r * 0.7},${p * 0.9} ${cx + half},0 Z`;
+  const cls = id ? `dash-cut dash-cut${id}` : 'dash-cut';
+  return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="#070907"/></svg>`;
 }
 
 /* ---------- 4. Carte de domaine (superposition en éventail) ----------
@@ -35836,25 +36223,38 @@ function dashEncoche(id, w, h, prof, rayon) {
      n = 2..10 → recouvrement progressif, jamais de coupe à droite
    L'inclinaison part de la gauche (0°, 1°, 2°…) et reste ≤ 3,5°. */
 function dashGeometrie(n) {
-  /* Toutes les cartes ont la même largeur ; on choisit le pas visible
-     pour que l'éventail tienne dans la colonne (n de 1 à 10). */
-  const CW = 104;                                  /* largeur d'une carte */
-  const dispo = Math.max(260, Math.min(890,
-    (typeof innerWidth === 'number' ? innerWidth : 1440) - 96 - 52 - 332 - 18));
-  /* le pas suit n : large jusqu'à 6 domaines (on voit les images), resserré
-     ensuite — mais toujours ≥ 55 % de la largeur pour lire chaque nom. */
-  const ideal = n <= 6 ? Math.round(CW * 0.79) : Math.round((dispo - CW) / (n - 1));
-  let pas = n > 1 ? Math.min(ideal, (dispo - CW) / (n - 1)) : CW;
-  pas = Math.max(Math.round(CW * 0.55), Math.round(pas));
+  /* Référence image-2 : cartes généreuses (~206 px) avec une tranche
+     exposée régulière de 52 à 65 px. */
+  const CW = 206;
+  const vw = typeof innerWidth === 'number' ? innerWidth : 1440;
+  const dispo = vw >= 1244 ? vw - 556 : (vw >= 1140 ? vw - 450 : vw - 132);
+  const maxDeg = n > 1 ? Math.min(3, (n - 1) * .32) * Math.PI / 180 : 0;
+  const surplomb = n > 1 ? Math.max(0, CW * Math.cos(maxDeg) + 280 * Math.sin(maxDeg) - CW) : 0;
+  const ajuste = n > 1 ? (dispo - CW - surplomb) / (n - 1) : CW;
+  const pas = n > 1 ? Math.max(52, Math.min(65, ajuste)) : CW;
   return { cw: CW, pas, overlap: CW - pas };
 }
-function dashCarteDomaine(k, i, n) {
+function dashNomTranche(lab) {
+  /* Points de césure sémantiques pour les étroites tranches du deck :
+     le nom complet reste intact et accessible, sans points de suspension. */
+  const breaks = {
+    'Agroforesterie': 'Agro<wbr>foresterie',
+    'Arboriculture': 'Arbori<wbr>culture',
+    'Pisciculture': 'Pisci<wbr>culture',
+    'Cuniculture': 'Cuni<wbr>culture',
+    'Apiculture': 'Api<wbr>culture',
+    'Aviculture': 'Avi<wbr>culture',
+    'Maraîchage': 'Maraî<wbr>chage'
+  };
+  return breaks[lab] || esc(lab);
+}
+function dashCarteDomaine(k, i, n, pas) {
   const a = (typeof domainInfo === 'function' ? domainInfo(k) : null) || ACT[k] || { label: k, img: 'agriculture' };
   const lab = motTraduit(a.label);
   const v = dashDomaineValeurs(k);
-  const deg = n > 1 ? Math.min(3.5, i * (n > 7 ? 0.32 : 0.55)) : 0;
+  const deg = n > 1 ? Math.min(3, i * 0.32) : 0;
   return `<article class="dash-dom${i === 0 ? ' front' : ''}" data-dom="${k}" data-i="${i}"
-    style="--deg:${deg.toFixed(2)}deg; --zi:${n - i}; --lift:${Math.round(i * (n > 7 ? 2.4 : 3))}px"
+    style="--deg:${deg.toFixed(2)}deg; --zi:${n - i}; --pas:${Number(pas) || 65}px"
     tabindex="0" role="button" aria-label="${esc(lab)} — ouvrir Cultures & Parcelles"
     onclick="dashDomaineClic('${k}', this)"
     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashDomaineClic('${k}', this);}">
@@ -35863,7 +36263,7 @@ function dashCarteDomaine(k, i, n) {
     ${dashEncoche('', 100, 12, 6, 7)}
     <span class="dash-dom-tete">
       <span class="dash-dom-ic">${ic(a.ic || 'leaf', 'i16')}</span>
-      <strong class="dash-dom-nom">${esc(lab)}</strong>
+      <strong class="dash-dom-nom">${dashNomTranche(lab)}</strong>
     </span>
     <span class="dash-dom-bulles">
       ${v.bulles.map(b => `<span class="dash-bulle" title="${esc(b.full)}"><b>${esc(b.n)}</b><i>${esc(b.u)}</i></span>`).join('')}
@@ -36004,7 +36404,7 @@ function dashVedette() {
       })()}" alt="" decoding="async">
     </div>
     <span class="dash-vd-voile" aria-hidden="true"></span>
-    ${dashEncoche('-vd', 100, 12, 6, 7)}
+    ${dashEncoche('-vd', 100, 22, 12, 8)}
     <div class="dash-vd-haut">
       <h2 class="dash-vd-ville">${esc(LOC ? LOC() : '—')}</h2>
       <p class="dash-vd-meteo">${ic('suncloud', 'i18')}<span>${w ? Math.round(w.temp) + '° ' + esc(dashCiel(w.cond)) : 'Météo indisponible'}</span></p>
@@ -36050,8 +36450,8 @@ function viewAccueilSimple() {
           <h2>Mes Domaines Actifs</h2>
           <button class="link" onclick="openSecteurs()">Voir tout</button>
         </div>
-        ${n ? `<div class="dash-deck" data-n="${n}" data-cw="${g.cw}" data-ov="${g.overlap}" style="--cw:${g.cw}px;--ov:${g.overlap}px">
-          ${doms.map((k, i) => dashCarteDomaine(k, i, n)).join('')}
+        ${n ? `<div class="dash-deck" data-n="${n}" data-cw="${g.cw}" data-pas="${g.pas}" data-ov="${g.overlap}" style="--cw:${g.cw}px;--pas:${g.pas}px;--ov:${g.overlap}px">
+          ${doms.map((k, i) => dashCarteDomaine(k, i, n, g.pas)).join('')}
         </div>` : `<div class="dash-vide">${ic('leaf', 'i16')}<span>Aucun domaine activé pour l’instant.</span></div>`}
       </section>
 
@@ -36082,19 +36482,115 @@ function dashBasculeDefaut() {
   }
   state.dashMode = 'simple';
 }
+function dashAjusteCompacte() {
+  const view = document.querySelector('#view');
+  const layout = view && view.querySelector('.dash-simple');
+  const topbar = document.querySelector('#topbar');
+  const row = topbar && topbar.querySelector('.hdr-row');
+  const main = document.querySelector('.app-shell > .main');
+  const active = !!(view && view.classList.contains('view-simple') && layout
+    && innerWidth >= 901 && innerWidth < 1140);
+
+  if (!active) {
+    if (view) ['padding-top', 'padding-left', 'padding-right'].forEach(p => view.style.removeProperty(p));
+    if (layout) ['zoom', 'width', 'max-width', 'grid-template-columns', 'gap', '--dash-title-front', '--dash-title-back'].forEach(p => layout.style.removeProperty(p));
+    if (topbar) ['height', 'min-height'].forEach(p => topbar.style.removeProperty(p));
+    if (row) ['height', 'min-height'].forEach(p => row.style.removeProperty(p));
+    if (main && main.dataset.dashResponsivePadding === '1') {
+      const prior = main.dataset.dashPriorPadding || '';
+      const priority = main.dataset.dashPriorPaddingPriority || '';
+      if (prior) main.style.setProperty('padding-bottom', prior, priority);
+      else main.style.removeProperty('padding-bottom');
+      delete main.dataset.dashResponsivePadding;
+      delete main.dataset.dashPriorPadding;
+      delete main.dataset.dashPriorPaddingPriority;
+    }
+    const vedette = layout && layout.querySelector('.dash-vedette');
+    if (vedette) ['height', 'min-height'].forEach(p => vedette.style.removeProperty(p));
+    const activite = layout && layout.querySelector('.dash-bloc-act');
+    if (activite) ['padding-top', 'padding-bottom'].forEach(p => activite.style.removeProperty(p));
+    return;
+  }
+
+  /* À 1024 px CSS, la référence correspond à la composition desktop réduite
+     à 76,2 %. On met à l'échelle uniquement le Dashboard Simplifié (jamais le
+     rail latéral ni la navbar mobile), puis on interpole jusqu'au layout 1140 px. */
+  const t = Math.max(0, Math.min(1, (innerWidth - 1024) / 116));
+  const padLeft = 3 + 25 * t;
+  const padRight = 22 + 6 * t;
+  /* Compensation du zoom : +22 px à 1024, puis décroissance jusqu'à zéro
+     pour rejoindre sans saut le layout natif qui commence à 1140 px. */
+  const padTop = 22 * (1 - t);
+  view.style.setProperty('padding-top', `${padTop}px`, 'important');
+  view.style.setProperty('padding-left', `${padLeft}px`, 'important');
+  view.style.setProperty('padding-right', `${padRight}px`, 'important');
+
+  const headerHeight = 68 + 22 * t;
+  if (topbar) {
+    topbar.style.setProperty('height', `${headerHeight}px`, 'important');
+    topbar.style.setProperty('min-height', `${headerHeight}px`, 'important');
+  }
+  if (main) {
+    if (main.dataset.dashResponsivePadding !== '1') {
+      main.dataset.dashPriorPadding = main.style.getPropertyValue('padding-bottom');
+      main.dataset.dashPriorPaddingPriority = main.style.getPropertyPriority('padding-bottom');
+      main.dataset.dashResponsivePadding = '1';
+    }
+    main.style.setProperty('padding-bottom', `${3 + 5 * t}px`, 'important');
+  }
+  if (row) {
+    row.style.setProperty('height', `${headerHeight}px`, 'important');
+    row.style.setProperty('min-height', `${headerHeight}px`, 'important');
+  }
+
+  const contentWidth = Math.max(1, view.clientWidth - padLeft - padRight);
+  const gridWidth = 1212 - 204 * t;
+  const scale = contentWidth / gridWidth;
+  const weatherWidth = 396 - 96 * t;
+  const gap = 28 - 10 * t;
+  layout.style.setProperty('zoom', String(scale), 'important');
+  layout.style.setProperty('--dash-title-front', `${13.5 - 2 * t}px`, 'important');
+  layout.style.setProperty('--dash-title-back', `${12 - 2 * t}px`, 'important');
+  layout.style.setProperty('width', `${gridWidth}px`, 'important');
+  layout.style.setProperty('max-width', 'none', 'important');
+  layout.style.setProperty('grid-template-columns', `minmax(0, 1fr) ${weatherWidth}px`, 'important');
+  layout.style.setProperty('gap', `${gap}px`, 'important');
+
+  const vedette = layout.querySelector('.dash-vedette');
+  if (vedette) {
+    vedette.style.setProperty('height', '610px', 'important');
+    vedette.style.setProperty('min-height', '610px', 'important');
+  }
+  const activite = layout.querySelector('.dash-bloc-act');
+  if (activite) {
+    const padding = 11 + 2 * t;
+    activite.style.setProperty('padding-top', `${padding}px`, 'important');
+    activite.style.setProperty('padding-bottom', `${padding}px`, 'important');
+  }
+}
 function dashAjuste() {
+  dashAjusteCompacte();
   const deck = document.querySelector('.dash-deck');
   if (!deck) return;
   const cartes = deck.querySelectorAll('.dash-dom');
   const n = cartes.length;
   if (!n) return;
-  const CW = Number(deck.dataset.cw) || 104;
+  const CW = Number(deck.dataset.cw) || 206;
   const dispo = deck.clientWidth || 800;
-  let pas = n > 1 ? Math.min(Math.round(CW * 0.79), Math.floor((dispo - CW) / (n - 1))) : CW;
-  pas = Math.max(Math.round(CW * 0.52), pas);
+  const maxDeg = n > 1 ? Math.min(3, (n - 1) * .32) * Math.PI / 180 : 0;
+  const surplomb = n > 1 ? Math.max(0, CW * Math.cos(maxDeg) + 280 * Math.sin(maxDeg) - CW) : 0;
+  const ajuste = n > 1 ? (dispo - CW - surplomb) / (n - 1) : CW;
+  const pas = n > 1 ? Math.max(52, Math.min(65, ajuste)) : CW;
   deck.style.setProperty('--cw', CW + 'px');
+  deck.style.setProperty('--pas', pas + 'px');
   deck.style.setProperty('--ov', Math.max(0, CW - pas) + 'px');
+  cartes.forEach(c => c.style.setProperty('--pas', pas + 'px'));
 }
+let dashResizeTimer = 0;
+if (typeof window !== 'undefined') window.addEventListener('resize', () => {
+  clearTimeout(dashResizeTimer);
+  dashResizeTimer = setTimeout(() => { try { dashAjuste(); } catch (e) {} }, 90);
+}, { passive: true });
 function setActFiltre(v) {
   if (typeof ui !== 'undefined') ui.actFiltre = v;
   paintView(state.route, { skeleton: false });
