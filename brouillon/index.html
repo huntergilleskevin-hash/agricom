@@ -8531,6 +8531,18 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
 .hdr-simple .dash-sw{color:#eef4f0}
 .hdr-simple .dash-sw.on{color:#050a07}
 
+/* --- v3.2.11 : bascule segmentée — base complète (perdue lors du nettoyage) --- */
+.dash-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);flex:0 0 auto}
+.dash-sw{height:26px;padding:0 12px;border:0;border-radius:999px;background:transparent;
+  color:#b9c6be;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background .2s ease,color .2s ease}
+.dash-sw.on{background:#74e82a!important;color:#050a07!important}
+.dash-sw:hover:not(.on){color:#eaf6ef}
+
+/* --- v3.2.11 : bloc du deck (conteneur de la section domaines) --- */
+.dash-bloc{min-width:0}
+
 </style>
 </head>
 <body>
