@@ -8586,6 +8586,15 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
   .dash-td-e{margin-top:1px}
 }
 
+/* --- v3.2.10 : la bascule Simplifié / Complet est accessible DANS LES DEUX MODES --- */
+.hdr-mode{display:flex;align-items:center;margin:0 0 0 14px;flex:0 0 auto}
+/* mode Complet : la bascule se place à droite du titre, jamais sur les boutons */
+.topbar.hdr:not(.hdr-simple) .hdr-id{flex-wrap:wrap;row-gap:8px}
+@media (max-width:767px){
+  .topbar.hdr:not(.hdr-simple) .hdr-id{display:block}
+  .topbar.hdr:not(.hdr-simple) .hdr-mode{margin:10px 0 0}
+}
+
 </style>
 </head>
 <body>
@@ -19209,7 +19218,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.9 · Tableau de bord Simplifié fidèle à la référence · Complet intact';
+const BUILD = 'v3.2.10 · Simplifié fidèle à la référence · bascule accessible dans les 2 modes';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -25384,6 +25393,7 @@ function paintTopbar(route) {
             return `<h1><span class="hello-inline">${nomme ? esc(hey) + ' ' : ''}</span>${esc(nomme ? pre : titre)}</h1>`;
           })()}
         </div>
+        <div class="hdr-mode">${dashBascule()}</div>
       </div>
       <span class="loc-pill loc-clim" onclick="openClimat()" role="button" tabindex="0" aria-label="Changer de lieu">${ic('pin')}<span>${esc(LOC())}</span></span>`;
     return;
