@@ -8254,201 +8254,337 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
 }
 
 /* ============================================================
-   v3.2.8 — TABLEAU DE BORD : MODE SIMPLIFIÉ
-   Le mode Complet conserve ses styles d'origine : tout ce bloc
-   ne s'applique qu'aux éléments .dash-* du mode Simplifié.
+   v3.2.9 — TABLEAU DE BORD : MODE « SIMPLIFIÉ »
+   Reproduction du visuel de référence : tout ce bloc ne concerne
+   que les éléments .dash-* du mode Simplifié. Le mode Complet
+   garde ses styles d'origine, inchangés.
    ============================================================ */
-/* --- bascule [ Simplifié | Complet ] --- */
+
+/* --- en-tête noir + bascule [ Simplifié | Complet ] --- */
+.hdr-simple{background:#0a0f0c!important;border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr-simple .hdr-mesh,.hdr-simple canvas{display:none!important}
+.hdr-simple .hdr-row{display:flex;align-items:center;gap:16px;width:100%}
+.hdr-simple .hdr-brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;
+  letter-spacing:.02em;font-size:15px;flex:0 0 auto}
+.hdr-simple .hdr-brand svg{width:20px;height:20px;color:#74e82a}
+.hdr-simple .hdr-droite{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+.hdr-simple .searchbox{height:34px;max-width:222px;border-radius:999px}
+.hdr-simple .hdr-add{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;
+  border:0;border-radius:999px;background:#74e82a;color:#050a07;font:inherit;font-size:12px;
+  font-weight:800;cursor:pointer;white-space:nowrap}
+.hdr-simple .hdr-add:hover{filter:brightness(1.06)}
+.hdr-simple .hdr-add svg{width:14px;height:14px}
+.hdr-simple .glass-circle{width:34px;height:34px;flex:0 0 34px}
+.hdr-simple .hdr-prof{width:34px;height:34px;border-radius:50%;overflow:hidden;padding:0;
+  border:1px solid rgba(255,255,255,.18);cursor:pointer;flex:0 0 34px}
+.hdr-simple .hdr-prof img{width:100%;height:100%;object-fit:cover;display:block}
+.hdr-simple .hdr-nom{display:flex;align-items:center;gap:6px;color:#eaf6ee;font-size:12px;
+  font-weight:700;white-space:nowrap}
+.hdr-simple .hdr-nom i{width:7px;height:7px;border-radius:50%;background:#74e82a;display:block}
+
 .dash-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.dash-sw{height:30px;padding:0 13px;border:0;border-radius:999px;background:transparent;
-  color:#b9c6be;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);flex:0 0 auto}
+.dash-sw{height:26px;padding:0 12px;border:0;border-radius:999px;background:transparent;
+  color:#b9c6be;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
   transition:background .2s ease,color .2s ease}
 .dash-sw.on{background:#74e82a;color:#050a07}
 .dash-sw:hover:not(.on){color:#eaf6ee}
-/* le calendrier n'apparaît dans l'en-tête simplifié que sur ordinateur */
-@media (max-width:767px){ .glass-circle.hdr-cal.simple-only{display:none!important} }
 
-/* --- conteneur --- */
-.dash-simple{display:flex;flex-direction:column;gap:16px;min-width:0}
-.dash-bloc,.dash-activite,.dash-vedette{min-width:0}
+/* --- grille générale : colonne gauche + vedette pleine hauteur --- */
+.dash-simple{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:18px;
+  align-items:stretch;min-width:0}
+@media (max-width:1279px){ .dash-simple{grid-template-columns:minmax(0,1fr) 300px} }
+.dash-col{display:flex;flex-direction:column;gap:20px;min-width:0}
 .dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.dash-head h2{margin:0;font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
-.dash-head h2 span{font-size:11px;font-weight:700;color:#74e82a;background:rgba(116,232,42,.14);
-  border:1px solid rgba(116,232,42,.28);border-radius:999px;padding:1px 8px}
+.dash-head h2{margin:0;font-size:14.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.dash-head .link{background:transparent;border:0;border-radius:999px;padding:0 2px;height:auto;
+  color:#8ea495;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.dash-head .link:hover{color:#74e82a}
 .dash-vide{display:flex;align-items:center;gap:10px;padding:18px 14px;border-radius:16px;
-  background:#111513;border:1px dashed rgba(255,255,255,.12);color:#8b9991;font-size:12.5px}
+  background:#0d120f;border:1px dashed rgba(255,255,255,.12);color:#8b9991;font-size:12.5px}
 
-/* --- DECK INCLINÉ DES DOMAINES --- */
-.dash-deck{display:flex;align-items:flex-start;justify-content:center;
-  gap:clamp(4px,1.1vw,14px);padding:14px 2px 6px;min-width:0;
+/* --- DECK EN ÉVENTAIL --- */
+.dash-deck{display:flex;align-items:flex-start;justify-content:flex-start;
+  gap:clamp(2px,.5vw,7px);padding:10px 0 8px;min-width:0;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
 .dash-deck::-webkit-scrollbar{display:none}
 .dash-dom{
-  position:relative;flex:1 1 0;min-width:0;max-width:190px;aspect-ratio:3/4.6;
-  border-radius:24px;overflow:hidden;background:#111513;border:1px solid rgba(255,255,255,.10);
-  transform:rotate(var(--deg,0deg)) translateY(calc(var(--ty,0px)));
-  transform-origin:50% 100%;z-index:var(--zi,1);
-  transition:transform .38s cubic-bezier(.22,1,.28,1), border-color .3s ease, box-shadow .3s ease;
-  scroll-snap-align:center;cursor:pointer;
+  position:relative;flex:1 1 0;min-width:0;max-width:172px;aspect-ratio:92/140;
+  border-radius:18px;overflow:hidden;background:#0d120f;border:1px solid rgba(255,255,255,.08);
+  transform:rotate(var(--deg,0deg)) translateY(var(--lift,0px));
+  transform-origin:50% 100%;z-index:var(--zi,1);cursor:pointer;
+  transition:transform .38s cubic-bezier(.22,1,.28,1),border-color .3s ease,box-shadow .3s ease;
+  scroll-snap-align:center;
 }
 .dash-dom-img,.dash-dom-img img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dash-dom-img img{object-fit:cover}
+.dash-dom-img img{object-fit:cover;object-position:50% 50%}
 .dash-dom-voile{position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(5,10,7,.66) 0%,rgba(5,10,7,.10) 42%,rgba(5,10,7,.86) 100%)}
-/* encoche concave centrée en haut */
+  background:linear-gradient(180deg,rgba(5,10,7,.70) 0%,rgba(5,10,7,.06) 34%,rgba(5,10,7,.10) 62%,rgba(5,10,7,.72) 100%)}
+/* encoche concave : découpe sombre à cheval sur le bord supérieur */
 .dash-dom-encoche{position:absolute;top:-1px;left:50%;transform:translateX(-50%);
-  width:58%;height:16px;background:#050a07;border-radius:0 0 999px 999px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.05) inset}
-.dash-dom-tete{position:absolute;top:20px;left:10px;right:10px;display:flex;align-items:center;gap:6px;min-width:0}
-.dash-dom-ic{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;
-  background:rgba(5,10,7,.55);border:1px solid rgba(255,255,255,.18);color:#bff59a}
-.dash-dom-nom{font-size:12px;font-weight:800;color:#fff;line-height:1.1;
-  letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.75);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.dash-dom-bulles{position:absolute;top:52px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
-.dash-bulle{display:inline-block;max-width:100%;padding:3px 7px;border-radius:999px;
-  background:rgba(5,10,7,.55);border:1px solid rgba(255,255,255,.14);color:#dfeae2;
-  font-size:9.5px;font-weight:700;line-height:1.25;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.dash-dom-pied{position:absolute;left:7px;right:7px;bottom:7px;display:flex;align-items:center;gap:4px;min-width:0}
-.dash-pil{flex:0 1 auto;min-width:0;padding:5px 8px;border-radius:999px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);color:#fff;
+  width:44%;height:11px;background:#050a07;border-radius:0 0 999px 999px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset}
+.dash-dom-tete{position:absolute;top:13px;left:9px;right:8px;display:flex;align-items:center;gap:6px;min-width:0}
+.dash-dom-ic{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;
+  background:rgba(5,10,7,.42);border:1px solid rgba(255,255,255,.20);color:#dff6cd}
+.dash-dom-ic svg{width:12px;height:12px}
+.dash-dom-nom{font-size:12px;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em;
+  text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:normal;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 3 bulles translucides sous le nom */
+.dash-dom-bulles{position:absolute;top:41px;left:8px;right:6px;display:flex;flex-wrap:nowrap;
+  gap:4px;overflow:hidden}
+.dash-bulle{flex:0 1 auto;min-width:0;padding:2px 7px;border-radius:999px;
+  background:rgba(9,14,11,.44);border:1px solid rgba(255,255,255,.16);color:#eaf6ee;
+  font-size:9px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* pilules verre dépoli + bouton rond blanc, en bas */
+.dash-dom-pied{position:absolute;left:7px;right:7px;bottom:8px;display:flex;align-items:center;gap:5px;min-width:0}
+.dash-pil{flex:0 1 auto;min-width:0;padding:5px 9px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.20);color:#fff;
   font-size:9.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  backdrop-filter:blur(9px) saturate(1.25);-webkit-backdrop-filter:blur(9px) saturate(1.25)}
-.dash-rond{margin-left:auto;display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;
+  backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.dash-rond{margin-left:auto;display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;
   border:0;border-radius:50%;background:#fff;color:#050a07;cursor:pointer;
-  transition:transform .2s ease,background .2s ease}
+  box-shadow:0 4px 14px -6px rgba(0,0,0,.7);transition:transform .2s ease,background .2s ease}
 .dash-rond svg{width:14px;height:14px}
-.dash-rond:hover{transform:scale(1.07);background:#74e82a}
-/* carte au premier plan : redressée, bordure lime, devant les autres */
-.dash-dom.on{transform:rotate(0deg) translateY(-6px);border-color:#74e82a;z-index:50;
-  box-shadow:0 22px 44px -22px rgba(0,0,0,.9),0 0 0 1px rgba(116,232,42,.55)}
+.dash-rond:hover{transform:scale(1.08);background:#74e82a}
+/* premier plan : carte redressée, bordure lime, devant toutes les autres */
+.dash-dom.on{transform:rotate(0deg) translateY(-8px);border-color:#74e82a;z-index:99;
+  box-shadow:0 26px 50px -24px rgba(0,0,0,.95),0 0 0 1px rgba(116,232,42,.6)}
+.dash-dom.on .dash-dom-voile{background:linear-gradient(180deg,rgba(5,10,7,.66) 0%,rgba(5,10,7,.04) 38%,rgba(5,10,7,.10) 66%,rgba(5,10,7,.70) 100%)}
 .dash-dom:focus-visible{outline:2px solid #74e82a;outline-offset:2px}
+/* beaucoup de domaines : cartes plus étroites, textes adaptés (jamais tronqués) */
+.dash-deck[data-n="8"] .dash-dom,.dash-deck[data-n="9"] .dash-dom,.dash-deck[data-n="10"] .dash-dom{max-width:150px}
+.dash-deck[data-n="9"] .dash-dom-bulles,.dash-deck[data-n="10"] .dash-dom-bulles{display:none}
+.dash-deck[data-n="9"] .dash-dom-nom,.dash-deck[data-n="10"] .dash-dom-nom{font-size:11px}
+.dash-deck[data-n="9"] .dash-pil,.dash-deck[data-n="10"] .dash-pil{font-size:8.5px;padding:4px 7px}
+.dash-deck[data-n="9"] .dash-pil:last-of-type,.dash-deck[data-n="10"] .dash-pil:last-of-type{display:none}
 
-/* --- bas de page : activité + vedette --- */
-.dash-bas{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
-@media (min-width:1024px){ .dash-bas{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)} }
-.dash-activite{background:#111513;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px;min-width:0}
-.dash-onglets{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
-.dash-ong{height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.05);color:#c4d0c8;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
-.dash-ong.on{background:#74e82a;border-color:#74e82a;color:#050a07}
-.dash-table{display:flex;flex-direction:column;gap:7px;min-width:0}
-.dash-tr{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;align-items:center;gap:9px;
-  padding:9px 11px;border-radius:14px;background:#151b17;border:1px solid rgba(255,255,255,.07);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:0}
-.dash-td-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
-  background:rgba(116,232,42,.14);color:#74e82a;flex:0 0 26px}
-.dash-td-t{display:flex;flex-direction:column;min-width:0}
-.dash-td-t strong{font-size:12px;color:#eaf6ee;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dash-td-t small{font-size:10.5px;color:#8b9991;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dash-td-d{font-size:10.5px;color:#8b9991;white-space:nowrap}
-.dash-td-e{font-size:10.5px;font-weight:700;color:#bff59a;white-space:nowrap;
-  background:rgba(116,232,42,.10);border:1px solid rgba(116,232,42,.22);border-radius:999px;padding:2px 8px}
+/* --- ACTIVITÉ RÉCENTE --- */
+.dash-activite{min-width:0}
+.dash-bloc-act{background:#0d120f;border:1px solid rgba(255,255,255,.07);border-radius:18px;
+  padding:14px;min-width:0}
+.dash-onglets{display:inline-flex;gap:4px;margin:0 0 12px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.dash-ong{height:26px;padding:0 13px;border-radius:999px;border:0;background:transparent;
+  color:#c4d0c8;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.dash-ong.on{background:#74e82a;color:#050a07}
+.dash-table{display:flex;flex-direction:column;min-width:0}
+.dash-tr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;
+  align-items:center;gap:12px;padding:11px 4px;min-width:0;
+  border-top:1px solid rgba(255,255,255,.055)}
+.dash-tr:first-child{border-top:0}
+.dash-td-t strong{display:block;font-size:12px;color:#f2f8f4;font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-td-d{font-size:11px;color:#98a79e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-td-q{font-size:11px;color:#7f8d85;white-space:nowrap}
+.dash-td-e{font-size:10px;font-weight:800;white-space:nowrap;padding:3px 10px;border-radius:999px;
+  border:1px solid transparent}
+.dash-td-e.ok{color:#9bf46a;background:rgba(116,232,42,.10);border-color:rgba(116,232,42,.26)}
+.dash-td-e.encours{color:#ffcf6b;background:rgba(255,196,64,.10);border-color:rgba(255,196,64,.26)}
+.dash-td-e.attente{color:#cfdcd4;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
 
-/* --- carte vedette --- */
-.dash-vedette{position:relative;border-radius:28px;overflow:hidden;min-height:340px;
-  display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;
-  border:1px solid rgba(255,255,255,.10)}
+/* --- CARTE VEDETTE (colonne de droite, pleine hauteur) --- */
+.dash-vedette{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:520px;border:1px solid rgba(255,255,255,.08)}
 .dash-vd-img,.dash-vd-img img{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
 .dash-vd-img img{object-fit:cover}
 .dash-vd-voile{position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(5,10,7,.30) 0%,rgba(5,10,7,.12) 38%,rgba(5,10,7,.90) 100%)}
+  background:linear-gradient(180deg,rgba(5,10,7,.52) 0%,rgba(5,10,7,.10) 34%,rgba(5,10,7,.06) 58%,rgba(5,10,7,.62) 100%)}
 .dash-vd-encoche{position:absolute;top:-1px;left:50%;transform:translateX(-50%);
-  width:46%;height:18px;background:#050a07;border-radius:0 0 999px 999px;z-index:1}
-.dash-vd-tete{position:relative;display:flex;align-items:flex-end;gap:12px;padding:26px 16px 0}
-.dash-vd-temp{font-size:44px;font-weight:800;color:#fff;line-height:.95;letter-spacing:-.03em;
-  text-shadow:0 2px 18px rgba(0,0,0,.55)}
-.dash-vd-ciel{display:flex;flex-direction:column;padding-bottom:4px;min-width:0}
-.dash-vd-ciel strong{font-size:12.5px;color:#fff;font-weight:700}
-.dash-vd-ciel small{font-size:11px;color:#cfdcd4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dash-vd-actions{position:absolute;top:22px;right:14px;display:flex;gap:7px;z-index:2}
-.dash-vd-rond{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;cursor:pointer;
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);color:#fff;
+  width:38%;height:13px;background:#050a07;border-radius:0 0 999px 999px;z-index:1}
+.dash-vd-haut{position:relative;padding:20px 16px 0}
+.dash-vd-ville{margin:0;font-size:24px;line-height:1.1;font-weight:800;color:#fff;
+  letter-spacing:-.02em;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.dash-vd-meteo{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12.5px;
+  font-weight:700;color:#eef6f0;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.dash-vd-meteo svg{width:15px;height:15px;color:#eaf6ee}
+.dash-vd-date{margin:4px 0 0;font-size:11px;color:#cfdcd4;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.dash-vd-actions{position:absolute;top:18px;right:14px;display:flex;flex-direction:column;gap:8px}
+.dash-vd-rond{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;cursor:pointer;
+  background:rgba(9,14,11,.42);border:1px solid rgba(255,255,255,.24);color:#fff;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s ease}
+.dash-vd-rond svg{width:15px;height:15px}
 .dash-vd-rond:hover{background:rgba(116,232,42,.85);color:#050a07;border-color:#74e82a}
-.dash-vd-panneau{margin:12px;padding:12px;border-radius:20px;display:flex;flex-direction:column;gap:7px;
-  background:rgba(9,14,11,.62);border:1px solid rgba(255,255,255,.14);
-  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
-.dash-vd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#c4d0c8}
-.dash-vd-row strong{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
-.dash-vd-cta{margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;
-  height:34px;border:0;border-radius:999px;background:#74e82a;color:#050a07;
-  font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
-.dash-vd-cta:hover{filter:brightness(1.06)}
+/* panneau verre dépoli du bas */
+.dash-vd-panneau{margin:12px;padding:13px;border-radius:20px;
+  background:rgba(9,14,11,.52);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+.dash-vd-panneau h3{margin:0 0 9px;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.dash-jauge{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px}
+.dash-jauge-ic{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;
+  border-radius:50%;background:rgba(116,232,42,.18);color:#9bf46a}
+.dash-jauge-ic svg{width:12px;height:12px}
+.dash-jauge-barres{display:flex;flex-direction:column;gap:5px;flex:1 1 auto;min-width:0;padding-top:3px}
+.dash-jb{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.dash-jb b{display:block;height:100%;border-radius:999px;background:#74e82a;
+  transition:width .5s cubic-bezier(.22,1,.28,1)}
+.dash-jb.pale b{background:#4f9c2c}
+.dash-jb.seule{margin-top:6px}
+.dash-vd-ligne{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.dash-pil2{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.20);color:#fff;font-size:10.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.dash-vd-cta{margin-left:auto;display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;
+  border:0;border-radius:50%;background:#fff;color:#2f8f1e;cursor:pointer;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.8);transition:transform .2s ease,background .2s ease}
+.dash-vd-cta svg{width:16px;height:16px}
+.dash-vd-cta:hover{transform:scale(1.06);background:#74e82a;color:#050a07}
+.dash-vd-obj{margin:0;font-size:11px;color:#dfeae2;display:flex;justify-content:space-between;
+  gap:8px;font-weight:700}
+.dash-vd-obj span{color:#a9b8af;font-weight:600}
 
-/* --- mobile : carrousel tactile, aucune rotation, rien ne déborde --- */
+/* --- tablette : la vedette passe sous la colonne --- */
+@media (max-width:1023px){
+  .dash-simple{grid-template-columns:minmax(0,1fr)}
+  .dash-vedette{min-height:430px}
+}
+
+/* --- mobile < 768 px : carrousel tactile, rien ne déborde, pb-28 navbar --- */
 @media (max-width:767px){
-  .dash-simple{padding-bottom:112px}        /* pb-28 : la navbar flottante */
-  .dash-deck{justify-content:flex-start;gap:10px;padding:6px 2px 10px}
-  .dash-dom{transform:none;flex:0 0 150px;max-width:150px;aspect-ratio:3/4.6}
+  .dash-simple{gap:16px;padding-bottom:112px}
+  .dash-head h2{font-size:14px}
+  .dash-deck{justify-content:flex-start;gap:8px;padding:8px 0 10px;
+    scroll-padding-left:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .dash-dom{flex:0 0 128px;max-width:128px;border-radius:16px;transform:none;aspect-ratio:92/138}
   .dash-dom.on{transform:translateY(-4px)}
-  .dash-bas{gap:12px}
-  .dash-vedette{min-height:320px}
-  .dash-tr{grid-template-columns:26px minmax(0,1fr) auto}
-  .dash-td-d{display:none}
+  .dash-dom-bulles{display:none}
+  .dash-deck[data-n] .dash-dom-bulles{display:none}
+  .dash-pil{font-size:8.5px;padding:4px 7px}
+  .dash-deck[data-n="9"] .dash-dom,.dash-deck[data-n="10"] .dash-dom{max-width:128px}
+  .dash-deck[data-n="9"] .dash-pil:last-of-type,.dash-deck[data-n="10"] .dash-pil:last-of-type{display:none}
+  .dash-tr{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 2px}
+  .dash-td-d,.dash-td-q{display:none}
+  .dash-bloc-act{padding:12px}
+  .dash-vedette{min-height:400px}
+  .dash-vd-ville{font-size:21px}
+  .hdr-simple .hdr-brand{font-size:13px}
+  .hdr-simple .searchbox{display:none}
+  .hdr-simple .hdr-nom{display:none}
+  .hdr-simple .hdr-droite{gap:7px}
+  .hdr-simple .hdr-add{padding:0 11px}
 }
 
-/* --- v3.2.8 : ajustements après revue visuelle --- */
-.hdr-id{gap:12px}
-.dash-switch{margin-left:2px}
-.dash-head .link{background:transparent;border:1px solid rgba(255,255,255,.14);
-  border-radius:999px;height:30px;padding:0 12px;color:#cfdcd4;font-weight:700;
-  display:inline-flex;align-items:center;gap:5px}
-.dash-head .link:hover{background:rgba(116,232,42,.12);border-color:rgba(116,232,42,.35);color:#eaf6ee}
-@media (max-width:767px){
-  .hdr-id{flex-wrap:wrap;gap:8px}
-  .dash-switch{margin-left:0}
+/* --- v3.2.9 : en-tête du mode Simplifié, bord à bord et collant à la référence --- */
+@media (min-width:768px){
+  .wrap.hdr-full{max-width:none;padding:0}
+  .wrap.hdr-full > .topbar.hdr.hdr-simple{margin:0;border-radius:0;
+    padding:14px max(26px,calc((100% - 96px - 1240px)/2 + 26px)) 14px max(26px,calc(26px + max(0px,(100% - 96px - 1240px)/2)));
+    background:#0a0f0c;border-bottom:1px solid rgba(255,255,255,.06)}
+  .wrap.hdr-full > .topbar.hdr.hdr-simple .top-actions,
+  .wrap.hdr-full > .topbar.hdr.hdr-simple .hdr-id,
+  .wrap.hdr-full > .topbar.hdr.hdr-simple .loc-pill{animation:none}
+  .topbar.hdr.hdr-simple{display:block;padding:0}
+  .wrap.hdr-full > .topbar.hdr.hdr-simple{padding:13px 26px}
+  .hdr-simple .hdr-row{display:flex;align-items:center;gap:16px;width:100%;min-width:0}
 }
+.hdr-simple .hdr-droite .searchbox{max-width:230px}
 
-/* --- v3.2.8 : éventail superposé (noms longs toujours lisibles) + bulles sur une ligne --- */
-.dash-dom{margin-left:var(--ov,0px);max-width:210px}
-.dash-dom:first-child{margin-left:0}
-/* les 3 bulles restent sur UNE ligne, chacune rognée proprement */
-.dash-dom-bulles{flex-wrap:nowrap;overflow:hidden}
-.dash-bulle{flex:0 1 auto;min-width:0}
-/* beaucoup de domaines : cartes plus étroites mais noms entiers (jamais d'ellipse sur le nom) */
-.dash-deck[data-n="7"] .dash-dom,.dash-deck[data-n="8"] .dash-dom,
-.dash-deck[data-n="9"] .dash-dom,.dash-deck[data-n="10"] .dash-dom{max-width:170px}
-.dash-deck[data-n="7"] .dash-dom-nom,.dash-deck[data-n="8"] .dash-dom-nom,
-.dash-deck[data-n="9"] .dash-dom-nom,.dash-deck[data-n="10"] .dash-dom-nom{font-size:10.5px}
-.dash-deck[data-n="7"] .dash-bulle,.dash-deck[data-n="8"] .dash-bulle,
-.dash-deck[data-n="9"] .dash-bulle,.dash-deck[data-n="10"] .dash-bulle{font-size:8.5px;padding:2px 5px}
-.dash-deck[data-n="7"] .dash-pil,.dash-deck[data-n="8"] .dash-pil,
-.dash-deck[data-n="9"] .dash-pil,.dash-deck[data-n="10"] .dash-pil{font-size:8.5px;padding:4px 6px}
-.dash-deck[data-n="9"] .dash-dom,.dash-deck[data-n="10"] .dash-dom{max-width:150px}
-.dash-deck[data-n="9"] .dash-rond,.dash-deck[data-n="10"] .dash-rond{width:24px;height:24px;flex-basis:24px}
-@media (max-width:767px){
-  /* mobile : carrousel tactile, chevauchement supprimé */
-  .dash-dom{margin-left:0!important;max-width:150px}
-  .dash-dom-bulles{flex-wrap:wrap}
-}
+/* --- v3.2.9 : deck fidèle à la référence (bulles/pilules sur la carte de tête) --- */
+.dash-dom-nom{white-space:nowrap;overflow:hidden;text-overflow:clip;display:block;
+  -webkit-line-clamp:none;line-height:1.15}
+/* comme sur la référence : la 1re carte montre ses bulles et ses pilules,
+   les suivantes gardent le bouton rond (leurs bulles reviennent au premier plan) */
+.dash-dom:not(.front):not(.on) .dash-dom-bulles{display:none}
+.dash-dom:not(.front):not(.on) .dash-dom-pied .dash-pil{display:none}
+.dash-dom:not(.front):not(.on) .dash-dom-pied{justify-content:flex-end}
+.dash-dom:not(.front):not(.on) .dash-rond{margin-left:0}
+.dash-dom.front .dash-dom-tete,.dash-dom.on .dash-dom-tete{right:6px}
+.dash-deck[data-n="6"] .dash-dom-nom,.dash-deck[data-n="7"] .dash-dom-nom{font-size:10.5px}
+.dash-deck[data-n="8"] .dash-dom-nom,.dash-deck[data-n="9"] .dash-dom-nom,.dash-deck[data-n="10"] .dash-dom-nom{font-size:9.5px}
+.dash-deck[data-n="8"] .dash-dom,.dash-deck[data-n="9"] .dash-dom,.dash-deck[data-n="10"] .dash-dom{max-width:120px}
+.dash-deck[data-n="8"] .dash-rond,.dash-deck[data-n="9"] .dash-rond,.dash-deck[data-n="10"] .dash-rond{width:26px;height:26px;flex-basis:26px}
+.dash-deck[data-n="8"] .dash-dom-ic,.dash-deck[data-n="9"] .dash-dom-ic,.dash-deck[data-n="10"] .dash-dom-ic{display:none}
+.dash-deck[data-n="8"] .dash-dom-tete,.dash-deck[data-n="9"] .dash-dom-tete{left:7px;top:12px}
+.dash-tr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.85fr) auto}
 
-/* --- v3.2.8 : les noms longs ne sont JAMAIS coupés (retour à la ligne sur 2 lignes) --- */
-.dash-dom-nom{white-space:normal;overflow:visible;text-overflow:clip;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
-  overflow-wrap:anywhere;line-height:1.06;hyphens:auto}
-.dash-deck[data-n="7"] .dash-dom-nom,.dash-deck[data-n="8"] .dash-dom-nom,
-.dash-deck[data-n="9"] .dash-dom-nom,.dash-deck[data-n="10"] .dash-dom-nom{font-size:10px;-webkit-line-clamp:3}
-.dash-deck[data-n="9"] .dash-dom,.dash-deck[data-n="10"] .dash-dom{max-width:120px}
-.dash-deck[data-n="7"] .dash-dom-tete,.dash-deck[data-n="8"] .dash-dom-tete,
-.dash-deck[data-n="9"] .dash-dom-tete,.dash-deck[data-n="10"] .dash-dom-tete{top:18px;left:8px;right:6px;gap:4px}
-.dash-deck[data-n="7"] .dash-dom-ic,.dash-deck[data-n="8"] .dash-dom-ic,
-.dash-deck[data-n="9"] .dash-dom-ic,.dash-deck[data-n="10"] .dash-dom-ic{width:18px;height:18px;flex-basis:18px}
+/* --- v3.2.9 : bulles visibles sur la carte de tête même quand les cartes sont étroites --- */
 .dash-deck[data-n="9"] .dash-dom-bulles,.dash-deck[data-n="10"] .dash-dom-bulles{display:none}
-.dash-deck[data-n="9"] .dash-pil:last-of-type,.dash-deck[data-n="10"] .dash-pil:last-of-type{display:none}
+.dash-deck[data-n="9"] .dash-dom.front .dash-dom-bulles,
+.dash-deck[data-n="10"] .dash-dom.front .dash-dom-bulles,
+.dash-deck[data-n="9"] .dash-dom.on .dash-dom-bulles,
+.dash-deck[data-n="10"] .dash-dom.on .dash-dom-bulles{display:flex;gap:3px;top:38px;left:7px;right:5px}
+.dash-deck[data-n="9"] .dash-bulle,.dash-deck[data-n="10"] .dash-bulle{font-size:7.5px;padding:2px 5px}
+/* une seule pilule quand la carte est très étroite (sinon le texte serait rogné) */
+.dash-deck[data-n="8"] .dash-dom .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="9"] .dash-dom .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="10"] .dash-dom .dash-dom-pied .dash-pil:nth-of-type(2){display:none}
+.dash-deck[data-n="8"] .dash-pil,.dash-deck[data-n="9"] .dash-pil,.dash-deck[data-n="10"] .dash-pil{font-size:8px;padding:4px 7px}
+.dash-deck[data-n="8"] .dash-dom.front .dash-dom-nom,
+.dash-deck[data-n="8"] .dash-dom.on .dash-dom-nom{font-size:10.5px}
+.dash-deck[data-n="9"] .dash-dom.front .dash-dom-nom,
+.dash-deck[data-n="10"] .dash-dom.front .dash-dom-nom,
+.dash-deck[data-n="9"] .dash-dom.on .dash-dom-nom,
+.dash-deck[data-n="10"] .dash-dom.on .dash-dom-nom{font-size:10px}
 
-/* --- v3.2.8 : le contenu du deck ne déborde jamais de son propre cadre --- */
-.dash-deck{overflow-x:auto;overflow-y:visible;align-items:flex-start;
-  padding-top:12px;padding-bottom:12px}
+/* --- v3.2.9 : la carte de tête est plus large (comme la référence), les autres en lames --- */
+.dash-deck[data-n="8"] .dash-dom.front,.dash-deck[data-n="9"] .dash-dom.front,
+.dash-deck[data-n="10"] .dash-dom.front,
+.dash-deck[data-n="8"] .dash-dom.on,.dash-deck[data-n="9"] .dash-dom.on,
+.dash-deck[data-n="10"] .dash-dom.on{flex:2.1 1 0;max-width:172px}
+.dash-deck[data-n="8"] .dash-dom.front .dash-dom-nom,
+.dash-deck[data-n="9"] .dash-dom.front .dash-dom-nom,
+.dash-deck[data-n="10"] .dash-dom.front .dash-dom-nom,
+.dash-deck[data-n="8"] .dash-dom.on .dash-dom-nom,
+.dash-deck[data-n="9"] .dash-dom.on .dash-dom-nom,
+.dash-deck[data-n="10"] .dash-dom.on .dash-dom-nom{font-size:12px}
+.dash-deck[data-n="8"] .dash-dom.front .dash-dom-ic,
+.dash-deck[data-n="9"] .dash-dom.front .dash-dom-ic,
+.dash-deck[data-n="10"] .dash-dom.front .dash-dom-ic,
+.dash-deck[data-n="8"] .dash-dom.on .dash-dom-ic,
+.dash-deck[data-n="9"] .dash-dom.on .dash-dom-ic,
+.dash-deck[data-n="10"] .dash-dom.on .dash-dom-ic{display:grid}
+.dash-deck[data-n="8"] .dash-dom.front .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="9"] .dash-dom.front .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="10"] .dash-dom.front .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="8"] .dash-dom.on .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="9"] .dash-dom.on .dash-dom-pied .dash-pil:nth-of-type(2),
+.dash-deck[data-n="10"] .dash-dom.on .dash-dom-pied .dash-pil:nth-of-type(2){display:none}
+.dash-deck[data-n="8"] .dash-dom.front .dash-bulle,.dash-deck[data-n="9"] .dash-dom.front .dash-bulle,
+.dash-deck[data-n="10"] .dash-dom.front .dash-bulle{font-size:8px;padding:2px 6px}
+
+/* --- v3.2.9 : noms entiers dans les lames étroites (interlettrage serré) --- */
+.dash-deck[data-n="8"] .dash-dom:not(.front):not(.on) .dash-dom-nom,
+.dash-deck[data-n="9"] .dash-dom:not(.front):not(.on) .dash-dom-nom,
+.dash-deck[data-n="10"] .dash-dom:not(.front):not(.on) .dash-dom-nom{
+  font-size:9px;letter-spacing:-.035em;white-space:nowrap}
+.dash-deck[data-n="8"] .dash-dom-tete,.dash-deck[data-n="9"] .dash-dom-tete,
+.dash-deck[data-n="10"] .dash-dom-tete{left:6px;right:3px}
+.dash-deck[data-n="8"] .dash-dom.front,.dash-deck[data-n="9"] .dash-dom.front,
+.dash-deck[data-n="10"] .dash-dom.front,
+.dash-deck[data-n="8"] .dash-dom.on,.dash-deck[data-n="9"] .dash-dom.on,
+.dash-deck[data-n="10"] .dash-dom.on{flex:1.9 1 0}
+
+/* --- v3.2.9 : hauteur constante (comme la référence) : la largeur varie, pas la hauteur --- */
+.dash-dom{aspect-ratio:auto;height:150px}
+@media (max-width:767px){ .dash-dom{height:150px} }
+/* la carte de tête déplie ses chiffres sur deux lignes plutôt que de les rogner */
+.dash-deck[data-n="8"] .dash-dom.front .dash-dom-bulles,.dash-deck[data-n="9"] .dash-dom.front .dash-dom-bulles,
+.dash-deck[data-n="10"] .dash-dom.front .dash-dom-bulles,
+.dash-deck[data-n="8"] .dash-dom.on .dash-dom-bulles,.dash-deck[data-n="9"] .dash-dom.on .dash-dom-bulles,
+.dash-deck[data-n="10"] .dash-dom.on .dash-dom-bulles{flex-wrap:wrap;row-gap:3px;overflow:visible}
+.dash-deck[data-n="8"] .dash-dom.front .dash-bulle,.dash-deck[data-n="9"] .dash-dom.front .dash-bulle,
+.dash-deck[data-n="10"] .dash-dom.front .dash-bulle{font-size:8px;padding:2px 6px}
+
+/* --- v3.2.9 : en-tête Simplifié sur mobile — deux lignes, rien ne dépasse --- */
 @media (max-width:767px){
-  /* carrousel tactile : on voit nettement qu'il y a une suite */
-  .dash-deck{scroll-padding-left:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .hdr-simple .hdr-row{flex-wrap:wrap;gap:10px 12px}
+  .hdr-simple .hdr-brand{order:1;font-size:13px}
+  .hdr-simple .dash-switch{order:2;margin-left:auto}
+  .hdr-simple .hdr-droite{order:3;flex:1 1 100%;margin-left:0;justify-content:flex-end;gap:8px}
+  .hdr-simple .hdr-droite .searchbox{display:none}
+  .hdr-simple .hdr-nom{display:none}
+  .hdr-simple .hdr-prof{display:none}
+  .hdr-simple .hdr-add{height:32px;font-size:11.5px;padding:0 12px}
+  .hdr-simple .glass-circle{width:32px;height:32px;flex-basis:32px}
+  /* activité : deux lignes de titre plutôt qu'une ellipse */
+  .dash-td-t strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+  .dash-tr{align-items:start}
+  .dash-td-e{margin-top:1px}
 }
-
-/* --- v3.2.8 : la rotation de l'éventail ne crée jamais de défilement --- */
-.dash-deck{padding-left:14px;padding-right:14px}
 
 </style>
 </head>
@@ -19073,7 +19209,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.8 · Tableau de bord Simplifié (éventail des domaines) · Complet intact';
+const BUILD = 'v3.2.9 · Tableau de bord Simplifié fidèle à la référence · Complet intact';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -25189,9 +25325,34 @@ function paintTopbar(route) {
   const t = $('#topbar'); if (!t) return;
   /* Modèle B pour toutes les sections ; le tableau de bord garde son en-tête d'origine */
   t.classList.toggle('b', route !== 'accueil');
+  t.classList.toggle('hdr-simple', route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie());
   /* le bandeau du dashboard couvre toute la largeur de la zone de contenu */
   const wrapEl = t.parentElement;
   if (wrapEl && wrapEl.classList.contains('wrap')) wrapEl.classList.add('hdr-full');
+  if (route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie()) {
+    /* v3.2.9 — en-tête du mode SIMPLIFIÉ, calqué sur la référence :
+       logo + bascule à gauche ; recherche, « + Ajouter », cloche,
+       calendrier et profil à droite. Le mode Complet garde l'en-tête d'origine. */
+    t.classList.remove('b');
+    t.innerHTML = `
+      <div class="hdr-row">
+        <div class="hdr-brand">${ic('leaf')}<span>AGRICOM</span></div>
+        ${dashBascule()}
+        <div class="hdr-droite">
+          <div class="searchbox" role="search">
+            ${ic('search')}<input placeholder="${TX('search.ph')}" aria-label="${TX('common.search')}" onkeydown="if(event.key==='Enter'){openSearch(this.value)}">
+            <span class="s-glow" aria-hidden="true"></span>
+          </div>
+          <button class="hdr-add" onclick="openSheetTache()">${ic('plus')}<span>${TX('common.add')}</span></button>
+          <button class="glass-circle hdr-bell" onclick="openNotifs()" aria-label="${TX('hdr.notifs')}" data-bell>${ic('bell')}<span class="dot"${simUnread() ? '' : ' hidden'}></span></button>
+          <button class="glass-circle hdr-cal" onclick="openCalendrier()" aria-label="${TX('cal.title')}">${ic('calendar')}</button>
+          <button class="hdr-prof" onclick="go('profil')" aria-label="${TX('nav.profil')}"><img src="${state.photo || IMG[state.avatar]}" alt=""></button>
+          <span class="hdr-nom"><i></i>${esc(typeof prenomAffiche === 'function' ? prenomAffiche() : state.prenom)}</span>
+        </div>
+      </div>`;
+    return;
+  }
+  t.classList.toggle('hdr-simple', false);
   if (route === 'accueil') {
     t.innerHTML = `
       ${hdrMesh()}
@@ -25202,7 +25363,7 @@ function paintTopbar(route) {
           <span class="s-glow" aria-hidden="true"></span>
         </div>
         <button class="glass-circle m-search-btn" onclick="openSearch()" aria-label="${TX('common.search')}">${ic('search')}</button>
-        <button class="glass-circle hdr-cal dash-cal${(typeof dashSimplifie === 'function' && dashSimplifie()) ? ' simple-only' : ''}" onclick="openCalendrier()" aria-label="${TX('cal.title')}">${ic('calendar')}</button>
+        <button class="glass-circle hdr-cal" onclick="openCalendrier()" aria-label="${TX('cal.title')}">${ic('calendar')}</button>
         <button class="glass-circle hdr-bell" onclick="openNotifs()" aria-label="${TX('hdr.notifs')}" data-bell>${ic('bell')}<span class="dot"${simUnread() ? '' : ' hidden'}></span></button>
         <button class="icon-btn m-hide" onclick="go('profil')" aria-label="${TX('nav.profil')}" style="padding:0;overflow:hidden"><img src="${state.photo || IMG[state.avatar]}" alt="" style="width:100%;height:100%;object-fit:cover"></button>
       </div>
@@ -25223,7 +25384,6 @@ function paintTopbar(route) {
             return `<h1><span class="hello-inline">${nomme ? esc(hey) + ' ' : ''}</span>${esc(nomme ? pre : titre)}</h1>`;
           })()}
         </div>
-        ${(typeof dashSimplifie === 'function' && dashSimplifie()) ? dashBascule() : ''}
       </div>
       <span class="loc-pill loc-clim" onclick="openClimat()" role="button" tabindex="0" aria-label="Changer de lieu">${ic('pin')}<span>${esc(LOC())}</span></span>`;
     return;
@@ -35588,12 +35748,18 @@ function viewStk() {
 }
 
 /* ============================================================
-   v3.2.8 — TABLEAU DE BORD : MODE « SIMPLIFIÉ »
+   v3.2.9 — TABLEAU DE BORD : MODE « SIMPLIFIÉ »
    ------------------------------------------------------------
-   Le mode « Complet » reste STRICTEMENT celui d'avant : cette
-   fonction n'est appelée que si l'utilisateur a choisi « Simplifié ».
+   Reproduction STRICTE du visuel de référence fourni :
+     en-tête noir (logo, bascule, recherche, + Ajouter, cloche,
+     calendrier, profil) · colonne de gauche : deck en éventail
+     « Mes domaines actifs » + « Activité récente » · colonne de
+     droite pleine hauteur : carte vedette « Ville / météo /
+     Exploitation · Saison ».
+   Le mode « Complet » n'est pas touché : la vue d'origine est
+   servie telle quelle quand state.dashMode !== 'simple'.
    Aucune donnée n'est inventée : tout vient de l'état réel
-   (Firebase + Neon + météo réelle), sinon « — ».
+   (Firebase + Neon + météo réelle), sinon « — » / 0.
    ============================================================ */
 
 /* la préférence est mémorisée dans l'état (donc Firebase + localStorage) */
@@ -35606,7 +35772,7 @@ function setDashMode(m) {
   paintView(state.route, { skeleton: false });
 }
 
-/* ---------- 1. En-tête : bascule + calendrier (desktop, mode simplifié) ---------- */
+/* ---------- 1. En-tête : bascule [ Simplifié | Complet ] ---------- */
 function dashBascule() {
   const simple = dashSimplifie();
   return `<div class="dash-switch" role="group" aria-label="Mode du tableau de bord">
@@ -35615,55 +35781,52 @@ function dashBascule() {
   </div>`;
 }
 
-/* ---------- 2. Chiffres réels d'un domaine (aucune estimation) ---------- */
+/* ---------- 2. Chiffres réels d'un domaine (aucune estimation) ----------
+   Renvoie 3 valeurs courtes, dans l'unité d'origine du domaine.
+   Source : fiches de filière ; à défaut, les parcelles réellement
+   rattachées à ce domaine. Listes vides → 0, jamais de valeur inventée. */
 function dashDomaineValeurs(k) {
-  /* trois bulles = trois chiffres RÉELS du domaine, dans son unité d'origine */
-  /* unités du domaine : d'abord les fiches de filière (animal & spécialisé),
-     sinon les PARCELLES réelles rattachées à ce domaine (végétal historique).
-     Aucune valeur n'est inventée : listes vides → 0. */
   let L = (state.filieres && state.filieres[k]) || [];
-  if (!L.length) {
-    L = (state.parcelles || []).filter(p => (p.domaine || 'agriculture') === k);
-  }
+  if (!L.length) L = (state.parcelles || []).filter(p => (p.domaine || 'agriculture') === k);
   const n = L.length;
   const sum = (f) => L.reduce((a, r) => a + (Number(f(r)) || 0), 0);
   const bilan = (typeof ftBilanSecteurs === 'function') ? ftBilanSecteurs() : null;
   const prod = Math.round((state.recoltes || [])
     .filter(r => (typeof ftSecteurDeLigne === 'function' ? ftSecteurDeLigne(r) : r.domaine) === k)
     .reduce((a, r) => a + (Number(r.kg) || Number(r.val) || 0), 0));
-  const valeur = Math.round(((bilan && bilan.secteurs && bilan.secteurs[k]) || {}).valeur || 0);
+  const surfHa = (r) => (typeof surfNum === 'function' ? surfNum(r) : (Number(r.surface) || 0));
 
-  if (k === 'pisciculture') return [n + (n > 1 ? ' bassins' : ' bassin'), sum(r => r.volume) + ' m³', prod + ' kg'];
-  if (k === 'aviculture') return [n + (n > 1 ? ' bandes' : ' bande'), sum(r => r.sujets) + ' sujets', prod + ' kg'];
-  if (k === 'elevage') return [n + (n > 1 ? ' enclos' : ' enclos'), sum(r => r.tetes) + ' têtes', prod + ' kg'];
-  if (k === 'apiculture') return [n + (n > 1 ? ' ruchers' : ' rucher'), sum(r => r.ruches) + ' ruches', prod + ' kg'];
-  if (k === 'cuniculture') return [n + (n > 1 ? ' clapiers' : ' clapier'), sum(r => r.lapins) + ' lapins', prod + ' kg'];
-  if (k === 'maraichage' || k === 'pepiniere') return [n + (n > 1 ? ' planches' : ' planche'), Math.round(sum(r => r.surface)) + ' m²', prod + ' kg'];
-  /* agriculture, arboriculture, agroforesterie : la surface est en hectares */
-  return [n + (n > 1 ? ' parcelles' : ' parcelle'), (Math.round(sum(r => (typeof surfNum === 'function' ? surfNum(r) : Number(r.surface) || 0)) * 100) / 100) + ' ha', prod + ' kg'];
+  if (k === 'pisciculture') return [n + (n > 1 ? ' bassins' : ' bassin'), nbr(sum(r => r.volume)) + ' m³', nbr(prod) + ' kg'];
+  if (k === 'aviculture') return [n + (n > 1 ? ' bandes' : ' bande'), nbr(sum(r => r.sujets)) + ' sujets', nbr(prod) + ' kg'];
+  if (k === 'elevage') return [n + (n > 1 ? ' enclos' : ' enclos'), nbr(sum(r => r.tetes)) + ' têtes', nbr(prod) + ' kg'];
+  if (k === 'apiculture') return [n + (n > 1 ? ' ruchers' : ' rucher'), nbr(sum(r => r.ruches)) + ' ruches', nbr(prod) + ' kg'];
+  if (k === 'cuniculture') return [n + (n > 1 ? ' clapiers' : ' clapier'), nbr(sum(r => r.lapins)) + ' lapins', nbr(prod) + ' kg'];
+  if (k === 'maraichage' || k === 'pepiniere') return [n + (n > 1 ? ' planches' : ' planche'), nbr(sum(r => r.surface)) + ' m²', nbr(prod) + ' kg'];
+  return [n + (n > 1 ? ' parcelles' : ' parcelle'), nbr(sum(surfHa), 1) + ' ha', nbr(prod) + ' kg'];
 }
 
-/* ---------- 3. Carte de domaine (pleine image, encoche concave) ---------- */
-function dashCarteDomaine(k, i, n, actif) {
+/* ---------- 3. Carte de domaine (pleine image, encoche, éventail) ----------
+   Éventail strictement centré : la carte i tourne de ~0,6° × l'écart au
+   centre, plafonné à ±4°, et descend d'autant — comme sur la référence. */
+/* la carte la plus à gauche reste au-dessus : les suivantes glissent dessous */
+function actifZ(i, n) { return n - i; }
+function dashCarteDomaine(k, i, n) {
   const a = (typeof domainInfo === 'function' ? domainInfo(k) : null) || ACT[k] || { label: k, img: 'agriculture' };
   const lab = motTraduit(a.label);
   const v = dashDomaineValeurs(k);
-  /* inclinaison en éventail : centrée, progressive, jamais plus de ±4° */
-  const mid = (n - 1) / 2;
-  const pas = n <= 6 ? 2.4 : (5 / (n - 1));        /* éventail net jusqu'à 6, resserré au-delà (jamais de débordement) */
-  const deg = n > 1 ? (i - mid) * pas : 0;
-  const ovl = n <= 6 ? -12 : 0;                    /* superposition seulement si la place le permet */
-  return `<article class="dash-dom${actif ? ' on' : ''}" data-dom="${k}" data-i="${i}"
-    style="--deg:${deg.toFixed(2)}deg; --zi:${actif ? 50 : i + 1}; --ty:${(Math.abs(i - mid) * (n <= 6 ? 9 : 4)).toFixed(0)}px; --ov:${i === 0 ? 0 : ovl}px"
-    tabindex="0" role="button"
-    aria-label="${esc(lab)} — ouvrir${actif ? ' Cultures & Parcelles' : ' la fiche'}"
+  /* éventail de la référence : la première carte est droite, l'inclinaison
+     s'ouvre progressivement vers la droite, plafonnée à +3°. */
+  const deg = n > 1 ? Math.min(3, i * (n > 6 ? 0.34 : 0.6)) : 0;
+  return `<article class="dash-dom${i === 0 ? ' front' : ''}" data-dom="${k}" data-i="${i}"
+    style="--deg:${deg.toFixed(2)}deg; --zi:${actifZ(i, n)}; --lift:${Math.round(i * (n > 6 ? 2.2 : 2.6))}px"
+    tabindex="0" role="button" aria-label="${esc(lab)} — ouvrir Cultures & Parcelles"
     onclick="dashDomaineClic('${k}', this)"
     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashDomaineClic('${k}', this);}">
-    <span class="dash-dom-img" aria-hidden="true"><img src="${a.img && IMG['d_' + a.img] ? IMG['d_' + a.img] : (IMG.d_agriculture || '')}" alt="" decoding="async" style="object-position:50% 18%"></span>
+    <span class="dash-dom-img" aria-hidden="true"><img src="${a.img && IMG['d_' + a.img] ? IMG['d_' + a.img] : (IMG.d_agriculture || '')}" alt="" decoding="async"></span>
     <span class="dash-dom-voile" aria-hidden="true"></span>
     <span class="dash-dom-encoche" aria-hidden="true"></span>
     <span class="dash-dom-tete">
-      <span class="dash-dom-ic">${ic(a.ic || 'leaf', 'i15')}</span>
+      <span class="dash-dom-ic">${ic(a.ic || 'leaf', 'i16')}</span>
       <strong class="dash-dom-nom">${esc(lab)}</strong>
     </span>
     <span class="dash-dom-bulles" aria-hidden="true">
@@ -35675,27 +35838,23 @@ function dashCarteDomaine(k, i, n, actif) {
       <span class="dash-pil">${esc(v[0])}</span>
       <span class="dash-pil">${esc(v[1])}</span>
       <button class="dash-rond" onclick="event.stopPropagation();dashOuvrirDomaine('${k}')"
-        aria-label="Ouvrir Cultures & Parcelles — ${esc(lab)}">${ic('right', 'i15')}</button>
+        aria-label="Ouvrir Cultures & Parcelles — ${esc(lab)}">${ic('right', 'i16')}</button>
     </span>
   </article>`;
 }
 
-/* 2 clics : 1er = premier plan, 2e = Cultures & Parcelles pré-filtré */
+/* 1er clic : la carte passe au premier plan ; 2e clic (ou bouton rond) :
+   ouverture de Cultures & Parcelles déjà filtré sur ce domaine. */
 function dashDomaineClic(k, el) {
   if (!el) return;
   if (el.classList.contains('on')) { dashOuvrirDomaine(k); return; }
   const deck = el.parentElement;
-  if (deck) deck.querySelectorAll('.dash-dom.on').forEach(x => { x.classList.remove('on'); });
+  if (deck) deck.querySelectorAll('.dash-dom.on').forEach(x => {
+    x.classList.remove('on'); x.style.removeProperty('--zi');
+  });
   el.classList.add('on');
-  el.style.setProperty('--zi', '50');
-  if (deck) {
-    [...deck.querySelectorAll('.dash-dom')].forEach(x => {
-      if (x !== el && !x.classList.contains('on')) {
-        const i = Number(x.dataset.i);
-        x.style.setProperty('--zi', String(i + 1));
-      }
-    });
-  }
+  el.style.setProperty('--zi', '99');
+  try { el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
 }
 function dashOuvrirDomaine(k) {
   state.activeSectorId = (typeof FILIERES !== 'undefined' && FILIERES[k]) ? k : state.activeSectorId;
@@ -35704,76 +35863,116 @@ function dashOuvrirDomaine(k) {
   setTimeout(() => { try { setFiltre(k); } catch (e) {} }, 140);
 }
 
-/* ---------- 4. Activité récente (vrais enregistrements) ---------- */
+/* ---------- 4. Activité récente : les VRAIS derniers enregistrements ----------
+   Trois colonnes comme sur la référence : intitulé · détail · date · état. */
 function dashActivite(filtre) {
   const on = (k) => (typeof domaineActif === 'function' ? domaineActif(k) : true);
   const lignes = [];
   (state.taches || []).forEach(t => {
     const k = (typeof secteurDeTache === 'function') ? secteurDeTache(t) : null;
     if (k && !on(k)) return;
-    lignes.push({ type: 'tache', at: t.at || t.createdAt || 0, titre: t.titre || t.t || 'Tâche',
-      dom: k ? (ACT[k] ? motTraduit(ACT[k].label) : k) : '—', etat: t.done ? 'Terminée' : 'À faire', ic: 'leaf' });
+    const parc = t.parcelle || t.lieu || (k && ACT[k] ? motTraduit(ACT[k].label) : '—');
+    lignes.push({
+      type: 'tache', at: t.at || t.createdAt || 0,
+      titre: t.titre || t.t || 'Tâche', detail: String(parc || '—'),
+      etat: t.done ? 'Terminé' : (t.enCours ? 'En cours' : 'À faire'),
+      ton: t.done ? 'ok' : (t.enCours ? 'encours' : 'attente'), ic: 'check'
+    });
   });
   (state.recoltes || []).forEach(r => {
     const k = (typeof ftSecteurDeLigne === 'function') ? ftSecteurDeLigne(r) : (r.domaine || null);
     if (k && !on(k)) return;
     const kg = Number(r.kg) || 0;
-    lignes.push({ type: 'recolte', at: r.at || 0, titre: r.culture || 'Récolte',
-      dom: k ? (ACT[k] ? motTraduit(ACT[k].label) : k) : '—', etat: nbr(kg) + ' kg', ic: 'wheat' });
+    const unite = r.unite || 'kg';
+    lignes.push({
+      type: 'recolte', at: r.at || 0,
+      titre: (r.culture || 'Récolte') + (r.parcelle ? ' — ' + r.parcelle : ''),
+      detail: nbr(kg) + ' ' + unite + (r.parcelle ? ' · ' + r.parcelle : ''),
+      etat: 'Récolté', ton: 'ok', ic: 'wheat'
+    });
   });
-  const garde = filtre === 'tout' ? lignes : lignes.filter(l => l.type === filtre);
+  const garde = (filtre === 'recolte' || filtre === 'tache') ? lignes.filter(l => l.type === filtre) : lignes;
   garde.sort((a, b) => (b.at || 0) - (a.at || 0));
-  const liste = garde.slice(0, 6);
+  const liste = garde.slice(0, 4);
   if (!liste.length) {
     return `<div class="dash-vide">${ic('docs', 'i16')}<span>Aucun enregistrement pour l’instant dans vos domaines actifs.</span></div>`;
   }
   return `<div class="dash-table">
     ${liste.map(l => `<div class="dash-tr">
-      <span class="dash-td-ic">${ic(l.ic, 'i14')}</span>
-      <span class="dash-td-t"><strong>${esc(l.titre)}</strong><small>${esc(l.dom)}</small></span>
-      <span class="dash-td-d">${l.at ? esc(joFR(new Date(l.at))) : '—'}</span>
-      <span class="dash-td-e">${esc(l.etat)}</span>
+      <span class="dash-td-t"><strong>${esc(l.titre)}</strong></span>
+      <span class="dash-td-d">${esc(l.detail)}</span>
+      <span class="dash-td-q">${l.at ? esc(dashQuand(l.at)) : '—'}</span>
+      <span class="dash-td-e ${l.ton}">${esc(l.etat)}</span>
     </div>`).join('')}
   </div>`;
 }
+/* « Aujourd’hui, 08:30 » / « Hier » / « 12 déc. » — sur l'horloge réelle */
+function dashQuand(at) {
+  const d = new Date(at);
+  const now = new Date();
+  const jour = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((jour(now) - jour(d)) / 86400000);
+  const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  if (diff === 0) return 'Aujourd’hui, ' + hh;
+  if (diff === 1) return 'Hier, ' + hh;
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ', ' + hh;
+}
 
-/* ---------- 5. Carte vedette (météo réelle + bilan réel) ---------- */
+/* ---------- 5. Carte vedette : lieu + météo réelle + bilan réel ---------- */
 function dashVedette() {
   const w = (typeof wxNow === 'function') ? wxNow() : null;
   const S = (typeof surfaceTotale === 'function') ? surfaceTotale() : { ha: 0, n: 0 };
   const conso = (typeof filiereConsoJour === 'function') ? filiereConsoJour() : { eau: 0, ration: 0 };
   const E = (typeof eauBilan === 'function') ? eauBilan(7) : null;
-  const pluie = (E && E.ok && E.reelle) ? nbr(E.litresPluie) + ' L' : '—';
-  return `<section class="dash-vedette stag" aria-label="Vedette : météo et bilan de la saison">
+  const pluie = (E && E.ok && E.reelle) ? nbr(E.pluieTot, 1) + ' mm' : '—';
+  /* deux jauges : la part de surfaces renseignées, et l'avancement réel des
+     tâches de la saison — aucun objectif chiffré n'est inventé. */
+  const taches = (state.taches || []).filter(t => {
+    const k = (typeof secteurDeTache === 'function') ? secteurDeTache(t) : null;
+    return !k || (typeof domaineActif === 'function' ? domaineActif(k) : true);
+  });
+  const faites = taches.filter(t => t.done).length;
+  const pctT = taches.length ? Math.round(faites / taches.length * 100) : 0;
+  const pctS = (S.n && S.ha) ? 100 : 0;
+  const dateFR = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+  return `<section class="dash-vedette stag" aria-label="Vedette : météo du lieu et bilan de l’exploitation">
     <div class="dash-vd-img" aria-hidden="true">
       <img src="${(() => {
-        /* la photo du LIEU (AgriFlow) si elle existe, sinon le visuel du climat
-           courant, sinon celui du domaine principal — jamais une image inventée. */
         const id = (state && state.photos && state.photos.lieu) || null;
         if (id && IMG[id]) return IMG[id];
-        /* sinon : le visuel réel du domaine principal de l'utilisateur,
-           les mêmes photos d'exploitation que la carte météo du mode Complet */
         const k = (typeof domainesActifsParcelle === 'function' ? domainesActifsParcelle()[0] : 'agriculture') || 'agriculture';
         return IMG['w_' + k] || IMG['d_' + ((ACT[k] || {}).img || 'agriculture')] || IMG.d_agriculture || '';
       })()}" alt="" decoding="async">
     </div>
     <span class="dash-vd-voile" aria-hidden="true"></span>
     <span class="dash-vd-encoche" aria-hidden="true"></span>
-    <div class="dash-vd-tete">
-      <div class="dash-vd-temp">${w ? Math.round(w.temp) + '°' : '—'}</div>
-      <div class="dash-vd-ciel"><strong>${w ? esc(w.cond) : 'Météo indisponible'}</strong>
-        <small>${esc(LOC ? LOC() : '')}</small></div>
+
+    <div class="dash-vd-haut">
+      <h2 class="dash-vd-ville">${esc(LOC ? LOC() : '—')}</h2>
+      <p class="dash-vd-meteo">${ic(w ? 'suncloud' : 'alert', 'i18')}<span>${w ? Math.round(w.temp) + '° ' + esc(w.cond) : 'Météo indisponible'}</span></p>
+      <p class="dash-vd-date">${esc(dateFR)}</p>
+      <div class="dash-vd-actions">
+        <button class="dash-vd-rond" onclick="openClimat()" aria-label="Changer de lieu" title="Changer de lieu">${ic('pin', 'i16')}</button>
+        <button class="dash-vd-rond" onclick="openClimat()" aria-label="Rafraîchir la météo" title="Rafraîchir la météo">${ic('refresh', 'i16')}</button>
+      </div>
     </div>
-    <div class="dash-vd-actions">
-      <button class="dash-vd-rond" onclick="openClimat()" aria-label="Changer de lieu">${ic('pin', 'i15')}</button>
-      <button class="dash-vd-rond" onclick="go('analyses')" aria-label="Voir les analyses">${ic('chart', 'i15')}</button>
-    </div>
+
     <div class="dash-vd-panneau">
-      <div class="dash-vd-row"><span>Surface totale</span><strong>${S.n ? nbr(S.ha, 1) + ' ha' : '—'}</strong></div>
-      <div class="dash-vd-row"><span>Besoin en eau</span><strong>${conso.eau ? nbr(conso.eau) + ' L/j' : '—'}</strong></div>
-      <div class="dash-vd-row"><span>Ration</span><strong>${conso.ration ? nbr(conso.ration, 1) + ' kg/j' : '—'}</strong></div>
-      <div class="dash-vd-row"><span>Pluie prévue (7 j)</span><strong>${pluie}</strong></div>
-      <button class="dash-vd-cta" onclick="openSurface()">Voir les analyses de surface ${ic('right', 'i14')}</button>
+      <h3>Exploitation · Saison ${new Date().getFullYear()}</h3>
+      <div class="dash-jauge">
+        <span class="dash-jauge-ic">${ic('leaf', 'i16')}</span>
+        <span class="dash-jauge-barres">
+          <i class="dash-jb"><b style="width:${pctS}%"></b></i>
+          <i class="dash-jb pale"><b style="width:${pctT}%"></b></i>
+        </span>
+      </div>
+      <div class="dash-vd-ligne">
+        <span class="dash-pil2">${S.n ? nbr(S.ha, 1) + ' ha' : '—'} · ${conso.eau ? nbr(conso.eau) + ' L/j' : '—'}</span>
+        <span class="dash-pil2">${conso.ration ? nbr(conso.ration, 1) + ' kg/j' : '—'} · ${pluie}</span>
+        <button class="dash-vd-cta" onclick="openSheetExploitation()" aria-label="Modifier mon exploitation" title="Modifier mon exploitation">${ic('edit', 'i16')}</button>
+      </div>
+      <p class="dash-vd-obj">Avancement des tâches : ${pctT}%<span>${faites}/${taches.length || 0} terminées</span></p>
+      <i class="dash-jb seule"><b style="width:${pctT}%"></b></i>
     </div>
   </section>`;
 }
@@ -35786,30 +35985,30 @@ function viewAccueilSimple() {
   const f = (typeof ui !== 'undefined' ? ui.actFiltre : 'tout') || 'tout';
   return `
   <div class="dash-simple stag">
-    <section class="dash-bloc">
-      <div class="dash-head">
-        <h2>Mes domaines actifs <span>${n}</span></h2>
-        <button class="link" onclick="openSecteurs()">Gérer ${ic('right')}</button>
-      </div>
-      ${n ? `<div class="dash-deck" data-n="${n}">
-        ${doms.map((k, i) => dashCarteDomaine(k, i, n, false)).join('')}
-      </div>` : `<div class="dash-vide">${ic('leaf', 'i16')}<span>Aucun domaine activé pour l’instant.</span></div>`}
-    </section>
-
-    <div class="dash-bas">
-      <section class="dash-activite stag">
+    <div class="dash-col">
+      <section class="dash-bloc">
         <div class="dash-head">
-          <h2>Activité récente</h2>
+          <h2>Mes Domaines Actifs</h2>
+          <button class="link" onclick="openSecteurs()">Voir tout</button>
         </div>
-        <div class="dash-onglets" role="tablist" aria-label="Filtrer l’activité">
-          ${[['tout', 'Tout'], ['tache', 'Tâches'], ['recolte', 'Récoltes']].map(([k, l]) =>
-            `<button class="dash-ong${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}"
-              onclick="setActFiltre('${k}')">${l}</button>`).join('')}
-        </div>
-        ${dashActivite(f)}
+        ${n ? `<div class="dash-deck" data-n="${n}">
+          ${doms.map((k, i) => dashCarteDomaine(k, i, n)).join('')}
+        </div>` : `<div class="dash-vide">${ic('leaf', 'i16')}<span>Aucun domaine activé pour l’instant.</span></div>`}
       </section>
-      ${dashVedette()}
+
+      <section class="dash-activite">
+        <div class="dash-head"><h2>Activité récente</h2></div>
+        <div class="dash-bloc-act">
+          <div class="dash-onglets" role="tablist" aria-label="Filtrer l’activité">
+            ${[['tout', 'Tout'], ['tache', 'Tâches'], ['recolte', 'Récoltes']].map(([k, l]) =>
+              `<button class="dash-ong${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}"
+                onclick="setActFiltre('${k}')">${l}</button>`).join('')}
+          </div>
+          ${dashActivite(f)}
+        </div>
+      </section>
     </div>
+    ${dashVedette()}
   </div>`;
 }
 function setActFiltre(v) {
