@@ -8913,6 +8913,169 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
   }
 }
 
+/* ============================================================
+   v3.2.13 — MODE SIMPLIFIÉ VERROUILLÉ : 4 TUILES-PÔLES,
+   AGRANDISSEMENT AU PREMIER PLAN, ACTIVITÉ 5 COLONNES.
+   Aucune règle ne touche la navbar latérale, la navbar mobile
+   ni le logo natif de la sidebar.
+   ============================================================ */
+
+/* --- en-tête : bascule h-10 à gauche (décalée comme l'ancien
+       logo, juste après le rail), recherche + pilule + calen-
+       drier rond à droite ; calendrier en Simplifié desktop --- */
+.topbar.hdr.hdr-simple .hdr-gauche{margin-left:96px}
+.topbar.hdr.hdr-simple .dash-switch{height:40px}
+.topbar.hdr.hdr-simple .dash-sw{height:32px}
+@media (max-width:767px){
+  .topbar.hdr.hdr-simple .hdr-gauche{margin-left:0}
+  .topbar.hdr.hdr-simple .hdr-cal{display:none!important}
+}
+
+/* --- fond du Dashboard Simplifié : le noir demandé #050a07
+       (la feuille #view reste #070907 sur les autres routes) --- */
+#view.view-simple{background:#050a07}
+
+/* ============================================================
+   1. LES 4 TUILES-PÔLES — FORME STRICTE + ÉVENTAIL SANS TROU
+   ============================================================ */
+.dash-poles{min-width:0}
+.dash-fan{display:flex;align-items:flex-start;justify-content:flex-start;
+  position:relative;padding:18px 4px 12px;min-width:0;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.dash-fan::-webkit-scrollbar{display:none}
+.dash-pole{position:relative;flex:0 0 186px;width:186px;height:248px;
+  z-index:var(--zi,1);cursor:pointer;transform-origin:50% 50%;
+  transition:filter .2s ease}
+.dash-pole:focus-visible{outline:2px solid #74e82a;outline-offset:3px;border-radius:24px}
+/* chevauchement continu : chaque tuile recouvre le bord gauche
+   de la suivante — ZÉRO trou noir, quelle que soit la pile */
+.dash-fan .dash-pole + .dash-pole{margin-left:-64px}
+/* C1 droite z40 · C2 compacte z30 derrière C1 · C3 inclinée
+   -7deg surélevée z20 derrière C2 · C4 compacte z10 derrière C3 */
+.dash-fan .dash-pole:nth-child(1){z-index:40;transform:none}
+.dash-fan .dash-pole:nth-child(2){z-index:30;transform:scale(.95)}
+.dash-fan .dash-pole:nth-child(3){z-index:20;transform:translateY(-8px) rotate(-7deg)}
+.dash-fan .dash-pole:nth-child(4){z-index:10;transform:scale(.90)}
+/* cadre extérieur net : border white/15 · bg #111513 · p-1 */
+.dash-pole-cadre{height:100%;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.15);background:#111513;padding:1px;
+  border-radius:24px}
+.dash-pole-corps{position:relative;height:100%;box-sizing:border-box;
+  border-radius:23px;overflow:hidden;background:#0c110e;isolation:isolate}
+.dash-pole-img,.dash-pole-img img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dash-pole-img img{object-fit:cover;object-position:50% 42%}
+.dash-pole-voile{position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(5,10,7,.74) 0%,rgba(5,10,7,.20) 44%,rgba(5,10,7,.86) 100%)}
+.dash-pole-corps .dash-cut{z-index:4;height:16px;top:-1px}
+.dash-pole-tete{position:absolute;top:22px;left:12px;right:10px;z-index:3;
+  display:flex;align-items:center;gap:7px;color:#fff;min-width:0}
+.dash-pole-tete svg{flex:0 0 16px;width:16px;height:16px;color:#74e82a}
+.dash-pole-tete strong{font-size:12.5px;font-weight:800;line-height:1.15;
+  letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.dash-pole-pils{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;
+  display:flex;gap:6px;align-items:center}
+.dash-pil-vert{background:#74e82a;color:#050a07;font-size:10.5px;font-weight:800;
+  letter-spacing:-.01em;padding:5px 9px;border-radius:999px;
+  max-width:calc(50% - 3px);min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px -6px rgba(0,0,0,.7)}
+
+/* ============================================================
+   2. AGRANDISSEMENT AU PREMIER PLAN (z-50, forme conservée)
+   ============================================================ */
+.dash-pole-ov{position:fixed;inset:0;z-index:300;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .18s ease}
+.dash-pole-ov.on{opacity:1}
+.dash-pole-grand{position:relative;z-index:50;
+  width:min(430px,calc(100vw - 48px));height:min(560px,calc(100vh - 72px));
+  transform:scale(.94);opacity:0;
+  transition:transform .22s cubic-bezier(.2,.85,.25,1),opacity .18s ease}
+.dash-pole-ov.on .dash-pole-grand{transform:scale(1);opacity:1}
+.dash-pole-grand .dash-pole-cadre,.dash-pole-grand .dash-pole-corps{height:100%}
+.dash-pole-grand .dash-pole-tete{right:54px;top:24px}
+.dash-pole-grand .dash-pole-tete strong{font-size:15px}
+.dash-pole-x{position:absolute;top:14px;right:14px;z-index:6;
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(5,10,7,.6);border:1px solid rgba(255,255,255,.28);
+  color:#fff;font-size:17px;line-height:1;cursor:pointer;
+  transition:background .15s ease,color .15s ease}
+.dash-pole-x:hover{background:#74e82a;color:#050a07;border-color:transparent}
+/* lignes de verre dépoli : un par domaine actif du pôle */
+.dash-pole-lignes{position:absolute;left:10px;right:10px;top:64px;bottom:58px;z-index:3;
+  display:flex;flex-direction:column;gap:8px;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding-right:2px}
+.dash-pligne{display:flex;align-items:center;gap:9px;padding:8px 9px;
+  border-radius:14px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  flex:0 0 auto}
+.dash-pligne-img{flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+  overflow:hidden;border:1px solid rgba(255,255,255,.22);display:block}
+.dash-pligne-img img{width:100%;height:100%;object-fit:cover;display:block}
+.dash-pligne-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dash-pligne-txt strong{font-size:12px;font-weight:800;color:#f2f8f4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-pligne-txt i{font-style:normal;font-size:10.5px;color:#9fb3a7;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-ouvrir{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;
+  background:rgba(116,232,42,.14);border:1px solid rgba(116,232,42,.35);
+  color:#74e82a;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;
+  transition:background .15s ease,color .15s ease}
+.dash-ouvrir:hover{background:#74e82a;color:#050a07}
+.dash-pligne-vide{padding:12px 12px;font-size:12px}
+
+/* ============================================================
+   3. ACTIVITÉ RÉCENTE : ONGLETS À DROITE + TABLEAU DE VERRE
+      5 COLONNES — Événement · Domaine · Quantité · Statut · Date
+   ============================================================ */
+.dash-head .dash-onglets{margin:0;flex:0 0 auto}
+#view.view-simple .dash-bloc-act{
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.08);border-radius:24px}
+.dash-th{display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) auto minmax(0,.95fr);
+  gap:10px;padding:2px 2px 7px;margin-bottom:2px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:#7f8d85}
+.dash-tr{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) auto minmax(0,.95fr);
+  gap:10px}
+.dash-td-m{color:#98a79e;font-size:10.5px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.dash-td-d{font-size:10.5px}
+@media (max-width:767px){
+  .dash-th{display:none}
+  .dash-tr{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 2px}
+  .dash-td-t{grid-area:1/1}
+  .dash-td-e{grid-area:1/2;justify-self:end}
+  .dash-td-m{grid-area:2/1}
+  .dash-td-q{grid-area:2/2;justify-self:end}
+  .dash-td-d{grid-area:3/1/4/3;color:#7f8d85}
+}
+
+/* ============================================================
+   4. VEDETTE : RONDS EMPILÉS, R30, N° MEMBRE
+   ============================================================ */
+#view.view-simple .dash-vedette{border-radius:30px;clip-path:inset(0 round 30px)}
+#view.view-simple .dash-vd-actions{flex-direction:column;gap:8px}
+#view.view-simple .dash-vd-rond{border-radius:50%}
+.dash-vd-id{margin:1px 0 9px;font-size:11px;font-weight:700;color:#9db3a5;
+  letter-spacing:.01em}
+
+/* --- mobile : les 4 tuiles défilent horizontalement, même forme --- */
+@media (max-width:767px){
+  .dash-fan{padding:16px 2px 10px}
+  .dash-pole{flex-basis:172px;width:172px;height:236px}
+  .dash-fan .dash-pole + .dash-pole{margin-left:-56px}
+}
+
+/* v3.2.13 — fond de page du Dashboard Simplifié : #050a07 partout,
+   sans couture avec les gouttières (les autres routes inchangées). */
+body.view-dash-simple{background:#050a07}
+
 </style>
 </head>
 <body>
@@ -19558,7 +19721,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.12 · fan horizontal image-2 · commandes arrondies sans carrés';
+const BUILD = 'v3.2.13 · 4 pôles verrouillés · agrandissement au premier plan';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -21554,7 +21717,7 @@ function migrate(st) {
   if (st.dashMode !== 'complet') st.dashMode = 'simple';
   return migrateV5(st);
 }
-const ui = { tabTasks: 'jour', tabRecoltes: 'toutes', tabStocks: 'stocks', tabEquipe: 'presents', tabAcad: 'formations', tabArch: '2026', tabGest: 'aujourdhui', sheet: null, busy: false };
+const ui = { tabTasks: 'jour', tabRecoltes: 'toutes', tabStocks: 'stocks', tabEquipe: 'presents', tabAcad: 'formations', tabArch: '2026', tabGest: 'aujourdhui', sheet: null, busy: false, poleOuvert: null };
 
 /* ---------------- Toast ---------------- */
 function toast(msg) {
@@ -25688,34 +25851,22 @@ function paintTopbar(route) {
     if (wrapEl.parentElement) wrapEl.parentElement.classList.toggle('dashboard-simple-layout', simpleDashboard);
   }
   if (simpleDashboard) {
-    /* v3.2.12 — en-tête aligné sur le nouveau visuel : marque + bascule,
-       recherche, ajout, notifications, calendrier et identité du compte réel. */
+    /* v3.2.13 — en-tête Simplifié VERROUILLÉ : à gauche la seule bascule
+       [ Simplifié | Complet ] (h-10) ; à droite la recherche, la vraie
+       pilule « + Ajouter » et le calendrier rond (desktop uniquement).
+       ZÉRO doublon en haut : ni second logo AGRICOM, ni bouton Profil —
+       le logo natif reste dans la sidebar, la navbar mobile est intacte. */
     t.classList.remove('b');
-    const nomProfil = String(typeof nomAffiche === 'function' ? (nomAffiche() || '') : (state.nom || state.prenom || '')).trim();
-    const motsProfil = nomProfil.split(/\s+/).filter(Boolean);
-    const nomCourt = motsProfil.length > 1 ? motsProfil[0] + ' ' + motsProfil[1].charAt(0).toUpperCase() + '.' : (motsProfil[0] || '');
-    const photoProfil = (state && state.photo) || (state && state.avatar && IMG[state.avatar]) || '';
-    const avatarAlt = nomCourt ? `Profil de ${esc(nomCourt)}` : TX('nav.profil');
     t.innerHTML = `
       <div class="hdr-row">
-        <div class="hdr-gauche">
-          <button class="hdr-brand" type="button" onclick="go('accueil')" aria-label="AGRICOM — Tableau de bord">
-            <span class="hdr-brand-ic">${ic('leaf')}</span><strong>AGRICOM</strong>
-          </button>
-          ${dashBascule()}
-        </div>
+        <div class="hdr-gauche">${dashBascule()}</div>
         <div class="hdr-droite">
           <div class="searchbox" role="search">
             ${ic('search')}<input placeholder="Rechercher..." aria-label="${TX('common.search')}" onkeydown="if(event.key==='Enter'){openSearch(this.value)}">
             <span class="s-glow" aria-hidden="true"></span>
           </div>
           <button class="hdr-add" onclick="openSheetTache()">${ic('plus')}<span>${TX('common.add')}</span></button>
-          <button class="glass-circle hdr-bell" onclick="openNotifs()" aria-label="${TX('hdr.notifs')}" title="${TX('hdr.notifs')}" data-bell>${ic('bell')}<span class="dot"${simUnread() ? '' : ' hidden'}></span></button>
           <button class="glass-circle hdr-cal" onclick="openCalendrier()" aria-label="${TX('cal.title')}" title="${TX('cal.title')}">${ic('calendar')}</button>
-          <button class="hdr-prof" type="button" onclick="go('profil')" aria-label="${avatarAlt}" title="${avatarAlt}">
-            <span class="hdr-prof-photo">${photoProfil ? `<img src="${photoProfil}" alt="">` : `<span class="hdr-prof-fallback">${nomCourt ? esc(nomCourt.charAt(0)) : ''}</span>`}<i class="hdr-online-dot"${typeof navigator !== 'undefined' && navigator.onLine ? '' : ' hidden'}></i></span>
-            ${nomCourt ? `<span class="hdr-nom">${esc(nomCourt)}</span>` : ''}
-          </button>
         </div>
       </div>`;
     return;
@@ -31610,11 +31761,17 @@ let viewToken = 0;
    Le premier rendu de l'application peut afficher un squelette, jamais un clic local. */
 function paintView(route, { skeleton = false } = {}) {
   const v = $('#view'); if (!v) return;
+  /* v3.2.13 — l'agrandissement d'un pôle n'existe que sur le Dashboard
+     Simplifié : on le referme dès que l'utilisateur quitte la vue. */
+  if (route !== 'accueil' && typeof dashPoleOverlayDetach === 'function') dashPoleOverlayDetach();
   paintTopbar(route);
   if (typeof dashAjuste === 'function') { requestAnimationFrame(dashAjuste); setTimeout(dashAjuste, 260); }
   // marqueur de vue : permet de cibler le tableau de bord sans toucher aux autres sections
   v.classList.toggle('route-dash', route === 'accueil');
   v.classList.toggle('view-simple', route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie());
+  /* v3.2.13 — fond de page du Dashboard Simplifié : le noir demandé
+     #050a07, sans couture avec les gouttières (autres routes inchangées) */
+  document.body.classList.toggle('view-dash-simple', route === 'accueil' && typeof dashSimplifie === 'function' && dashSimplifie());
   /* la vue Assistant occupe l'écran entier : la page ne défile plus, seuls les messages roulent */
   document.body.classList.toggle('route-ai', route === 'assistant');
   /* AgriFlow est immersif : ni en-tête, ni barre, ni défilement de page */
@@ -36119,21 +36276,35 @@ function viewStk() {
 }
 
 /* ============================================================
-   v3.2.12 — TABLEAU DE BORD : MODE « SIMPLIFIÉ » (image-2)
+   v3.2.13 — TABLEAU DE BORD « SIMPLIFIÉ » : 4 TUILES-PÔLES
+   VERROUILLÉES + AGRANDISSEMENT AU PREMIER PLAN
    ------------------------------------------------------------
-   · Mode Simplifié PAR DÉFAUT (state.dashMode = 'simple').
-   · En-tête choisi : marque AGRICOM + profil réel, bascule et commandes arrondies.
-   · Deck : cartes de MÊME LARGEUR, chevauchement en éventail
-     (margin-left négatif calculé de 1 à 10 domaines), inclinaison
-     progressive, encoche concave SVG douce, 3 bulles rondes en
-     verre dépoli, 2 pilules de VRAIES stats + bouton rond blanc.
-   · Activité récente : compacte, divider fins, aucune ligne « — ».
-   · Vedette : encoche Bézier fluide, libellé météo corrigé,
-     2 boutons nets, panneau verre avec jauges et 2 pilules réelles.
-   · Le mode Complet n'est pas touché : sa vue d'origine est servie
-     telle quelle quand state.dashMode !== 'simple'.
-   Aucune donnée n'est inventée : tout vient de l'état réel
-   (Firebase + Neon + météo réelle), sinon « — » / 0.
+   · Mode Simplifié PAR DÉFAUT (state.dashMode = 'simple'),
+     bascule [ Simplifié | Complet ] ; le mode Complet sert le
+     Dashboard détaillé d'origine, intact.
+   · En-tête Simplifié : bascule à gauche ; recherche, pilule
+     « + Ajouter » et calendrier rond à droite (calendrier en
+     desktop uniquement). NI second logo AGRICOM NI bouton
+     Profil en haut — le logo natif reste dans la sidebar.
+   · « Mes Pôles d'Activité » : 4 tuiles-pôles verrouillées,
+     cadre net `border white/15 · bg #111513 · p-1`, photo
+     full-bleed, encoche concave SVG centrée en haut, icône +
+     titre, pilules vertes #74e82a de vraies stats agrégées.
+     Éventail sans trou : C1 z40 · C2 z30 scale .95 ·
+     C3 z20 translate -8px rotate -7deg · C4 z10 scale .90,
+     chevauchement continu (marge négative).
+   · Clic sur une tuile : agrandissement au premier plan
+     (z-50, redressée, voile noir/50 + flou) SANS altérer la
+     forme ; lignes de verre dépoli par domaine actif avec
+     bouton « Ouvrir › » → Cultures & Parcelles pré-filtrée.
+     Fermeture par ×, clic à l'extérieur ou Échap.
+   · Activité récente : titre à gauche, onglets à droite,
+     tableau de verre 5 colonnes (Événement · Domaine ·
+     Quantité · Statut · Date), aucune ligne vide « — ».
+   · Vedette : encoche centrée, météo réelle, 2 boutons ronds
+     empilés, résumé « Exploitation · Saison AAAA » + N° membre.
+   ZÉRO DONNÉE FICTIVE : tout vient de l'état réel
+   (Firebase + Neon + météo réelle), sinon 0 / « — ».
    ============================================================ */
 
 /* ---------- 0. Mode Simplifié par défaut ---------- */
@@ -36143,11 +36314,12 @@ function dashSimplifie() {
 function setDashMode(m) {
   state.dashMode = (m === 'complet') ? 'complet' : 'simple';
   state.dashModeChoisi = true;               /* choix explicite : il sera conservé */
+  dashPoleOverlayDetach();                   /* pas d'overlay fantôme */
   try { save(); } catch (e) {}
   paintView(state.route, { skeleton: false });
 }
 
-/* ---------- 1. Bascule [ Simplifié | Complet ] ---------- */
+/* ---------- 1. Bascule [ Simplifié | Complet ] (h-10) ---------- */
 function dashBascule() {
   const simple = dashSimplifie();
   return `<div class="dash-switch" role="group" aria-label="Mode du tableau de bord">
@@ -36157,7 +36329,6 @@ function dashBascule() {
 }
 
 /* ---------- 2. Statistiques RÉELLES d'un domaine ----------
-   Trois chiffres courts, dans l'unité d'origine du domaine.
    Source : fiches de filière ; à défaut, les parcelles réellement
    rattachées au domaine. Listes vides → 0, jamais d'invention. */
 function dashCompact(v) {
@@ -36166,7 +36337,8 @@ function dashCompact(v) {
   if (Math.abs(n) >= 1000) return nbr(n, 0).replace(/\s/g, '');
   return nbr(n, Number.isInteger(n) ? 0 : 1);
 }
-function dashDomaineValeurs(k) {
+/* valeurs BRUTES (accumulation possible sans reformattage) */
+function dashDomaineBrut(k) {
   let L = (state.filieres && state.filieres[k]) || [];
   if (!L.length) L = (state.parcelles || []).filter(p => (p.domaine || 'agriculture') === k);
   const n = L.length;
@@ -36187,6 +36359,11 @@ function dashDomaineValeurs(k) {
   else if (k === 'pepiniere') { un0 = U('lot', 'lots'); un1 = 'plants'; v1 = sum(r => r.plants); }
   else if (k === 'arboriculture') { un0 = U('verger', 'vergers'); un1 = 'pieds'; v1 = sum(r => r.pieds); }
   else if (k === 'agroforesterie') { un0 = U('parcelle', 'parcelles'); un1 = 'ha'; }
+  return { n: v0, v: v1, prod, un0, un1, U };
+}
+function dashDomaineValeurs(k) {
+  const b = dashDomaineBrut(k);
+  const { n, v0, v1, prod, un0, un1 } = { n: b.n, v0: b.n, v1: b.v, prod: b.prod, un0: b.un0, un1: b.un1 };
 
   /* abréviation d'affichage (l'infobulle garde le mot entier) */
   const ABBR = { parcelles: 'parc.', parcelle: 'parc.', bassins: 'bass.', bassin: 'bass.',
@@ -36200,95 +36377,144 @@ function dashDomaineValeurs(k) {
     { n: dashCompact(v1), u: ABBR[un1] || un1.slice(0, 4), full: nbr(v1, Number.isInteger(v1) ? 0 : 1) + ' ' + un1 },
     { n: dashCompact(prod), u: 'kg', full: nbr(prod) + ' kg' }
   ];
-  /* pilules du bas : les deux valeurs les plus parlantes, abrégées */
+  /* pilules : les deux valeurs les plus parlantes */
   return { bulles, pil: [nbr(v0) + ' ' + un0, nbr(v1, Number.isInteger(v1) ? 0 : 1) + ' ' + un1] };
 }
 
-/* ---------- 3. Encoches concaves en SVG (Bézier doux) ---------- */
-function dashEncoche(id, w, h, prof, rayon) {
-  /* Le path ne peint QUE la découpe concave au centre; les coins restent
-     transparents et sont arrondis par overflow:hidden sur la carte. */
+/* ---------- 3. Encoche concave en SVG (Bézier doux) ----------
+   La couleur de remplissage = le fond derrière la carte
+   (#050a07 en Simplifié) : l'encoche « plonge » dans la page. */
+function dashEncoche(id, w, h, prof, rayon, fill) {
   const cx = w / 2, r = rayon || 14, p = prof, half = r * 1.6;
   const d = `M${cx - half},0 `
     + `C${cx - r * 0.7},${p * 0.9} ${cx - r * 0.55},${p} ${cx},${p} `
     + `C${cx + r * 0.55},${p} ${cx + r * 0.7},${p * 0.9} ${cx + half},0 Z`;
   const cls = id ? `dash-cut dash-cut${id}` : 'dash-cut';
-  return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="#070907"/></svg>`;
+  return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="${fill || '#050a07'}"/></svg>`;
 }
 
-/* ---------- 4. Carte de domaine (superposition en éventail) ----------
-   Toutes les cartes ont la MÊME largeur (--cw) ; le chevauchement est
-   un margin-left négatif calculé en fonction du nombre de domaines :
-     n = 1  → aucun chevauchement
-     n = 2..10 → recouvrement progressif, jamais de coupe à droite
-   L'inclinaison part de la gauche (0°, 1°, 2°…) et reste ≤ 3,5°. */
-function dashGeometrie(n) {
-  /* Référence image-2 : cartes généreuses (~206 px) avec une tranche
-     exposée régulière de 52 à 65 px. */
-  const CW = 206;
-  const vw = typeof innerWidth === 'number' ? innerWidth : 1440;
-  const dispo = vw >= 1244 ? vw - 556 : (vw >= 1140 ? vw - 450 : vw - 132);
-  const maxDeg = n > 1 ? Math.min(3, (n - 1) * .32) * Math.PI / 180 : 0;
-  const surplomb = n > 1 ? Math.max(0, CW * Math.cos(maxDeg) + 280 * Math.sin(maxDeg) - CW) : 0;
-  const ajuste = n > 1 ? (dispo - CW - surplomb) / (n - 1) : CW;
-  const pas = n > 1 ? Math.max(52, Math.min(65, ajuste)) : CW;
-  return { cw: CW, pas, overlap: CW - pas };
+/* ---------- 4. LES 4 TUILES-PÔLES (forme verrouillée) ---------- */
+const DASH_POLES = [
+  { id: 'sol',    nom: 'Cultures & Sols',     ic: 'wheat', domaines: ['agriculture', 'maraichage'] },
+  { id: 'arbres', nom: 'Arbres & Pépinières', ic: 'tree',  domaines: ['arboriculture', 'agroforesterie', 'pepiniere'] },
+  { id: 'terre',  nom: 'Élevages Terrestres', ic: 'cow',   domaines: ['elevage', 'aviculture', 'cuniculture'] },
+  { id: 'aqua',   nom: 'Aquaculture & Ruches', ic: 'fish',  domaines: ['pisciculture', 'apiculture'] }
+];
+function dashPoleActifs(pole) {
+  return pole.domaines.filter(k => (typeof domaineActif === 'function' ? domaineActif(k) : true));
 }
-function dashNomTranche(lab) {
-  /* Points de césure sémantiques pour les étroites tranches du deck :
-     le nom complet reste intact et accessible, sans points de suspension. */
-  const breaks = {
-    'Agroforesterie': 'Agro<wbr>foresterie',
-    'Arboriculture': 'Arbori<wbr>culture',
-    'Pisciculture': 'Pisci<wbr>culture',
-    'Cuniculture': 'Cuni<wbr>culture',
-    'Apiculture': 'Api<wbr>culture',
-    'Aviculture': 'Avi<wbr>culture',
-    'Maraîchage': 'Maraî<wbr>chage'
-  };
-  return breaks[lab] || esc(lab);
+/* stats AGRÉGÉES du pôle : somme réelle des domaines ACTIFS du pôle.
+   Aucune unité mélangée : « unités » (nombre d'unités de production)
+   et « kg » (production enregistrée), les deux additions honnêtes
+   valables pour les 4 pôles. Pôle vide → 0 (zéro invention). */
+function dashPoleStats(pole) {
+  let u = 0, kg = 0;
+  dashPoleActifs(pole).forEach(k => {
+    const b = dashDomaineBrut(k);
+    u += b.n; kg += b.prod;
+  });
+  return { u, kg };
 }
-function dashCarteDomaine(k, i, n, pas) {
-  const a = (typeof domainInfo === 'function' ? domainInfo(k) : null) || ACT[k] || { label: k, img: 'agriculture' };
-  const lab = motTraduit(a.label);
-  const v = dashDomaineValeurs(k);
-  const deg = n > 1 ? Math.min(3, i * 0.32) : 0;
-  return `<article class="dash-dom${i === 0 ? ' front' : ''}" data-dom="${k}" data-i="${i}"
-    style="--deg:${deg.toFixed(2)}deg; --zi:${n - i}; --pas:${Number(pas) || 65}px"
-    tabindex="0" role="button" aria-label="${esc(lab)} — ouvrir Cultures & Parcelles"
-    onclick="dashDomaineClic('${k}', this)"
-    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashDomaineClic('${k}', this);}">
-    <span class="dash-dom-img" aria-hidden="true"><img src="${a.img && IMG['d_' + a.img] ? IMG['d_' + a.img] : (IMG.d_agriculture || '')}" alt="" decoding="async"></span>
-    <span class="dash-dom-voile" aria-hidden="true"></span>
-    ${dashEncoche('', 100, 12, 6, 7)}
-    <span class="dash-dom-tete">
-      <span class="dash-dom-ic">${ic(a.ic || 'leaf', 'i16')}</span>
-      <strong class="dash-dom-nom">${dashNomTranche(lab)}</strong>
-    </span>
-    <span class="dash-dom-bulles">
-      ${v.bulles.map(b => `<span class="dash-bulle" title="${esc(b.full)}"><b>${esc(b.n)}</b><i>${esc(b.u)}</i></span>`).join('')}
-    </span>
-    <span class="dash-dom-pied">
-      <span class="dash-pil" title="${esc(v.pil[0])}">${esc(v.pil[0])}</span>
-      <span class="dash-pil" title="${esc(v.pil[1])}">${esc(v.pil[1])}</span>
-      <button class="dash-rond" onclick="event.stopPropagation();dashOuvrirDomaine('${k}')"
-        aria-label="Ouvrir Cultures & Parcelles — ${esc(lab)}">${ic('right', 'i16')}</button>
-    </span>
+function dashPoleImg(pole) {
+  const ks = dashPoleActifs(pole);
+  const k = ks[0] || pole.domaines[0];
+  const a = (typeof domainInfo === 'function' ? domainInfo(k) : null) || ACT[k] || { img: 'agriculture' };
+  return IMG['d_' + a.img] || IMG.d_agriculture || '';
+}
+function dashPolePils(st) {
+  return `<span class="dash-pole-pils">
+    <span class="dash-pil-vert" title="${nbr(st.u)} unité${st.u > 1 ? 's' : ''}">${nbr(st.u)} unité${st.u > 1 ? 's' : ''}</span>
+    <span class="dash-pil-vert" title="${nbr(st.kg)} kg">${nbr(st.kg)} kg</span>
+  </span>`;
+}
+/* corps partagé repos / agrandi : la forme ne change jamais. */
+function dashPoleCorps(pole, st, grand) {
+  const nom = esc(pole.nom);
+  const img = dashPoleImg(pole);
+  return `<div class="dash-pole-cadre"><div class="dash-pole-corps">
+    <span class="dash-pole-img" aria-hidden="true"><img src="${img}" alt="" decoding="async"></span>
+    <span class="dash-pole-voile" aria-hidden="true"></span>
+    ${dashEncoche('-pole', 100, 16, 9, 9, '#050a07')}
+    <span class="dash-pole-tete">${ic(pole.ic, 'i16')}<strong>${nom}</strong></span>
+    ${grand ? `<button class="dash-pole-x" aria-label="Fermer le pôle ${nom}" onclick="event.stopPropagation();dashPoleFermer()">×</button>
+    <span class="dash-pole-lignes">${dashPoleLignes(pole)}</span>` : ''}
+    ${dashPolePils(st)}
+  </div></div>`;
+}
+function dashPoleCarte(pole, i) {
+  const st = dashPoleStats(pole);
+  const zi = [40, 30, 20, 10][i];
+  const nom = esc(pole.nom);
+  return `<article class="dash-pole" data-pole="${pole.id}" style="--zi:${zi}" tabindex="0" role="button"
+    aria-label="${nom} — agrandir le pôle"
+    onclick="dashPoleClic('${pole.id}')"
+    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashPoleClic('${pole.id}');}">
+    ${dashPoleCorps(pole, st, false)}
   </article>`;
 }
 
-/* 1er clic : la carte passe au premier plan, redressée ; 2e clic (ou
-   bouton rond) : Cultures & Parcelles déjà filtré sur ce domaine. */
-function dashDomaineClic(k, el) {
-  if (!el) return;
-  if (el.classList.contains('on')) { dashOuvrirDomaine(k); return; }
-  const deck = el.parentElement;
-  if (deck) deck.querySelectorAll('.dash-dom.on').forEach(x => {
-    x.classList.remove('on'); x.style.removeProperty('--zi');
-  });
-  el.classList.add('on');
-  el.style.setProperty('--zi', '99');
-  try { el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
+/* ---------- 5. AGRANDISSEMENT AU PREMIER PLAN ---------- */
+function dashPoleLignes(pole) {
+  const ks = dashPoleActifs(pole);
+  if (!ks.length) {
+    return `<span class="dash-vide dash-pligne-vide">${ic('leaf', 'i16')}<span>Aucun domaine actif dans ce pôle.</span></span>`;
+  }
+  return ks.map(k => {
+    const a = (typeof domainInfo === 'function' ? domainInfo(k) : null) || ACT[k] || { label: k, img: 'agriculture' };
+    const lab = motTraduit(a.label);
+    const v = dashDomaineValeurs(k);
+    const img = IMG['d_' + a.img] || IMG.d_agriculture || '';
+    const titre = esc(v.pil[0]) + ' · ' + esc(v.pil[1]);
+    return `<span class="dash-pligne" data-dom="${k}">
+      <span class="dash-pligne-img"><img src="${img}" alt="" decoding="async"></span>
+      <span class="dash-pligne-txt"><strong>${esc(lab)}</strong><i title="${titre}">${titre}</i></span>
+      <button class="dash-ouvrir" aria-label="Ouvrir Cultures & Parcelles — ${esc(lab)}"
+        onclick="event.stopPropagation();dashPoleOuvrir('${k}')">Ouvrir ›</button>
+    </span>`;
+  }).join('');
+}
+/* L'overlay vit dans <body> (et non dans la vue) : le voile doit passer
+   AU-DESSUS de tous les éléments de l'écran — sidebar (z-40), navbar
+   mobile (z-60), bandeau (wrap z-1) — sans dépendre de la peinture. */
+function dashPoleOverlayHTML(pole, st) {
+  return `<div class="dash-pole-ov" role="dialog" aria-modal="true" aria-label="Pôle ${esc(pole.nom)}"
+    onclick="if(event.target===this)dashPoleFermer()">
+    <div class="dash-pole-grand" data-pole="${pole.id}" style="--zi:50">${dashPoleCorps(pole, st, true)}</div>
+  </div>`;
+}
+function dashPoleOverlayDetach() {
+  if (typeof ui !== 'undefined' && ui) ui.poleOuvert = null;
+  if (typeof document !== 'undefined' && document.querySelectorAll) {
+    document.querySelectorAll('.dash-pole-ov').forEach(el => el.remove());
+  }
+}
+function dashPoleClic(id) {
+  if (typeof ui === 'undefined' || !ui || ui.poleOuvert) return;
+  if (document.querySelector('.dash-pole-ov')) return;   /* sortie en cours */
+  const pole = DASH_POLES.find(p => p.id === id);
+  if (!pole) return;
+  ui.poleOuvert = id;
+  const st = dashPoleStats(pole);
+  const ov = document.createElement('div');
+  ov.innerHTML = dashPoleOverlayHTML(pole, st);
+  const noeud = ov.firstElementChild;
+  document.body.appendChild(noeud);
+  /* double frame : le noeud est posé, puis voile et carte passent
+     de 0 à 1 (agrandissement lisible, sans clignotement). */
+  requestAnimationFrame(() => requestAnimationFrame(() => noeud.classList.add('on')));
+}
+function dashPoleFermer() {
+  if (typeof ui === 'undefined' || !ui || !ui.poleOuvert) return;
+  ui.poleOuvert = null;                       /* immédiat : Échap sûr, reblocage */
+  const ov = document.querySelector('.dash-pole-ov');
+  if (!ov) return;
+  ov.classList.remove('on');
+  setTimeout(() => ov.remove(), 190);
+}
+/* « Ouvrir › » : UNIQUEMENT ce bouton redirige, pré-filtré. */
+function dashPoleOuvrir(k) {
+  dashPoleOverlayDetach();
+  dashOuvrirDomaine(k);
 }
 function dashOuvrirDomaine(k) {
   state.activeSectorId = (typeof FILIERES !== 'undefined' && FILIERES[k]) ? k : state.activeSectorId;
@@ -36297,49 +36523,49 @@ function dashOuvrirDomaine(k) {
   setTimeout(() => { try { setFiltre(k); } catch (e) {} }, 140);
 }
 
-/* ---------- 5. Activité récente : uniquement des lignes complètes ----------
-   Une ligne sans intitulé, sans détail ou sans date réelle est écartée :
-   plus jamais de « — » dans le tableau. */
+/* ---------- 6. Activité récente : 5 colonnes, lignes complètes ----------
+   Événement · Domaine · Quantité · Statut · Date.
+   Une ligne sans intitulé, sans domaine ou sans date réelle est
+   écartée : plus jamais de « — » ni de ligne vide. */
 function dashActivite(filtre) {
   const on = (k) => (typeof domaineActif === 'function' ? domaineActif(k) : true);
+  const nomDomaine = (k) => (ACT[k] ? motTraduit(ACT[k].label) : '');
   const lignes = [];
   (state.taches || []).forEach(t => {
     const k = (typeof secteurDeTache === 'function') ? secteurDeTache(t) : (t.domaine || null);
-    if (k && !on(k)) return;
+    if (!k || !on(k)) return;                        /* domaine inconnu : ligne écartée */
     const titre = String(t.titre || t.t || '').trim();
     const at = Number(t.at || t.createdAt || 0);
-    if (!titre || !at) return;                        /* enregistrement incomplet : écarté */
-    const parc = String(t.parcelle || t.lieu || '').trim()
-      || (k && ACT[k] ? motTraduit(ACT[k].label) : '');
-    if (!parc) return;
-    lignes.push({ type: 'tache', at, titre, detail: parc,
+    if (!titre || !at) return;                       /* enregistrement incomplet : écarté */
+    const parc = String(t.parcelle || t.lieu || '').trim();
+    if (!parc) return;                               /* sans lieu, la ligne est incomplète */
+    lignes.push({ type: 'tache', at, evt: titre, dom: nomDomaine(k), qte: parc,
       etat: t.done ? 'Terminé' : (t.enCours ? 'En cours' : 'À faire'),
       ton: t.done ? 'ok' : (t.enCours ? 'encours' : 'attente') });
   });
   (state.recoltes || []).forEach(r => {
     const k = (typeof ftSecteurDeLigne === 'function') ? ftSecteurDeLigne(r) : (r.domaine || null);
-    if (k && !on(k)) return;
+    if (!k || !on(k)) return;
     const kg = Number(r.kg) || 0;
     const at = Number(r.at || 0);
     const titre = String(r.culture || '').trim();
-    if (!titre || !at || !kg) return;                 /* incomplet : écarté */
-    const parc = String(r.parcelle || '').trim();
-    lignes.push({ type: 'recolte', at, titre: titre + (parc ? ' — ' + parc : ''),
-      detail: nbr(kg) + ' ' + (r.unite || 'kg') + (parc ? ' · ' + parc : ''),
-      etat: 'Récolté', ton: 'ok' });
+    if (!titre || !at || !kg) return;                /* incomplet : écarté */
+    lignes.push({ type: 'recolte', at, evt: titre, dom: nomDomaine(k),
+      qte: nbr(kg) + ' ' + (r.unite || 'kg'), etat: 'Récolté', ton: 'ok' });
   });
   const garde = (filtre === 'recolte' || filtre === 'tache') ? lignes.filter(l => l.type === filtre) : lignes;
   garde.sort((a, b) => (b.at || 0) - (a.at || 0));
-  const liste = garde.slice(0, 4);
+  const liste = garde.slice(0, 5);
   if (!liste.length) {
     return `<div class="dash-vide">${ic('docs', 'i16')}<span>Aucun enregistrement complet pour l’instant dans vos domaines actifs.</span></div>`;
   }
   return `<div class="dash-table">
     ${liste.map(l => `<div class="dash-tr">
-      <span class="dash-td-t"><strong>${esc(l.titre)}</strong></span>
-      <span class="dash-td-d">${esc(l.detail)}</span>
-      <span class="dash-td-q">${esc(dashQuand(l.at))}</span>
+      <span class="dash-td-t"><strong>${esc(l.evt)}</strong></span>
+      <span class="dash-td-m">${esc(l.dom)}</span>
+      <span class="dash-td-q">${esc(l.qte)}</span>
       <span class="dash-td-e ${l.ton}">${esc(l.etat)}</span>
+      <span class="dash-td-d">${esc(dashQuand(l.at))}</span>
     </div>`).join('')}
   </div>`;
 }
@@ -36356,11 +36582,9 @@ function dashQuand(at) {
   return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ', ' + hh;
 }
 
-/* ---------- 6. Libellé météo corrigé ----------
-   Aucune faute dans les libellés : on normalise la casse et on remplace
-   les formes fautives connues, sans jamais changer le sens de la donnée. */
+/* ---------- 7. Libellé météo corrigé ---------- */
 const DASH_CIEL = [
-  [/^\s*ensoleil+e?\s*$/i, 'Ensoleillé'],
+  [/^\s*ensoleil+l?e?\s*$/i, 'Ensoleillé'],
   [/^\s*nuageux\s*$/i, 'Nuageux'],
   [/^\s*brume\s*$/i, 'Brume'],
   [/^\s*averses?\s*(éparses?)?\s*$/i, 'Averses'],
@@ -36373,10 +36597,10 @@ function dashCiel(txt) {
   const s = String(txt || '').trim();
   if (!s) return '—';
   for (const [re, fix] of DASH_CIEL) if (re.test(s)) return fix;
-  return s.charAt(0).toUpperCase() + s.slice(1);   /* sinon : première lettre en majuscule */
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-/* ---------- 7. Carte vedette : lieu + météo réelle + bilan réel ---------- */
+/* ---------- 8. Carte vedette : lieu + météo réelle + bilan réel ---------- */
 function dashVedette() {
   const w = (typeof wxNow === 'function') ? wxNow() : null;
   const S = (typeof surfaceTotale === 'function') ? surfaceTotale() : { ha: 0, n: 0 };
@@ -36394,6 +36618,7 @@ function dashVedette() {
   const pctT = taches.length ? Math.round(faites / taches.length * 100) : 0;
   const pctS = (S.n && S.ha) ? 100 : 0;
   const dateFR = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+  const numero = (typeof profIdentifiant === 'function') ? profIdentifiant() : '';
   return `<section class="dash-vedette stag" aria-label="Vedette : météo du lieu et bilan de l’exploitation">
     <div class="dash-vd-img" aria-hidden="true">
       <img src="${(() => {
@@ -36404,7 +36629,7 @@ function dashVedette() {
       })()}" alt="" decoding="async">
     </div>
     <span class="dash-vd-voile" aria-hidden="true"></span>
-    ${dashEncoche('-vd', 100, 22, 12, 8)}
+    ${dashEncoche('-vd', 100, 22, 12, 8, '#050a07')}
     <div class="dash-vd-haut">
       <h2 class="dash-vd-ville">${esc(LOC ? LOC() : '—')}</h2>
       <p class="dash-vd-meteo">${ic('suncloud', 'i18')}<span>${w ? Math.round(w.temp) + '° ' + esc(dashCiel(w.cond)) : 'Météo indisponible'}</span></p>
@@ -36417,6 +36642,7 @@ function dashVedette() {
 
     <div class="dash-vd-panneau">
       <h3>Exploitation · Saison ${new Date().getFullYear()}</h3>
+      ${numero ? `<p class="dash-vd-id">${esc(numero)}</p>` : ''}
       <div class="dash-jauge">
         <span class="dash-jauge-ic">${ic('leaf', 'i16')}</span>
         <span class="dash-jauge-barres">
@@ -36435,33 +36661,35 @@ function dashVedette() {
   </section>`;
 }
 
-/* ---------- 8. Vue complète du mode Simplifié ---------- */
+/* ---------- 9. Vue complète du mode Simplifié ---------- */
 function viewAccueilSimple() {
-  const doms = (typeof domainesActifsParcelle === 'function') ? domainesActifsParcelle() : [];
-  const n = doms.length;
   if (typeof ui !== 'undefined') ui.actFiltre = ui.actFiltre || 'tout';
   const f = (typeof ui !== 'undefined' ? ui.actFiltre : 'tout') || 'tout';
-  const g = dashGeometrie(n);
   return `
   <div class="dash-simple stag">
     <div class="dash-col">
-      <section class="dash-bloc">
+      <section class="dash-bloc dash-poles">
         <div class="dash-head">
-          <h2>Mes Domaines Actifs</h2>
+          <h2>Mes Pôles d’Activité</h2>
           <button class="link" onclick="openSecteurs()">Voir tout</button>
         </div>
-        ${n ? `<div class="dash-deck" data-n="${n}" data-cw="${g.cw}" data-pas="${g.pas}" data-ov="${g.overlap}" style="--cw:${g.cw}px;--pas:${g.pas}px;--ov:${g.overlap}px">
-          ${doms.map((k, i) => dashCarteDomaine(k, i, n, g.pas)).join('')}
-        </div>` : `<div class="dash-vide">${ic('leaf', 'i16')}<span>Aucun domaine activé pour l’instant.</span></div>`}
+        <div class="dash-fan" role="group" aria-label="4 pôles d’activité">
+          ${DASH_POLES.map((p, i) => dashPoleCarte(p, i)).join('')}
+        </div>
       </section>
 
       <section class="dash-activite">
-        <div class="dash-head"><h2>Activité récente</h2></div>
-        <div class="dash-bloc-act">
+        <div class="dash-head">
+          <h2>Activité récente</h2>
           <div class="dash-onglets" role="tablist" aria-label="Filtrer l’activité">
             ${[['tout', 'Tout'], ['tache', 'Tâches'], ['recolte', 'Récoltes']].map(([k, l]) =>
               `<button class="dash-ong${f === k ? ' on' : ''}" role="tab" aria-selected="${f === k}"
                 onclick="setActFiltre('${k}')">${l}</button>`).join('')}
+          </div>
+        </div>
+        <div class="dash-bloc-act">
+          <div class="dash-th" role="row" aria-hidden="true">
+            <span>Événement</span><span>Domaine</span><span>Quantité</span><span>Statut</span><span>Date</span>
           </div>
           ${dashActivite(f)}
         </div>
@@ -36470,8 +36698,8 @@ function viewAccueilSimple() {
     ${dashVedette()}
   </div>`;
 }
-/* Après peinture : ajuste largeur et chevauchement du deck à la place réelle
-   (aucune carte ne peut être coupée à droite, quel que soit l'écran). */
+
+/* ---------- 10. Ajustements post-peinture ---------- */
 function dashBasculeDefaut() {
   /* Première ouverture : le tableau de bord démarre TOUJOURS en Simplifié.
      Un choix explicite « Complet » (state.dashModeChoisi) est respecté. */
@@ -36512,14 +36740,12 @@ function dashAjusteCompacte() {
     return;
   }
 
-  /* À 1024 px CSS, la référence correspond à la composition desktop réduite
-     à 76,2 %. On met à l'échelle uniquement le Dashboard Simplifié (jamais le
-     rail latéral ni la navbar mobile), puis on interpole jusqu'au layout 1140 px. */
+  /* À 1024 px CSS : composition desktop réduite à 76,2 %.
+     Seul le Dashboard Simplifié est mis à l'échelle (jamais le rail
+     ni la navbar mobile), interpolation jusqu'au layout natif 1140 px. */
   const t = Math.max(0, Math.min(1, (innerWidth - 1024) / 116));
   const padLeft = 3 + 25 * t;
   const padRight = 22 + 6 * t;
-  /* Compensation du zoom : +22 px à 1024, puis décroissance jusqu'à zéro
-     pour rejoindre sans saut le layout natif qui commence à 1140 px. */
   const padTop = 22 * (1 - t);
   view.style.setProperty('padding-top', `${padTop}px`, 'important');
   view.style.setProperty('padding-left', `${padLeft}px`, 'important');
@@ -36568,23 +36794,10 @@ function dashAjusteCompacte() {
     activite.style.setProperty('padding-bottom', `${padding}px`, 'important');
   }
 }
+/* L'éventail des 4 tuiles est à géométrie fixe (voir styles v3.2.13) :
+   seul le Compacte 901–1140 px reste piloté ici. */
 function dashAjuste() {
   dashAjusteCompacte();
-  const deck = document.querySelector('.dash-deck');
-  if (!deck) return;
-  const cartes = deck.querySelectorAll('.dash-dom');
-  const n = cartes.length;
-  if (!n) return;
-  const CW = Number(deck.dataset.cw) || 206;
-  const dispo = deck.clientWidth || 800;
-  const maxDeg = n > 1 ? Math.min(3, (n - 1) * .32) * Math.PI / 180 : 0;
-  const surplomb = n > 1 ? Math.max(0, CW * Math.cos(maxDeg) + 280 * Math.sin(maxDeg) - CW) : 0;
-  const ajuste = n > 1 ? (dispo - CW - surplomb) / (n - 1) : CW;
-  const pas = n > 1 ? Math.max(52, Math.min(65, ajuste)) : CW;
-  deck.style.setProperty('--cw', CW + 'px');
-  deck.style.setProperty('--pas', pas + 'px');
-  deck.style.setProperty('--ov', Math.max(0, CW - pas) + 'px');
-  cartes.forEach(c => c.style.setProperty('--pas', pas + 'px'));
 }
 let dashResizeTimer = 0;
 if (typeof window !== 'undefined') window.addEventListener('resize', () => {
@@ -36595,6 +36808,11 @@ function setActFiltre(v) {
   if (typeof ui !== 'undefined') ui.actFiltre = v;
   paintView(state.route, { skeleton: false });
 }
+
+/* Échap : referme l'agrandissement au premier plan. */
+if (typeof window !== 'undefined') window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && typeof ui !== 'undefined' && ui && ui.poleOuvert) dashPoleFermer();
+});
 
 </script>
 <script>
