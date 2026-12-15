@@ -8939,6 +8939,9 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
    1. LES 4 TUILES-PÔLES — FORME STRICTE + ÉVENTAIL SANS TROU
    ============================================================ */
 .dash-poles{min-width:0}
+/* Base v3.2.13 conservée à l'identique (le carrousel tactile ≤767 px
+   n'est pas touché) ; tout le recalibrage Desktop vit dans le
+   media (min-width:768px) placé après les règles de pile. */
 .dash-fan{display:flex;align-items:flex-start;justify-content:flex-start;
   position:relative;padding:18px 4px 12px;min-width:0;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
@@ -8956,10 +8959,32 @@ body.route-ai .ai-ape:not([hidden]){flex:0 0 auto!important}
 .dash-fan .dash-pole:nth-child(2){z-index:30;transform:scale(.95)}
 .dash-fan .dash-pole:nth-child(3){z-index:20;transform:translateY(-8px) rotate(-7deg)}
 .dash-fan .dash-pole:nth-child(4){z-index:10;transform:scale(.90)}
-/* cadre extérieur net : border white/15 · bg #111513 · p-1 */
+/* cadre extérieur net : border white/15 · bg #111513 · p-1
+   (conservé tel quel pour la carte AGRANDIE) */
 .dash-pole-cadre{height:100%;box-sizing:border-box;
   border:1px solid rgba(255,255,255,.15);background:#111513;padding:1px;
   border-radius:24px}
+/* v3.2.14 — DESKTOP (≥768 px) UNIQUEMENT : les4 tuiles remplissent
+   exactement la colonne (bord droit affleurant « Voir tout » et le tableau
+   Activité récente), aucune mise en page rectangulaire au repos, au survol
+   ni au clic, et le cadre blanchâtre « zone sélectionnée » devient totally
+   transparent — seule la forme (coins arrondis + encoche) se dessine sur
+   #050a07. Mise en page (bord 1 px + padding 1 px) inchangée : seule la
+   peinture disparaît. Le rendu Mobile ≤767 px reste byte-identique. */
+@media (min-width:768px){
+  .dash-fan{padding:18px 0 12px;overflow:visible}
+  .dash-pole{flex:0 0 calc((100% + 192px)/4);width:auto;height:auto;
+    aspect-ratio:186/248;
+    background:transparent;border:0;outline:none;box-shadow:none;
+    -webkit-appearance:none;appearance:none;
+    user-select:none;-webkit-user-select:none}
+  .dash-pole:focus,.dash-pole:focus-visible,.dash-pole:hover{outline:none;box-shadow:none}
+  /* scale .90 recule la tuile de 5 % de sa largeur : translateX(5%) la
+     ramène affleurer le bord droit de la colonne (zéro vide sombre),
+     chevauchement C3↔C4 toujours ≥ 47 px — zéro trou noir. */
+  .dash-fan .dash-pole:nth-child(4){transform:translateX(5%) scale(.90)}
+  .dash-fan .dash-pole-cadre{border-color:transparent;background:transparent}
+}
 .dash-pole-corps{position:relative;height:100%;box-sizing:border-box;
   border-radius:23px;overflow:hidden;background:#0c110e;isolation:isolate}
 .dash-pole-img,.dash-pole-img img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -19721,7 +19746,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.13 · 4 pôles verrouillés · agrandissement au premier plan';
+const BUILD = 'v3.2.14 · tuiles agrandies, cadres supprimés, poids < 60 Mo';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
