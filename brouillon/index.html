@@ -9489,6 +9489,17 @@ body.view-dash-simple{background:#050a07}
 </head>
 <body>
 <div id="root"></div>
+<!-- v3.2.18 — premier pixel : l'écran AGRICOM est peint dès les premiers octets
+     du body, pendant le téléchargement/parse des ~14 Mo de scripts (sinon : écran
+     noir complet sur connexion lente ou mobile). Masqué dès que #root est rempli
+     (le splash ou l'app prend le relais). -->
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#04110a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#eaf6ee;font-family:'Plus Jakarta Sans',system-ui,sans-serif;text-align:center">
+  <span style="font-size:clamp(26px,6vw,40px);font-weight:800;letter-spacing:.18em">AGRIC<span style="color:#74e82a">O</span>M</span>
+  <span style="font-size:13px;opacity:.7;letter-spacing:.06em">Initialisation d'AGRICOM…</span>
+  <span style="width:130px;height:3px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;display:block"><i style="display:block;height:100%;width:45%;background:#74e82a;border-radius:99px;animation:agboot 1.1s ease-in-out infinite"></i></span>
+</div>
+<style>@keyframes agboot{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}</style>
+<script>(function(){var b=document.getElementById('boot');if(!b)return;var o=null;var m=function(){try{if(!b||!b.parentNode)return;var r=document.getElementById('root');if(r&&r.children.length){if(o){o.disconnect();o=null;}b.parentNode.removeChild(b);b=null;}}catch(e){}};try{o=new MutationObserver(m);o.observe(document.getElementById('root'),{childList:true,subtree:true});}catch(e){setInterval(m,150);}m();})();</script>
 <script>
 /* v2.86.0 — IMAGES : data-URI complets, décodés par le navigateur lui-même.
    Plus aucun atob/btoa ni Proxy pendant le démarrage : c'est le décodeur image
