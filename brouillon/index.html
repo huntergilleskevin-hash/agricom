@@ -5603,10 +5603,14 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
    aucun écran noir si le décodage traîne sur un téléphone lent. */
 .a26-q img:not([src=""]){opacity:1}
 .a26-q img[src]{opacity:1}
-.a26-q.on{opacity:.72;transform:scale(1)}
+/* v3.2.18 — photos plus lisibles (.72 → .9) : l'écran d'ouverture est
+   nettement moins noir, la mosaïque agricole reste visible. */
+.a26-q.on{opacity:.9;transform:scale(1)}
 /* — 2. voile radial émeraude : au-dessus des photos (z-index 2) — */
 .a26-voile{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(circle at 50% 46%,rgba(10,40,23,0.56) 0%,rgba(4,17,10,0.78) 58%,rgba(4,17,10,0.92) 100%)}
+  /* v3.2.18 — voile allégé (.56/.78/.92 → .34/.55/.70) : l'écran d'ouverture
+     paraît moins noir, le badge et la barre restent lisibles. */
+  background:radial-gradient(circle at 50% 46%,rgba(10,40,23,0.34) 0%,rgba(4,17,10,0.55) 58%,rgba(4,17,10,0.70) 100%)}
 /* — 3. scène SVG unique (halo, globe, orbite, médaillons, tracés) — */
 .a26-scene{position:absolute;left:50%;top:50%;width:280px;height:140px;z-index:3;
   margin:-70px 0 0 -140px;overflow:visible}
@@ -9387,7 +9391,7 @@ body.view-dash-simple{background:#050a07}
 .prof3-tit{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:17px;font-weight:800;
   letter-spacing:-.01em;color:#fff}
 .prof3-tit .m{display:none}
-.prof3-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prof3-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 
 /* sous-tuiles : rounded-3xl, verre dépoli sombre, zéro carré grisâtre */
 .prof3-tile{display:flex;align-items:center;gap:11px;text-align:left;cursor:pointer;font:inherit;
@@ -9466,7 +9470,7 @@ body.view-dash-simple{background:#050a07}
     color:rgba(234,246,238,.85)}
   .prof3-tit .d{display:none}
   .prof3-tit .m{display:inline}
-  .prof3-grid4{grid-template-columns:repeat(2,1fr);gap:10px}   /* grid-cols-2 gap-2.5 */
+  .prof3-grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}   /* grid-cols-2 gap-2.5 */
   .prof3-tile{flex-direction:column;align-items:flex-start;gap:8px;padding:13px;border-radius:24px}
   .prof3-tile-t small{white-space:normal}
   .prof3-tile-v{font-size:14px}
@@ -13483,8 +13487,11 @@ const A26 = {
   /* v3.2.2 — PAUSE DEMANDÉE : le 4ᵉ médaillon est complètement posé à
      4 060 ms (photo 3 600 + fondu 460). On tient ce dernier petit cercle
      ET sa dernière image pendant 800 ms avant que l'orbite ne se dissolve
-     vers « AGRICOM ». Toute la fin de séquence est décalée d'autant. */
-  total: 10360,
+     vers « AGRICOM ». Toute la fin de séquence est décalée d'autant.
+     v3.2.18 — séquence raccourcie à 4 000 ms au lieu de 10 360 : toutes
+     les étapes sont proportionnelles (B() = valeur × total/10360), le
+     rythme reste identique, seul le tempo change. */
+  total: 4000,
   globeFin: 900,        /* halo + globe : 0 → 0,90 s                          */
   photoK: 1200,         /* 1re photo ; puis 2,0 / 2,8 / 3,6 s                  */
   photoPas: 800,
@@ -13778,6 +13785,11 @@ function startSplash26() {
   const B = v => v * k;
 
   ['m1', 'm2', 'm3', 'm4'].forEach(a26Poser);             /* médaillons en orbite : posés AVANT l'orbite */
+  /* v3.2.18 — les4 quadrants reçoivent leur photo DÈS l'amorce (comme les
+     médaillons) : le décodage des4×4K se fait pendant la montée du globe,
+     donc la mosaïque est prête au moment où chaque quadrant s'allume —
+     indispensable avec la séquence raccourcie à4 s. */
+  ['q1', 'q2', 'q3', 'q4'].forEach(a26Poser);
   a26Actif = true;
   a26T0 = 0;
   /* La séquence démarre à la PREMIÈRE image réellement dessinée : sur une
@@ -20126,7 +20138,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.18 · éradication carrés, page de choix à chaque connexion, refonte Profil';
+const BUILD = 'v3.2.18 · éradication carrés, page de choix à chaque connexion, refonte Profil, splash4 s éclairci';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
