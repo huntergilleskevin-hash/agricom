@@ -1106,11 +1106,14 @@ details.rowcard[open] summary::after{content:"–"}
 @keyframes sheetItem{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .sheet{scroll-behavior:smooth}
 
-/* --- PC : curseur + états de survol sur tous les éléments actifs --- */
+/* --- PC : curseur + états de survol sur tous les éléments actifs ---
+   v3.2.18 : le fond blanc .1 au survol créait des carrés parasites autour
+   des boutons/tuiles/textes → retiré (contours et lift conservés ; les
+   fonds voulus vivent dans leurs propres règles de classe). --- */
 @media (hover:hover) and (pointer:fine){
   button,a,label.searchbox,summary,[role="button"],.dom,.act,.tab,.kpi,.stock-row,.rowcard,.pcard-link,.card-link,
   .kpi:hover,.tile:hover,.stat-tiles .tile:hover{
-    background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);transform:translateY(-1px);
+    background:transparent;border-color:rgba(255,255,255,.18);transform:translateY(-1px);
     transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
   }
   .kpi .ic,.tile .ic{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
@@ -9303,8 +9306,20 @@ body.view-dash-simple{background:#050a07}
    visibles immédiatement (l'IntersectionObserver du scroll ne les déclenche
    pas dans le cadre). */
 #mc-pv-scaler .stag{opacity:1!important;transform:none!important}
-#mc-pv-cam.act{animation:mcCam 3s ease-in-out infinite}
-@keyframes mcCam{0%{transform:translateY(0)}50%{transform:translateY(var(--cam,0px))}100%{transform:translateY(0)}}
+/* le shell du preview n'utilise pas le viewport : sidebar et nav mobile
+   sont ancrées au cadre, pas à l'écran (zéro débordement hors cadre) */
+#mc-pv-scaler .sidebar{position:absolute!important;top:0;left:0;height:100%}
+#mc-pv-scaler .nav{position:absolute!important;bottom:0;left:0;right:0}
+#mc-pv-scaler .app,#mc-pv-scaler .app-shell{min-height:0!important}
+#mc-pv-scaler .main{padding-bottom:18px!important}
+#mc-pv-cam.act{animation:mcCam 16s ease-in-out infinite}
+/* v3.2.18 — défilement doux : cycle16 s (pauses de2,5 s en haut et en bas,
+   ease-in-out sur chaque segment ; le contenu qui tient reste en vue fixe). */
+@keyframes mcCam{
+  0%,15.6%{transform:translateY(0)}
+  50%,65.6%{transform:translateY(var(--cam,0px))}
+  100%{transform:translateY(0)}
+}
 .mc-pv-tag{position:absolute;left:12px;bottom:10px;z-index:2;padding:5px 11px;border-radius:999px;
   background:rgba(5,10,7,.78);border:1px solid rgba(116,232,42,.4);color:#bff59a;font-size:11px;font-weight:700;letter-spacing:.02em}
 .mc-enter{align-self:flex-start;height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;
@@ -9322,6 +9337,149 @@ body.view-dash-simple{background:#050a07}
 /* v3.2.17 — diaporama en fondu enchaîné des photos de ville (vedette) */
 .dash-vd-diapo img{opacity:0;transition:opacity 1.2s ease}
 .dash-vd-diapo img.on{opacity:1}
+
+/* ============================================================
+   v3.2.18 — PAGE PROFIL REFONDUE (Desktop & Mobile)
+   Une SEULE photo de fond continue (fixed, object-cover, no-repeat) +
+   UN SEUL dégradé vertical continu25 % →62 % →88 % ; cartes et
+   sous-tuiles rounded-3xl (24 px) verre #111513/80 ; navbars intactes.
+   ============================================================ */
+.prof3{position:relative;min-height:100vh;isolation:isolate;overflow-x:hidden}
+.prof3-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none}
+.prof3-voile{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(5,10,7,.25)0%,rgba(5,10,7,.62)52%,rgba(5,10,7,.88)100%)}
+.prof3-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18px 24px 60px}
+
+/* barre haute */
+.prof3-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.prof3-fil{font-size:12px;color:rgba(234,246,238,.55);letter-spacing:.02em}
+.prof3-top-d{display:flex;align-items:center;gap:10px;margin-left:auto}
+.prof3-top-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:rgba(17,21,19,.7);border:1px solid rgba(255,255,255,.14);color:#eaf6ee;cursor:pointer;
+  transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.prof3-top-ic:hover{border-color:rgba(116,232,42,.5);transform:translateY(-1px)}
+
+/* en-tête centré */
+.prof3-id{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 8px}
+.prof3-av{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;
+  border:3px solid #74e82a;box-shadow:0 18px 44px -22px rgba(0,0,0,.9);background:#111513;flex:0 0 auto}
+.prof3-av img{width:100%;height:100%;object-fit:cover;display:block}
+.prof3-av-init{display:grid;place-items:center;width:100%;height:100%;
+  font-size:34px;font-weight:800;color:#74e82a;background:#111513}
+.prof3-av-cam{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;width:26px;height:26px;
+  border-radius:50%;background:#74e82a;color:#050a07;border:0;cursor:pointer}
+.prof3-nom{display:flex;align-items:center;gap:9px;justify-content:center;flex-wrap:wrap;
+  margin:14px 0 6px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.prof3-verif{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  background:rgba(116,232,42,.16);border:1px solid rgba(116,232,42,.55);color:#b9f58d;
+  font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.prof3-l1{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.09em;color:rgba(234,246,238,.82)}
+.prof3-l2{margin:0 0 16px;font-size:13px;color:rgba(234,246,238,.62)}
+.prof3-ronds{display:flex;gap:12px}
+.prof3-rond{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;cursor:pointer;
+  background:rgba(17,21,19,.72);border:1.5px solid rgba(116,232,42,.6);color:#eaf6ee;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+.prof3-rond:hover{transform:translateY(-2px);border-color:#74e82a;background:rgba(17,21,19,.9)}
+
+/* sections */
+.prof3-sec{margin-top:26px}
+.prof3-tit{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:17px;font-weight:800;
+  letter-spacing:-.01em;color:#fff}
+.prof3-tit .m{display:none}
+.prof3-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* sous-tuiles : rounded-3xl, verre dépoli sombre, zéro carré grisâtre */
+.prof3-tile{display:flex;align-items:center;gap:11px;text-align:left;cursor:pointer;font:inherit;
+  padding:15px 15px;border-radius:24px;background:rgba(17,21,19,.8);
+  border:1px solid rgba(255,255,255,.1);color:#eaf6ee;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background-clip:padding-box;
+  transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.prof3-tile:hover{transform:translateY(-2px);border-color:rgba(116,232,42,.45);
+  box-shadow:0 16px 34px -24px rgba(0,0,0,.9)}
+.prof3-tile-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:14px;flex:0 0 auto;
+  background:rgba(116,232,42,.14);border:1px solid rgba(116,232,42,.3);color:#9de86a}
+.prof3-tile-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.prof3-tile-t strong{font-size:13.5px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.prof3-tile-t small{font-size:11.5px;color:rgba(159,179,166,.95);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof3-tile-v{font-size:12px;font-weight:800;color:#74e82a;white-space:nowrap}
+.prof3-tile-go{color:rgba(234,246,238,.45);flex:0 0 auto}
+
+/* carte vedette Exploitation Active */
+.prof3-expo{display:grid;grid-template-columns:1.7fr 1fr;gap:0;margin-top:26px;overflow:hidden;
+  border-radius:24px;background:rgba(17,21,19,.8);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.prof3-expo-txt{padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.prof3-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
+  background:rgba(116,232,42,.14);border:1px solid rgba(116,232,42,.55);color:#b9f58d;
+  font-size:10.5px;font-weight:800;letter-spacing:.12em}
+.prof3-expo-txt h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.prof3-kpis{display:flex;gap:26px;margin:2px 0 4px}
+.prof3-kpis span{display:flex;flex-direction:column;gap:1px}
+.prof3-kpis strong{font-size:24px;font-weight:800;color:#74e82a;letter-spacing:-.02em}
+.prof3-kpis small{font-size:11.5px;color:rgba(159,179,166,.95)}
+.prof3-cta{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 20px;border:0;border-radius:999px;
+  background:#74e82a;color:#050a07;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  transition:transform .2s var(--ease),filter .2s var(--ease)}
+.prof3-cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.prof3-expo-img{position:relative;min-height:170px;overflow:hidden}
+.prof3-expo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prof3-expo-img::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(17,21,19,.85),rgba(17,21,19,0)45%)}
+
+/* barre basse : lignes dans une carte */
+.prof3-lignes{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
+  background:rgba(17,21,19,.8);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.prof3-ligne{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;font:inherit;
+  padding:15px 18px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.07);color:#eaf6ee;
+  transition:background .18s var(--ease)}
+.prof3-ligne:last-child{border-bottom:0}
+.prof3-ligne:hover{background:rgba(255,255,255,.045)}
+.prof3-l-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;flex:0 0 auto;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#bff59a}
+.prof3-l-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.prof3-l-t strong{font-size:14px;font-weight:700;color:#fff}
+.prof3-l-t small{font-size:12px;color:rgba(159,179,166,.95)}
+.prof3-ligne-rouge .prof3-l-t strong{color:#ff9a8a}
+.prof3-ligne-rouge .prof3-l-ic{color:#ff9a8a;border-color:rgba(255,120,110,.35);background:rgba(255,120,110,.1)}
+.prof3-grand{font-size:44px;font-weight:800;color:#74e82a;letter-spacing:-.03em}
+.prof3-grand small{font-size:16px;color:#eaf6ee;font-weight:700}
+.prof3-fiche{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.prof3-fiche p{display:flex;justify-content:space-between;gap:14px;margin:0;
+  padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.prof3-fiche small{color:rgba(159,179,166,.95);font-size:12.5px}
+.prof3-fiche strong{color:#fff;font-size:13.5px;text-align:right;word-break:break-word}
+
+/* ---------- MOBILE (≤767) : cartes titrées + grilles2×2 + pb-28 ---------- */
+@media (max-width:767px){
+  .prof3-inner{padding:14px 14px 112px}          /* pb-28 au-dessus de la navbar */
+  .prof3-fil{display:none}                        /* fil d'Ariane = desktop */
+  .prof3-av{width:80px;height:80px}               /* w-20 */
+  .prof3-av-init{font-size:30px}
+  .prof3-nom{font-size:21px}
+  .prof3-rond{width:46px;height:46px}
+  .prof3-sec{background:rgba(17,21,19,.8);border:1px solid rgba(255,255,255,.1);border-radius:24px;
+    padding:15px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-top:18px}
+  .prof3-tit{margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(234,246,238,.85)}
+  .prof3-tit .d{display:none}
+  .prof3-tit .m{display:inline}
+  .prof3-grid4{grid-template-columns:repeat(2,1fr);gap:10px}   /* grid-cols-2 gap-2.5 */
+  .prof3-tile{flex-direction:column;align-items:flex-start;gap:8px;padding:13px;border-radius:24px}
+  .prof3-tile-t small{white-space:normal}
+  .prof3-tile-v{font-size:14px}
+  .prof3-tile-go{display:none}
+  .prof3-expo{grid-template-columns:1fr;margin-top:18px}
+  .prof3-expo-img{min-height:130px;order:-1}
+  .prof3-expo-img::after{background:linear-gradient(to bottom,rgba(17,21,19,.25),rgba(17,21,19,.85))}
+  .prof3-expo-txt{padding:16px}
+  .prof3-expo-txt h3{font-size:18px}
+}
+@media (min-width:768px){
+  .prof3-tit .m{display:none}
+}
 
 </style>
 </head>
@@ -19968,7 +20126,7 @@ const firebaseConfig = {
   /* measurementId (G-H7VXR1JMCP) volontairement absent : Analytics et
      Storage ne sont jamais initialises (aucun plan Blaze, aucune collecte). */
 };
-const BUILD = 'v3.2.17 · nom à gauche + cloche, tuiles inclinées, diaporama ville, page de choix avec aperçu réel';
+const BUILD = 'v3.2.18 · éradication carrés, page de choix à chaque connexion, refonte Profil';
 try { console.info('[AGRICOM] version ' + BUILD); } catch (e) {}
 /* ============================================================
    Détection « appareil peu puissant » (03/12/2026)
@@ -20663,6 +20821,9 @@ async function fbSignInGoogle() {
       'cette fenêtre, ou fermez-la puis réessayez. La connexion par e-mail fonctionne aussi.', 'ko');
   }, 30000);
   try {
+    /* v3.2.18 — connexion Google explicite : page de choix du mode garantie
+       (le drapeau vit dans state et survit au repli par redirection). */
+    try { state.mcConnexion = true; save(); } catch (e) {}
     const cred = await M.signInWithPopup(fb.auth, provider);
     fini = true; clearTimeout(chien);
     const u = cred && cred.user;
@@ -20818,6 +20979,9 @@ async function fbEmail(mode, email, pass, prenom) {
       }
       try { await M.sendEmailVerification(cred.user); toast('Compte cree - verifiez votre e-mail'); } catch (e) {}
     } else if (mode === 'signin') {
+      /* v3.2.18 — connexion explicite : la page de choix du mode s'affichera
+         (fbEnterReal consomme ce drapeau). */
+      try { state.mcConnexion = true; save(); } catch (e) {}
       await M.signInWithEmailAndPassword(fb.auth, email, pass);
     } else if (mode === 'reset') {
       await M.sendPasswordResetEmail(fb.auth, email);
@@ -21008,15 +21172,27 @@ async function fbEnterReal(user) {
       return;
     }
   } catch (e) {}
-  /* v3.2.17 — choix du mode juste APRÈS la connexion (une seule fois par
-     compte : dashModeChoisi reste modifiable ensuite avec la bascule). */
-  try {
-    if (state.onboarded && state.authed && !state.dashModeChoisi && state.screen !== 'modchoice') {
-      state.mcDepuis = 'login';
-      state.screen = 'modchoice';
-      try { render(); } catch (e) {}
-    }
-  } catch (e) {}
+  /* v3.2.18 — la page de choix du mode s'affiche À CHAQUE connexion
+     explicite (e-mail ET Google) : le drapeau mcConnexion est posé par les
+     flux de login et consommé ici ; un choix jamais fait l'affiche aussi.
+     Le rechargement d'une session déjà confirmée n'importune pas. */
+  try { state.derniereConnexion = Date.now(); save(); } catch (e) {}
+  try { mcGateConnexion(); } catch (e) {}
+}
+/* v3.2.18 — page de choix du mode à CHAQUE connexion explicite (drapeau
+   mcConnexion posé par les flux e-mail/Google) ; un choix jamais fait
+   l'affiche aussi. Recharge d'une session confirmée : aucune sollicitation. */
+function mcGateConnexion() {
+  const demande = !!state.mcConnexion || !state.dashModeChoisi;
+  state.mcConnexion = false;
+  if (demande && state.onboarded && state.authed && state.screen !== 'modchoice') {
+    state.mcDepuis = 'login';
+    state.screen = 'modchoice';
+    try { save(); } catch (e) {}
+    try { render(); } catch (e) {}
+    return true;
+  }
+  return false;
 }
 /* Le réseau revient alors que l'app tourne en local : on redemande la connexion. */
 function verifierRepriseAuRetour() {
@@ -25509,6 +25685,9 @@ function finishOnboard() {
    ============================================================ */
 let mcSel = 'simple';
 function modeChoiceHTML() {
+  /* v3.2.18 — pré-sélection du dernier mode utilisé (l'utilisateur confirme
+     ou change ; rien n'est enregistré avant le bouton d'entrée). */
+  mcSel = (state.dashMode === 'complet') ? 'complet' : 'simple';
   const fond = (typeof IMG !== 'undefined' && IMG.mc_fond) || '';
   const cta = (m) => m === 'complet' ? TX('mc.complet.cta') : TX('mc.simple.cta');
   return `
@@ -25525,12 +25704,12 @@ function modeChoiceHTML() {
           <h1 class="mc-title">${TX('mc.titre')}</h1>
           <p class="mc-sub">${TX('mc.sous')}</p>
           <div class="mc-cards">
-            <button class="mc-card on" id="mc-card-simple" onclick="mcPick('simple')" aria-pressed="true">
+            <button class="mc-card${mcSel === 'simple' ? ' on' : ''}" id="mc-card-simple" onclick="mcPick('simple')" aria-pressed="${mcSel === 'simple'}">
               <span class="mc-nom">${TX('mc.simple')}</span>
               <span class="mc-ss">${TX('mc.simple.sous')}</span>
               <span class="mc-desc">${TX('mc.simple.desc')}</span>
             </button>
-            <button class="mc-card" id="mc-card-complet" onclick="mcPick('complet')" aria-pressed="false">
+            <button class="mc-card${mcSel === 'complet' ? ' on' : ''}" id="mc-card-complet" onclick="mcPick('complet')" aria-pressed="${mcSel === 'complet'}">
               <span class="mc-nom">${TX('mc.complet')}</span>
               <span class="mc-ss">${TX('mc.complet.sous')}</span>
               <span class="mc-desc">${TX('mc.complet.desc')}</span>
@@ -25568,12 +25747,38 @@ function mcMount() {
   const cam = document.getElementById('mc-pv-cam'), scaler = document.getElementById('mc-pv-scaler');
   if (!cam || !scaler) return;
   try {
-    cam.innerHTML = (mcSel === 'complet') ? viewAccueil() : viewAccueilSimple();
+    /* v3.2.18 — l'aperçu rend l'espace COMPLET à1280 : sidebar + colonne
+       centrale + carte droite, tous les contours visibles (shellHTML sans
+       ids dupliqués ni topbar vide). */
+    const contenu = (mcSel === 'complet') ? viewAccueil() : viewAccueilSimple();
+    let shell = '';
+    try {
+      shell = (typeof shellHTML === 'function') ? shellHTML()
+        .replace('id="topbar"', 'data-mc-topbar')
+        .replace('id="view"', 'class="mc-pv-view"') : '';
+    } catch (e) { shell = ''; }
+    if (shell && shell.includes('mc-pv-view')) {
+      cam.innerHTML = shell;
+      const v = cam.querySelector('.mc-pv-view');
+      if (v) v.innerHTML = contenu;
+      /* la topbar du shell est remplie comme dans paintView (hdrMesh en
+         Complet, hdrSimple en Simplifié) — aucun trou dans l'aperçu */
+      const tb = cam.querySelector('[data-mc-topbar]');
+      if (tb) {
+        tb.className = 'topbar hdr b';
+        try { tb.innerHTML = (mcSel === 'complet') ? hdrMesh() : hdrSimple(); } catch (e) {}
+      }
+    } else {
+      cam.innerHTML = contenu;
+    }
   } catch (e) { try { cam.innerHTML = ''; } catch (e2) {} }
   const cadre = scaler.parentElement;
   if (!cadre) return;
+  /* v3.2.18 — échelle EXACTE largeurCadre / largeurReelle :1280 px sur PC
+     (sidebar + colonne centrale + carte Garoua en entier),390 px sur
+     Mobile (tout l'écran bord à bord) — jamais de zoom, jamais de coupe. */
   const mobile = window.matchMedia('(max-width:767px)').matches;
-  const naturalW = mobile ? cadre.clientWidth : 1280;
+  const naturalW = mobile ? 390 : 1280;
   scaler.style.width = naturalW + 'px';
   const k = cadre.clientWidth / Math.max(1, naturalW);
   scaler.style.transform = 'scale(' + k + ')';
@@ -25581,14 +25786,9 @@ function mcMount() {
     requestAnimationFrame(() => {
       const h = cam.scrollHeight || cam.offsetHeight || 0;
       const cadreH = cadre.clientHeight || 0;
-      let kk = k || 1;
-      /* Si le contenu tient dans le cadre, on zoom légèrement : la caméra
-         doit TOUJOURS défilement en boucle (dépassement garanti ≈30 %). */
-      if (h > 0 && cadreH > 0 && h * kk <= cadreH + 40) {
-        kk = Math.min(1.4, (cadreH * 1.32) / h);
-        scaler.style.transform = 'scale(' + kk + ')';
-      }
-      const dep = Math.max(0, h - cadreH / kk);
+      const dep = Math.max(0, h - cadreH / (k || 1));
+      /* tient dans le cadre → vue fixe complète ; dépasse → défilement
+         doux de16 s (pauses de2,5 s en haut et en bas). */
       cam.style.setProperty('--cam', (-dep) + 'px');
       cam.classList.toggle('act', dep > 40);
     });
@@ -35931,31 +36131,24 @@ function viewAna2() {
 </script>
 <script>
 /* ============================================================
-   AGRICOM V3.2.5 — PAGE PROFIL : REFONTE VISUELLE (100 % DONNÉES RÉELLES)
+   AGRICOM V3.2.18 — PAGE PROFIL : REFONTE DESKTOP & MOBILE
+   (photo unique continue, cartes rounded-3xl,100 % données réelles)
 
    Règles tenues par ce module :
-   · AUCUNE valeur de démonstration n'est écrite ici. Chaque champ lit l'état
-     réel de l'utilisateur (state / Firebase / localStorage) et, si la donnée
-     n'existe pas, affiche « Non renseigné » (TX('profile.notset')) ou « — ».
-   · La logique métier n'est pas dupliquée : les bascules appellent les
-     fonctions existantes (typeChangerDepuisProfil, frDevenirFournisseur,
-     frRevenirClient, setLangue, pickImage, openProfilEdit, openSecteurs,
-     exporterFiche, openAide…), donc la sauvegarde est celle de l'application.
-   · Les navbars (mobile et desktop) ne sont pas touchées.
+   · AUCUNE valeur inventée : chaque champ lit state / Firebase /
+     localStorage ; sinon « Non renseigné » ou « — ».
+   · Les navbars (mobile et desktop) ne sont PAS touchées.
+   · La logique métier reste dans ses fonctions existantes
+     (openProfilEdit, typeChangerDepuisProfil, frDevenirFournisseur,
+     frRevenirClient, openSecteurs, setDashMode, exporterFiche,
+     ana2Exporter, logout, openAide, openNotifs…).
+   · Une SEULE balise <img> de fond (inset-0, object-cover, no-repeat)
+     + un SEUL dégradé vertical continu25 % →62 % →88 %.
    ============================================================ */
 
 const profNonRens = () => TX('profile.notset');      /* « Non renseigné » */
 
-/* état ouvert/fermé des trois onglets (un seul ouvert à la fois) */
-let PROF_TAB = 'reglages';
-function profTab(k) {
-  if (k !== 'reglages' && k !== 'filieres' && k !== 'badges') return;
-  PROF_TAB = k;
-  paintView('profil', { skeleton: false });
-}
-
-/* identifiant de compte : on n'invente rien. Firebase fournit l'uid réel ;
-   hors connexion on retombe sur le jeton local généré à la première ouverture. */
+/* identifiant de compte réel : Firebase uid, sinon jeton local stable */
 function profIdentifiant() {
   const uid = (typeof fb !== 'undefined' && fb && fb.uid) ? String(fb.uid) : '';
   if (uid) return 'Nº ' + uid.slice(0, 12).toUpperCase();
@@ -35967,284 +36160,387 @@ function profIdentifiant() {
   }
   return 'Nº ' + loc;
 }
-/* étiquettes de la langue active : « FR » en français, « EN » en anglais… */
-function profLangueCourt() {
-  const k = (typeof langueActive === 'function') ? langueActive() : 'fr';
-  const L = (typeof LANGUES !== 'undefined' && LANGUES[k]) ? LANGUES[k] : null;
-  return (L && L.court) ? L.court : String(k).toUpperCase().slice(0, 2);
-}
 
-/* anneau de progression : une seule mise en forme, trois usages */
-function profAnneau(id, valeur, max, centre, sous, variante) {
-  const pct = max > 0 ? Math.max(0, Math.min(1, valeur / max)) : 0;
-  const r = 26, c = 2 * Math.PI * r;
-  const arc = (c * pct).toFixed(2);
-  const total = variante === 'serie' ? '' : '';
-  return `<div class="prof-g prof-g-${variante}" data-jauge="${id}">
-    <svg viewBox="0 0 64 64" class="prof-g-svg" aria-hidden="true">
-      <circle cx="32" cy="32" r="${r}" class="prof-g-fond"/>
-      <circle cx="32" cy="32" r="${r}" class="prof-g-arc${pct > 0 ? '' : ' prof-g-vide'}"
-        stroke-dasharray="${arc} ${(c - Number(arc)).toFixed(2)}"
-        stroke-dashoffset="0" transform="rotate(-90 32 32)"/>
-    </svg>
-    <span class="prof-g-c">${centre}</span>
-    <small class="prof-g-s">${sous}</small>
-  </div>`;
-}
+/* ---------- données réelles centralisées ---------- */
+function prof3Donnees() {
+  const nom = (typeof nomAffiche === 'function' ? nomAffiche() : '') || profNonRens();
 
-/* pastille de filière réelle */
-function profPil(k) {
-  const L = (typeof ACT !== 'undefined' && ACT[k] && ACT[k].label) ? ACT[k].label : k;
-  const icone = (typeof ACT !== 'undefined' && ACT[k] && ACT[k].ic) ? ACT[k].ic : 'leaf';
-  return `<span class="prof-fil" data-filiere="${k}">${ic(icone, 'i13')}${esc(L)}</span>`;
-}
-
-function viewProfil2() {
-  const nom = (typeof nomAffiche === 'function' ? nomAffiche() : '');
-  const nomAfficheV = nom || profNonRens();
-
-  const doms = (typeof domainesActifs === 'function') ? domainesActifs() : [];
-  const nbDoms = doms.length;
-  /* les 10 domaines opérationnels : ACT contient aussi trois entrées
-     techniques (materiel, agronomie, pastoral) qui ne sont pas des filières. */
-  const HORS_FILIERES = ['materiel', 'agronomie', 'pastoral'];
-  const nbDomsTotal = (typeof ACT !== 'undefined')
-    ? Object.keys(ACT).filter(k => HORS_FILIERES.indexOf(k) < 0).length : 0;
-
-  /* une filière = un domaine qui porte au moins une fiche réelle */
-  const avecFiches = (typeof domainesActifsParcelle === 'function') ? domainesActifsParcelle() : [];
-  const nbFiches = Object.keys(state.filieres || {}).reduce((a, k) => a + ((state.filieres[k] || []).length), 0);
-
-  const serie = (typeof celebEtat === 'function') ? celebEtat().serie : 0;
-  const badges = (typeof celebBadgeListe === 'function') ? celebBadgeListe() : [];
-  const badgesOn = badges.filter(b => b.on).length;
-  const nbBadges = badges.length || 4;
-
-  /* lieux réels de l'utilisateur : ceux qu'il a saisis (state.lieux) ou le
-     lieu détecté / choisi. Aucun lieu par défaut n'est fabriqué. */
   const lieuBrut = (typeof LOCC === 'function') ? String(LOCC() || '') : '';
   const paysBrut = (() => {
-    const l = (state.lieux || []).filter(Boolean);
-    const premier = l.length ? (typeof l[0] === 'string' ? null : l[0]) : null;
-    if (premier && premier.pays) return String(premier.pays);
     try { const z = wxCurrentZone(); return (z && z.pays && z.pays !== 'Ma position') ? String(z.pays) : ''; } catch (e) { return ''; }
   })();
-  const lieu = (!lieuBrut || lieuBrut === 'Mon milieu') ? '' :
-    (paysBrut && lieuBrut.indexOf(paysBrut) < 0 ? lieuBrut + ', ' + paysBrut : lieuBrut);
+  const lieu = (!lieuBrut || lieuBrut === 'Mon milieu') ? ''
+    : (paysBrut && lieuBrut.indexOf(paysBrut) < 0 ? lieuBrut + ', ' + paysBrut : lieuBrut);
 
   const email = state.email || (state.auth && state.auth.email) || (state.user && state.user.email) || '';
   const tel = state.tel || '';
   const typeC = (typeof typeCompteActuel === 'function') ? typeCompteActuel() : '';
-  const typeLbl = typeC === 'entreprise' ? 'Entreprise' : typeC === 'particulier' ? 'Particulier' : profNonRens();
+  const typeLbl = typeC === 'entreprise' ? 'Entreprise' : typeC === 'particulier' ? 'Particulier' : '';
   const four = (typeof frEstFournisseur === 'function') ? frEstFournisseur() : false;
-  const reseauLbl = (typeof frRole === 'function') ? (four ? 'Fournisseur' : 'Client') : profNonRens();
-  const etatConn = state.demo ? 'Démo' : (state.authed ? 'Connecté' : 'Hors ligne');
+  const verifie = !!(state.auth && state.auth.verified);
 
-  /* photo : la vraie photo de profil si elle existe, sinon l'avatar réel du
-     compte ; si aucun des deux, on montre une initiale — jamais une photo
-     inventée. */
   const photo = state.photo || (typeof IMG !== 'undefined' ? IMG[state.avatar] : '') || '';
-  const initiale = (String(nomAfficheV).trim()[0] || '?').toUpperCase();
+  const initiale = (String(nom).trim()[0] || 'G').toUpperCase();
 
-  /* ---------------- corps des trois onglets ---------------- */
-  const corpsReglages = `
-    <div class="prof-cartes prof-cartes-2">
-      <section class="prof-carte" data-cle="activite">
-        <div class="prof-carte-h"><span class="prof-c-ic">${ic('users', 'i15')}</span>
-          <span class="prof-c-t"><strong>Activité</strong><small data-val="activite">${esc(typeLbl)}</small></span></div>
-        <div class="prof-seg2">${[['particulier', 'Particulier'], ['entreprise', 'Entreprise']].map(([k, l]) =>
-          `<button class="prof-seg2-b${typeC === k ? ' on' : ''}" data-type="${k}"
-            onclick="typeChangerDepuisProfil('${k}')" aria-pressed="${typeC === k}">${l}</button>`).join('')}</div>
-      </section>
+  const serie = (typeof celebEtat === 'function') ? celebEtat().serie : 0;
+  const badges = (typeof celebBadgeListe === 'function') ? celebBadgeListe() : [];
+  const badgesOn = badges.filter(b => b.on).length;
 
-      <section class="prof-carte" data-cle="reseau">
-        <div class="prof-carte-h"><span class="prof-c-ic">${ic('store', 'i15')}</span>
-          <span class="prof-c-t"><strong>Réseau</strong><small data-val="reseau">${esc(reseauLbl)}</small></span></div>
-        <div class="prof-seg2">${[['client', 'Client', 'frRevenirClient()'], ['fournisseur', 'Fournisseur', 'frDevenirFournisseur()']].map(([k, l, a]) =>
-          `<button class="prof-seg2-b${(k === 'fournisseur') === four ? ' on' : ''}" data-reseau="${k}"
-            onclick="${a}" aria-pressed="${(k === 'fournisseur') === four}">${l}</button>`).join('')}</div>
-      </section>
+  const S = (typeof surfaceTotale === 'function') ? surfaceTotale() : null;
+  const ha = S && S.ha > 0 ? Math.round(S.ha * 10) / 10 : null;
+  const conso = (typeof filiereConsoJour === 'function') ? filiereConsoJour() : null;
+  const eau = conso && conso.eau > 0 ? Math.round(conso.eau) : null;
 
-      <section class="prof-carte prof-carte-coord" data-cle="coords">
-        <div class="prof-carte-h"><span class="prof-c-ic">${ic('phone', 'i15')}</span>
-          <span class="prof-c-t"><strong>${TX('profile.phone')} &amp; ${TX('profile.email')}</strong>
-          <small data-val="coords">${esc(tel || email ? [tel, email].filter(Boolean).join(' · ') : profNonRens())}</small></span></div>
-        <div class="prof-coord">
-          <button class="prof-ligne" onclick="openProfilEdit('tel')" data-champ="tel">
-            <span class="prof-l-ic">${ic('phone', 'i14')}</span>
-            <span class="prof-l-t"><small>${TX('profile.phone')}</small><strong>${esc(tel || profNonRens())}</strong></span>
-            ${ic('right', 'i14')}
-          </button>
-          <button class="prof-ligne" onclick="openProfilEdit('email')" data-champ="email">
-            <span class="prof-l-ic">${ic('mail', 'i14')}</span>
-            <span class="prof-l-t"><small>${TX('profile.email')}</small><strong>${esc(email || profNonRens())}</strong></span>
-            ${ic('right', 'i14')}
-          </button>
-        </div>
-      </section>
+  const kg = (typeof kgDe === 'function')
+    ? (state.recoltes || []).reduce((a, r) => a + (kgDe(r) || 0), 0) : 0;
+  const TS = (typeof tachesStats === 'function') ? tachesStats() : { fait: 0, total: (state.taches || []).length };
+
+  return {
+    nom, lieu, email, tel, typeC, typeLbl, four, verifie, photo, initiale,
+    serie, badges, badgesOn, badgesTotal: badges.length || 4,
+    ha, eau, kg: Math.round(kg), tFaite: TS.fait, tTotal: TS.total,
+    id: (typeof profIdentifiant === 'function') ? profIdentifiant() : '',
+    saison: new Date().getFullYear(),
+    drapeauPhoto: (typeof IMG !== 'undefined' && IMG.mc_fond) || ''
+  };
+}
+
+/* ============================================================
+   MODALES / ACTIONS (vraies fonctions de l'app)
+   ============================================================ */
+
+/* Identité & Statut : nom + Particulier/Entreprise + Client/Fournisseur
+   + coordonnées — le formulaire réel de l'application. */
+function prof3Identite() {
+  const D = prof3Donnees();
+  openSheet('Identité &amp; Statut', `
+    <label class="field" style="cursor:text">${ic('user')}
+      <input id="pf-val" type="text" value="${esc(D.nom === profNonRens() ? '' : D.nom)}"
+        placeholder="Ex. Gilles kevin Hunter" aria-label="Nom complet">
+    </label>
+    <p class="tiny muted" style="margin:8px 0 14px">Nom complet affiché partout (enregistré sur le compte).</p>
+
+    <p class="tiny muted" style="margin:0 0 7px"><strong>Statut du compte</strong></p>
+    <div class="prof-seg2" style="margin-bottom:14px">
+      ${[['particulier', 'Particulier'], ['entreprise', 'Entreprise']].map(([k, l]) =>
+        `<button class="prof-seg2-b${D.typeC === k ? ' on' : ''}" aria-pressed="${D.typeC === k}"
+          onclick="typeChangerDepuisProfil('${k}');prof3Identite()">${l}</button>`).join('')}
     </div>
-    <button class="prof-gerer" onclick="openProfilEdit('tel')">${ic('edit', 'i14')} Gérer mes coordonnées</button>`;
 
-  const corpsFilieres = `
-    <div class="prof-fil-wrap" data-bloc="filieres">
-      ${nbDoms ? doms.map(profPil).join('') : `<span class="prof-vide">Aucune filière active pour le moment.</span>`}
+    <p class="tiny muted" style="margin:0 0 7px"><strong>Rôle réseau</strong></p>
+    <div class="prof-seg2" style="margin-bottom:14px">
+      ${[['client', 'Client', 'frRevenirClient()'], ['fournisseur', 'Fournisseur', 'frDevenirFournisseur()']].map(([k, l, a]) =>
+        `<button class="prof-seg2-b${(k === 'fournisseur') === D.four ? ' on' : ''}" aria-pressed="${(k === 'fournisseur') === D.four}"
+          onclick="${a};prof3Identite()">${l}</button>`).join('')}
     </div>
-    <div class="prof-resume">
-      <span>${nbDoms}/${nbDomsTotal} domaines actifs</span>
-      <span>${nbFiches} fiche${nbFiches > 1 ? 's' : ''} saisie${nbFiches > 1 ? 's' : ''}</span>
-    </div>
-    <button class="prof-gerer large" onclick="openSecteurs()">${ic('grid', 'i15')} Gérer mes filières</button>`;
 
-  const corpsBadges = `
-    <div class="prof-badges2" data-bloc="badges">
-      ${badges.map(b => `<span class="prof-badge2${b.on ? ' on' : ''}" data-badge="${b.k}" title="${esc(b.d)}">
-        ${ic(b.on ? 'check' : 'lock', 'i13')}<strong>${esc(b.l)}</strong></span>`).join('')}
+    <div class="prof-coord">
+      <button class="prof-ligne" onclick="openProfilEdit('tel')">
+        <span class="prof-l-ic">${ic('phone', 'i14')}</span>
+        <span class="prof-l-t"><small>Téléphone</small><strong>${esc(D.tel || profNonRens())}</strong></span>
+        ${ic('right', 'i14')}
+      </button>
+      <button class="prof-ligne" onclick="openProfilEdit('email')">
+        <span class="prof-l-ic">${ic('mail', 'i14')}</span>
+        <span class="prof-l-t"><small>E-mail</small><strong>${esc(D.email || profNonRens())}</strong></span>
+        ${ic('right', 'i14')}
+      </button>
     </div>
-    <div class="prof-resume"><span>Série réelle : ${serie} j</span><span>${badgesOn}/${nbBadges} badges</span></div>
-    <button class="prof-ligne" onclick="exporterFiche('bilan','')">
-      <span class="prof-l-ic">${ic('docs', 'i14')}</span>
-      <span class="prof-l-t"><small>Exporter mes données</small><strong>Bilan complet de l’exploitation</strong></span>
-      ${ic('right', 'i14')}
-    </button>
-    <button class="prof-ligne" onclick="openAide()">
-      <span class="prof-l-ic">${ic('info', 'i14')}</span>
-      <span class="prof-l-t"><small>${TX('profile.help')}</small><strong>Centre d’aide AGRICOM</strong></span>
-      ${ic('right', 'i14')}
+    <div class="sh-actions">
+      <button class="btn-lime" onclick="profilSave('nom')">Enregistrer le nom</button>
+      <button class="glass-btn" onclick="closeSheet()">Fermer</button>
+    </div>`);
+}
+
+/* Mode d'Affichage : bascule le mode GLOBAL (Simple ↔ Détaillé). */
+function prof3Mode() {
+  const complet = state.dashMode === 'complet';
+  try { setDashMode(complet ? 'simple' : 'complet'); } catch (e) {}
+  toast('Mode ' + (complet ? 'Simplifié' : 'Complet') + ' activé partout');
+  paintView('profil', { skeleton: false });
+}
+
+/* Alertes & Météo : raccourcis réels (Analyses, Calendrier, Notifications). */
+function prof3Alertes() {
+  openSheet('Alertes &amp; Météo', `
+    <div class="prof-coord">
+      <button class="prof-ligne" onclick="closeSheet();go('analyses')">
+        <span class="prof-l-ic">${ic('chart', 'i14')}</span>
+        <span class="prof-l-t"><small>Analyses &amp; Rendements</small><strong>Seuils, pluies et alertes</strong></span>
+        ${ic('right', 'i14')}
+      </button>
+      <button class="prof-ligne" onclick="closeSheet();openCalendrier()">
+        <span class="prof-l-ic">${ic('calendar', 'i14')}</span>
+        <span class="prof-l-t"><small>Calendrier</small><strong>Rappels et échéances</strong></span>
+        ${ic('right', 'i14')}
+      </button>
+      <button class="prof-ligne" onclick="closeSheet();openNotifs()">
+        <span class="prof-l-ic">${ic('bell', 'i14')}</span>
+        <span class="prof-l-t"><small>Notifications</small><strong>Centre de notifications</strong></span>
+        ${ic('right', 'i14')}
+      </button>
+    </div>
+    <div class="sh-actions"><button class="glass-btn" onclick="closeSheet()">Fermer</button></div>`);
+}
+
+/* Série « Bravo ! » : détail réel du système de célébration. */
+function prof3Serie() {
+  const D = prof3Donnees();
+  openSheet('Série &amp; Bravo !', `
+    <div style="text-align:center;padding:8px 0 4px">
+      <div class="prof3-grand">${D.serie}<small> jour${D.serie > 1 ? 's' : ''}</small></div>
+      <p class="tiny muted" style="margin:6px 0 0">Série réelle d'activité consécutive (système « Bravo ! »).</p>
+    </div>
+    <div class="prof-badges2" style="margin-top:12px">
+      ${D.badges.map(b => `<div class="prof-badge2${b.on ? ' on' : ''}">
+        <span class="prof-badge-ic">${ic(b.on ? 'check' : 'lock', 'i14')}</span>
+        <span class="prof-badge-t"><strong>${esc(b.l)}</strong><small>${esc(b.d)}</small></span>
+        <span class="prof-badge-e">${b.on ? 'Obtenu' : 'À débloquer'}</span>
+      </div>`).join('')}
+    </div>
+    <div class="sh-actions"><button class="glass-btn" onclick="closeSheet()">Fermer</button></div>`);
+}
+
+/* Badges : les4 badges réels « Bravo ! ». */
+function prof3Badges() {
+  const D = prof3Donnees();
+  openSheet(`Badges ${D.badgesOn}/${D.badgesTotal}`, `
+    <div class="prof-badges2">
+      ${D.badges.map(b => `<div class="prof-badge2${b.on ? ' on' : ''}">
+        <span class="prof-badge-ic">${ic(b.on ? 'check' : 'lock', 'i14')}</span>
+        <span class="prof-badge-t"><strong>${esc(b.l)}</strong><small>${esc(b.d)}</small></span>
+        <span class="prof-badge-e">${b.on ? 'Obtenu' : 'À débloquer'}</span>
+      </div>`).join('')}
+    </div>
+    <div class="sh-actions"><button class="glass-btn" onclick="closeSheet()">Fermer</button></div>`);
+}
+
+/* Fiche / partage du compte (QR écarté : aucune lib embarquée). */
+function prof3Fiche() {
+  const D = prof3Donnees();
+  openSheet('Fiche du compte', `
+    <div class="prof3-fiche">
+      <p><small>Nom</small><strong>${esc(D.nom)}</strong></p>
+      <p><small>Identifiant</small><strong>${esc(D.id)}</strong></p>
+      <p><small>Lieu</small><strong>${esc(D.lieu || profNonRens())}</strong></p>
+      <p><small>Téléphone</small><strong>${esc(D.tel || profNonRens())}</strong></p>
+      <p><small>E-mail</small><strong>${esc(D.email || profNonRens())}</strong></p>
+    </div>
+    <div class="sh-actions">
+      <button class="btn-lime" onclick="prof3Partager()">Partager</button>
+      <button class="glass-btn" onclick="closeSheet()">Fermer</button>
+    </div>`);
+}
+function prof3Partager() {
+  const D = prof3Donnees();
+  const txt = 'AGRICOM — ' + D.nom + (D.lieu ? ' · ' + D.lieu : '') + (D.id ? ' · ' + D.id : '');
+  try {
+    if (navigator.share) { navigator.share({ title: 'AGRICOM', text: txt }).catch(() => {}); return; }
+  } catch (e) {}
+  try { navigator.clipboard.writeText(txt); toast('Fiche copiée — collez-la où vous voulez'); }
+  catch (e) { toast('Partage indisponible sur ce navigateur'); }
+}
+
+/* Mot de passe : changement réel (Firebase) si le compte est connecté. */
+function prof3Mdp() {
+  openSheet('Mot de passe', `
+    <label class="field" style="cursor:text">${ic('lock')}
+      <input id="pf-mdp1" type="password" placeholder="Nouveau mot de passe (6 caractères min.)" aria-label="Nouveau mot de passe">
+    </label>
+    <label class="field" style="cursor:text;margin-top:9px">${ic('lock')}
+      <input id="pf-mdp2" type="password" placeholder="Confirmer le mot de passe" aria-label="Confirmer le mot de passe">
+    </label>
+    <div class="sh-actions">
+      <button class="btn-lime" onclick="prof3MdpSave()">Mettre à jour</button>
+      <button class="glass-btn" onclick="closeSheet()">Annuler</button>
+    </div>`);
+}
+function prof3MdpSave() {
+  const a = (($('#pf-mdp1') || {}).value || '').trim();
+  const b = (($('#pf-mdp2') || {}).value || '').trim();
+  if (a.length < 6) { toast('Le mot de passe doit faire au moins 6 caractères'); return; }
+  if (a !== b) { toast('Les deux mots de passe ne correspondent pas'); return; }
+  try {
+    const M = (typeof fb !== 'undefined' && fb && fb.mod) ? fb.mod : null;
+    const u = (typeof fb !== 'undefined' && fb && fb.user) ? fb.user : null;
+    if (M && u && typeof M.updatePassword === 'function' && u.email) {
+      /* le SDK expose updatePassword sur l'utilisateur courant */
+      const p = (u.updatePassword ? u.updatePassword(a) : Promise.reject(new Error('indisponible')));
+      Promise.resolve(p).then(() => { closeSheet(); toast('Mot de passe mis à jour'); })
+        .catch(() => toast('Connexion récente requise pour changer le mot de passe'));
+      return;
+    }
+    toast('Connexion requise pour changer le mot de passe');
+  } catch (e) { toast('Connexion requise pour changer le mot de passe'); }
+}
+
+/* Historique de session : dernière connexion réelle enregistrée + session. */
+function prof3Hist() {
+  const dern = state.derniereConnexion || 0;
+  const quand = dern ? new Date(dern).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' }) : '—';
+  const etat = state.demo ? 'Session de démonstration' : (state.authed ? 'Session active (connecté)' : 'Hors ligne');
+  openSheet('Historique de connexion', `
+    <div class="prof-coord">
+      <div class="prof-ligne statique">
+        <span class="prof-l-ic">${ic('check', 'i14')}</span>
+        <span class="prof-l-t"><small>Dernière connexion</small><strong>${esc(quand)}</strong></span>
+      </div>
+      <div class="prof-ligne statique">
+        <span class="prof-l-ic">${ic('user', 'i14')}</span>
+        <span class="prof-l-t"><small>Session actuelle</small><strong>${esc(etat)}</strong></span>
+      </div>
+      <div class="prof-ligne statique">
+        <span class="prof-l-ic">${ic('info', 'i14')}</span>
+        <span class="prof-l-t"><small>Identifiant membre</small><strong>${esc(profIdentifiant())}</strong></span>
+      </div>
+    </div>
+    <div class="sh-actions"><button class="glass-btn" onclick="closeSheet()">Fermer</button></div>`);
+}
+
+/* Export : CSV (analyses) + fiche bilan (archivée, imprimable). */
+function prof3Export() {
+  openSheet('Export de mes données', `
+    <div class="prof-coord">
+      <button class="prof-ligne" onclick="closeSheet();try{ana2Exporter()}catch(e){toast('Export indisponible')}">
+        <span class="prof-l-ic">${ic('docs', 'i14')}</span>
+        <span class="prof-l-t"><small>CSV</small><strong>Analyses &amp; Rendements (.csv)</strong></span>
+        ${ic('right', 'i14')}
+      </button>
+      <button class="prof-ligne" onclick="closeSheet();exporterFiche('bilan','')">
+        <span class="prof-l-ic">${ic('chart', 'i14')}</span>
+        <span class="prof-l-t"><small>Fiche</small><strong>Bilan complet de l'exploitation</strong></span>
+        ${ic('right', 'i14')}
+      </button>
+    </div>
+    <div class="sh-actions"><button class="glass-btn" onclick="closeSheet()">Fermer</button></div>`);
+}
+
+/* ============================================================
+   VUE
+   ============================================================ */
+function viewProfil2() {
+  const D = prof3Donnees();
+  const an = D.saison;
+
+  /* tuiles Paramètres du compte */
+  const tuile = (id, icone, titre, sous, action, val) => `
+    <button class="prof3-tile" id="${id}" onclick="${action}">
+      <span class="prof3-tile-ic">${ic(icone, 'i15')}</span>
+      <span class="prof3-tile-t"><strong>${titre}</strong><small>${sous}</small></span>
+      ${val ? `<span class="prof3-tile-v">${val}</span>` : ''}
+      <span class="prof3-tile-go">${ic('right', 'i13')}</span>
     </button>`;
 
+  const params = `
+    <section class="prof3-sec" aria-label="Paramètres du compte">
+      <h2 class="prof3-tit"><span class="d">Paramètres du compte</span><span class="m">Paramètres du compte</span></h2>
+      <div class="prof3-grid4">
+        ${tuile('t-identite', 'user', 'Identité &amp; Statut', D.typeLbl || 'Nom, statut, coordonnées', 'prof3Identite()', '')}
+        ${tuile('t-filieres', 'leaf', 'Filières Suivies', (typeof domainesActifs === 'function' ? domainesActifs().length : 0) + ' domaine(s) actif(s)', 'openSecteurs()', '')}
+        ${tuile('t-mode', 'sliders', "Mode d'Affichage", state.dashMode === 'complet' ? 'Mode Complet · Détaillé' : 'Mode Simplifié · Simple', 'prof3Mode()', '')}
+        ${tuile('t-alertes', 'alert', 'Alertes &amp; Météo', 'Analyses · Calendrier · Notifications', 'prof3Alertes()', '')}
+      </div>
+    </section>`;
+
+  /* tuiles Progression */
+  const progression = `
+    <section class="prof3-sec" aria-label="Progression réelle">
+      <h2 class="prof3-tit"><span class="d">Progression &amp; Activité Réelle</span><span class="m">Progression réelle</span></h2>
+      <div class="prof3-grid4">
+        ${tuile('t-serie', 'spark', 'Série', D.serie + ' jour' + (D.serie > 1 ? 's' : ''), 'prof3Serie()', D.serie + ' j')}
+        ${tuile('t-badges', 'check', 'Badges', 'Système « Bravo ! »', 'prof3Badges()', D.badgesOn + '/' + D.badgesTotal)}
+        ${tuile('t-recolte', 'wheat', 'Récolte', 'Total récolté', "setTabRecoltes('toutes');go('recoltes')", nbr(D.kg) + ' kg')}
+        ${tuile('t-taches', 'check', 'Tâches', 'Tâches &amp; Surfaces', "go('taches')", D.tFaite + '/' + D.tTotal)}
+      </div>
+    </section>`;
+
+  /* carte vedette : Exploitation Active */
+  const expo = `
+    <section class="prof3-expo" aria-label="Exploitation active">
+      <div class="prof3-expo-txt">
+        <span class="prof3-badge">EXPLOITATION ACTIVE</span>
+        <h3>${esc(D.lieu || profNonRens())} · Saison ${an}</h3>
+        <div class="prof3-kpis">
+          <span><strong>${D.ha != null ? nbr(D.ha, 1) : '—'}</strong><small>hectares suivis</small></span>
+          <span><strong>${D.eau != null ? nbr(D.eau) : '—'}</strong><small>litres / jour</small></span>
+        </div>
+        <button class="prof3-cta" onclick="go('accueil')">Tableau de bord ${ic('right', 'i14')}</button>
+      </div>
+      <div class="prof3-expo-img" aria-hidden="true">
+        <img src="${(typeof IMG !== 'undefined' && (IMG.w_agriculture || IMG.d_agriculture)) || ''}" alt="" decoding="async">
+      </div>
+    </section>`;
+
+  /* barre basse : Sécurité, Export & Session */
+  const securite = `
+    <section class="prof3-sec prof3-sec-bas" aria-label="Sécurité, export et session">
+      <h2 class="prof3-tit"><span class="d">Sécurité, Export &amp; Session</span><span class="m">Sécurité &amp; Session</span></h2>
+      <div class="prof3-lignes">
+        <button class="prof3-ligne" onclick="prof3Mdp()">
+          <span class="prof3-l-ic">${ic('lock', 'i15')}</span>
+          <span class="prof3-l-t"><strong>Mot de passe</strong><small>Changer le mot de passe du compte</small></span>
+          ${ic('right', 'i14')}
+        </button>
+        <button class="prof3-ligne" onclick="prof3Export()">
+          <span class="prof3-l-ic">${ic('docs', 'i15')}</span>
+          <span class="prof3-l-t"><strong>Export CSV / PDF</strong><small>Analyses (.csv) et bilan complet</small></span>
+          ${ic('right', 'i14')}
+        </button>
+        <button class="prof3-ligne" onclick="prof3Hist()">
+          <span class="prof3-l-ic">${ic('info', 'i15')}</span>
+          <span class="prof3-l-t"><strong>Historique de connexion</strong><small>${state.derniereConnexion ? esc(new Date(state.derniereConnexion).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) : '—'}</small></span>
+          ${ic('right', 'i14')}
+        </button>
+        <button class="prof3-ligne prof3-ligne-rouge" onclick="logout()">
+          <span class="prof3-l-ic">${ic('logout', 'i15')}</span>
+          <span class="prof3-l-t"><strong>${TX('profile.logout')}</strong><small>Fermer la session sur cet appareil</small></span>
+          ${ic('right', 'i14')}
+        </button>
+      </div>
+    </section>`;
+
+  /* en-tête centré */
+  const entete = `
+    <header class="prof3-id">
+      <div class="prof3-av avatar-edit">
+        ${D.photo ? `<img src="${esc(D.photo)}" alt="Photo de ${esc(D.nom)}">`
+                  : `<span class="prof3-av-init" aria-hidden="true">${esc(D.initiale)}</span>`}
+        <input type="file" id="img-profil" accept="image/*" hidden onchange="pickImage(this, 'profil:me')">
+        <button class="prof3-av-cam" onclick="document.getElementById('img-profil').click()" aria-label="Changer la photo de profil">${ic('camera', 'i14')}</button>
+      </div>
+      <h1 class="prof3-nom">${esc(D.nom)}${D.verifie ? `<span class="prof3-verif" title="E-mail vérifié">${ic('check', 'i12')} Vérifié</span>` : ''}</h1>
+      <p class="prof3-l1">${esc([D.typeLbl, D.lieu, D.id].filter(Boolean).map(x => x.toUpperCase()).join(' · ')) || profNonRens()}</p>
+      <p class="prof3-l2">${esc([D.tel, D.email].filter(Boolean).join(' · ') || profNonRens())}</p>
+      <div class="prof3-ronds">
+        <button class="prof3-rond" onclick="openProfilEdit('nom')" title="Modifier profil" aria-label="Modifier profil">${ic('edit', 'i16')}</button>
+        <button class="prof3-rond" onclick="prof3Fiche()" title="Partager / Fiche compte" aria-label="Partager ou fiche compte">${ic('share', 'i16')}</button>
+        <button class="prof3-rond" onclick="prof3Fiche()" title="Fiche du compte" aria-label="Fiche du compte">${ic('grid', 'i16')}</button>
+        <button class="prof3-rond" onclick="openAide()" title="Aide &amp; Préférences" aria-label="Aide et préférences">${ic('info', 'i16')}</button>
+      </div>
+    </header>`;
+
   return `
-  <div class="prof2 stag" data-vue="profil2">
-    <!-- 1. BANNIÈRE ------------------------------------------------------ -->
-    <section class="prof-hero">
-      <div class="prof-hero-fond" aria-hidden="true">
-        <picture>
-          <source media="(min-width:700px)" srcset="${(typeof AF_SPLASH_IMG_4K !== 'undefined' && AF_SPLASH_IMG_4K.afrique) || ''}" type="image/webp">
-          <img src="${(typeof AF_SPLASH_IMG !== 'undefined' && AF_SPLASH_IMG.afrique) || ''}" alt="" decoding="async">
-        </picture>
-        <span class="prof-hero-voile"></span>
-      </div>
-      <div class="prof-hero-barre">
-        <button class="prof-langue" onclick="profLangPlus()" aria-label="Changer de langue">
-          ${esc(profLangueCourt())} ${ic('chevDown', 'i12')}
-        </button>
-        <div class="prof-hero-actions">
-          <button class="prof-rond" onclick="profTab('badges')" title="Série" aria-label="Série">${ic('spark', 'i16')}</button>
-          <button class="prof-rond" onclick="openNotifs()" title="Notifications" aria-label="Notifications">${ic('bell', 'i16')}</button>
-          <button class="prof-rond" onclick="exporterFiche('bilan','')" title="Exporter mes données" aria-label="Exporter mes données">${ic('docs', 'i16')}</button>
+  <div class="prof3 stag" data-vue="profil3">
+    <!-- fond PHOTO UNIQUE continue + dégradé vertical continu -->
+    <img class="prof3-bg" src="${esc(D.drapeauPhoto)}" alt="" decoding="async">
+    <span class="prof3-voile" aria-hidden="true"></span>
+
+    <div class="prof3-inner">
+      <!-- barre haute : fil d'Ariane (desktop) + langue + paramètres -->
+      <div class="prof3-top">
+        <nav class="prof3-fil" aria-label="Fil d'Ariane">AGRICOM · Mon Espace &gt; Profil</nav>
+        <div class="prof3-top-d">
+          ${pillLangueHTML('prof3-lang')}
+          <button class="prof3-top-ic" onclick="openAide()" aria-label="Paramètres" title="Paramètres">${ic('sliders', 'i15')}</button>
         </div>
       </div>
 
-      <!-- 2. AVATAR & IDENTITÉ ------------------------------------------- -->
-      <div class="prof-id2">
-        <div class="prof-av2 avatar-edit">
-          ${photo ? `<img src="${esc(photo)}" alt="Photo de ${esc(nomAfficheV)}">`
-                  : `<span class="prof-av2-vide" aria-hidden="true">${esc(initiale)}</span>`}
-          <input type="file" id="img-profil" accept="image/*" hidden onchange="pickImage(this, 'profil:me')">
-          <button class="prof-av2-b" onclick="document.getElementById('img-profil').click()" aria-label="Changer la photo de profil">${ic('camera', 'i14')}</button>
-        </div>
-        <h2 class="prof-nom2" data-val="nom">${esc(nomAfficheV)}</h2>
-        <p class="prof-meta2">
-          <span data-val="lieu">${esc(lieu || profNonRens())}</span>
-          <span class="prof-sep">·</span>
-          <span class="id-mono" data-val="id">${esc(profIdentifiant())}</span>
-        </p>
-        <p class="prof-sous2" data-val="sous">${esc([typeLbl, reseauLbl, etatConn].join(' · '))}</p>
-      </div>
-    </section>
-
-    <!-- 3. ONGLETS ----------------------------------------------------- -->
-    <nav class="prof-onglets" role="tablist" aria-label="Profil">
-      ${[['reglages', 'Réglages'], ['filieres', 'Filières'], ['badges', 'Badges']].map(([k, l]) =>
-        `<button class="prof-onglet${PROF_TAB === k ? ' on' : ''}" role="tab" data-onglet="${k}"
-          aria-selected="${PROF_TAB === k}" onclick="profTab('${k}')">${l}</button>`).join('')}
-    </nav>
-
-    <!-- 4. GRILLE PC : colonne gauche (jauges + badges) / droite (réglages + filières + sécurité) -->
-    <div class="prof-grille">
-
-    <!-- colonne GAUCHE -->
-    <div class="prof-col prof-col-g">
-    <section class="prof-carte prof-carte-jauges" aria-label="Repères réels">
-    <h3 class="prof-h3">${ic('chart', 'i14')} Statistiques &amp; Progression</h3>
-    <div class="prof-jauges">
-      ${profAnneau('filieres', nbDoms, nbDomsTotal || 10, nbDoms + '/' + (nbDomsTotal || 10), 'Filières', 'arc')}
-      ${profAnneau('serie', Math.min(serie, 30), 30, serie + ' j', 'Série', 'serie')}
-      ${profAnneau('badges', badgesOn, nbBadges, badgesOn + '/' + nbBadges, 'Badges', 'arc')}
+      ${entete}
+      ${params}
+      ${expo}
+      ${progression}
+      ${securite}
     </div>
-    </section>
-
-    <!-- carte « Mes filières actives » (réelle) -->
-    <section class="prof-carte prof-carte-filieres">
-      <h3 class="prof-h3">${ic('leaf', 'i14')} Mes filières actives <span>${nbDoms}/${nbDomsTotal}</span></h3>
-      <div class="prof-fil-wrap" data-bloc="filieres-bas">
-        ${nbDoms ? doms.map(profPil).join('') : `<span class="prof-vide">Aucune filière active pour le moment.</span>`}
-      </div>
-      <button class="prof-gerer" onclick="openSecteurs()">${ic('grid', 'i14')} Gérer mes filières</button>
-    </section>
-
-    <!-- carte « Badges, Export & Assistance » : flex-1 pour fermer la colonne -->
-    <section class="prof-carte prof-carte-badges">
-      <h3 class="prof-h3">${ic('spark', 'i14')} Badges, Export &amp; Assistance <span>${badgesOn}/${nbBadges}</span></h3>
-      <div class="prof-badges2" data-bloc="badges">
-        ${badges.map(b => `<div class="prof-badge2${b.on ? ' on' : ''}" data-badge="${b.k}">
-          <span class="prof-badge-ic">${ic(b.on ? 'check' : 'lock', 'i14')}</span>
-          <span class="prof-badge-t"><strong>${esc(b.l)}</strong><small>${esc(b.d)}</small></span>
-          <span class="prof-badge-e">${b.on ? 'Obtenu' : 'À débloquer'}</span>
-        </div>`).join('')}
-      </div>
-      <div class="prof-resume"><span>Série réelle : ${serie} j</span><span>${badgesOn}/${nbBadges} badges obtenus</span></div>
-      <div class="prof-actions">
-        <button class="prof-ligne" onclick="exporterFiche('bilan','')">
-          <span class="prof-l-ic">${ic('docs', 'i14')}</span>
-          <span class="prof-l-t"><small>Exporter</small><strong>Mes données (bilan PDF)</strong></span>
-          ${ic('right', 'i14')}
-        </button>
-        <button class="prof-ligne" onclick="openAide()">
-          <span class="prof-l-ic">${ic('info', 'i14')}</span>
-          <span class="prof-l-t"><small>${TX('profile.help')}</small><strong>Centre d’aide AGRICOM</strong></span>
-          ${ic('right', 'i14')}
-        </button>
-      </div>
-    </section>
-    </div>
-
-    <!-- colonne DROITE -->
-    <div class="prof-col prof-col-d">
-
-    <!-- carte « Activité & Paramètres » -->
-    <section class="prof-carte prof-carte-reglages">
-      <h3 class="prof-h3">${ic('sliders', 'i14')} Activité &amp; Paramètres</h3>
-      <div class="prof-corps" data-onglet-actif="${PROF_TAB}">
-        ${PROF_TAB === 'reglages' ? corpsReglages : PROF_TAB === 'filieres' ? corpsFilieres : corpsBadges}
-      </div>
-    </section>
-
-    <!-- carte « Sécurité & Compte » : ferme la colonne droite à la même hauteur -->
-    <section class="prof-carte prof-carte-securite">
-      <h3 class="prof-h3">${ic('lock', 'i14')} Sécurité &amp; Compte</h3>
-      <div class="prof-coord">
-        <div class="prof-ligne statique">
-          <span class="prof-l-ic">${ic('check', 'i14')}</span>
-          <span class="prof-l-t"><small>Statut de connexion</small><strong data-val="statut">${esc(etatConn)}</strong></span>
-        </div>
-        <div class="prof-ligne statique">
-          <span class="prof-l-ic">${ic('user', 'i14')}</span>
-          <span class="prof-l-t"><small>Identifiant membre</small><strong data-val="id2">${esc(profIdentifiant())}</strong></span>
-        </div>
-        
-      </div>
-      <div class="prof-actions">
-        <button class="prof-ligne" onclick="openPrivacy()">
-          <span class="prof-l-ic">${ic('lock', 'i14')}</span>
-          <span class="prof-l-t"><small>${TX('profile.privacy')}</small><strong>${TX('profile.privacy_d')}</strong></span>
-          ${ic('right', 'i14')}
-        </button>
-      </div>
-    </section>
-    </div>
-    </div>
-
-    <button class="prof-sortie" onclick="logout()">${ic('logout', 'i15')} ${TX('profile.logout')}</button>
   </div>
   ${secFoot()}`;
 }
