@@ -5588,7 +5588,8 @@ body.route-af #view > *{margin:0!important;max-width:none!important}
    Terre → AGRICOM. Séquence pilotée par le temps dans splash26.js.
    Aucune API d'animation : opacity / transform / attributs SVG, 60 FPS.
    ============================================================ */
-.a26{position:fixed;inset:0;z-index:120;overflow:hidden;background:#04110a;
+/* v3.2.18 spec : plein écran fixed z-[9999], fond émeraude profond #050a07 */
+.a26{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#050a07;
   will-change:opacity;transform-origin:50% 50%;contain:layout paint style}
 /* — 1. grille 2×2 : zéro bordure, zéro gouttière — */
 .a26-grille{position:absolute;inset:0;z-index:1;display:grid;
@@ -13503,7 +13504,7 @@ const A26 = {
      4 060 ms (photo 3 600 + fondu 460). On tient ce dernier petit cercle
      ET sa dernière image pendant 800 ms avant que l'orbite ne se dissolve
      vers « AGRICOM ». Toute la fin de séquence est décalée d'autant. */
-  total: 10360,
+  total: 8300,
   globeFin: 900,        /* halo + globe : 0 → 0,90 s                          */
   photoK: 1200,         /* 1re photo ; puis 2,0 / 2,8 / 3,6 s                  */
   photoPas: 800,
@@ -13520,8 +13521,10 @@ const A26 = {
   morphEcart: 70,       /* décalage progressif par tracé                      */
   texteT0: 6260,        /* badge + sous-titre + barre : 6,26 → 7,26 s         */
   texteFin: 7260,
-  sortieT0: 9560,       /* fondu de sortie : 9,56 → 10,36 s                   */
-  sortieFin: 10360
+  /* v3.2.18 spec — fin de séquence : le titre (morphing des tracés) est
+     complet à7750, puis fondu de sortie350 ms et démontage immédiat. */
+  sortieT0: 7950,       /* fondu de sortie :7,95 →8,30 s (350 ms)            */
+  sortieFin: 8300
 };
 const A26_ORBITE = 0.48;   /* rad/s */
 const A26_DEFILE = 9;      /* unités/s : la sphère tourne lentement (rotation, pas défilement) */
@@ -13804,6 +13807,24 @@ function startSplash26() {
      l'ancien code consommait ce temps avant même le premier pixel — la fin du
      morphing et la sortie étaient alors tronquées. */
   requestAnimationFrame(() => { requestAnimationFrame(() => { a26T0 = performance.now(); a26Raf = requestAnimationFrame(boucle); }); });
+  /* v3.2.18 spec — PRÉCHARGEMENT SILENCIEUX (Promise.allSettled) : les assets
+     essentiels se décodent EN PARALLÈLE de l'animation, sans jamais bloquer la
+     transition de fin (aucun await, aucun rejet non traité). */
+  try {
+    if (typeof Promise !== 'undefined' && typeof Promise.allSettled === 'function') {
+      Promise.allSettled(['q1', 'q2', 'q3', 'q4', 'm1', 'm2', 'm3', 'm4'].map(function (cle) {
+        var variante = (a26Leger && /^q[1-4]$/.test(cle)) ? cle + 'm' : cle;
+        var u = '';
+        try { u = (typeof IMG !== 'undefined' && (IMG[variante] || IMG[cle])) || ''; } catch (e) {}
+        if (!u) return Promise.resolve();
+        var im = new Image(); im.decoding = 'async'; im.src = u;
+        return (typeof im.decode === 'function') ? im.decode().catch(function () {}) : Promise.resolve();
+      }));
+    }
+  } catch (e) {}
+  /* v3.2.18 spec — SÉCURITÉ ANTI-BLOCAGE :4,5 s après la fin théorique de la
+     séquence, le filet a26Secours() s'exécute si le splash est encore monté. */
+  setTimeout(function () { try { a26Secours(); } catch (e) {} }, A26.total + 4500);
   /* v2.86.0 — chaque attribut n'est écrit QUE s'il change vraiment.
      Avant, la boucle réécrivait ~35 attributs SVG/image frame : sur un téléphone
      modeste, le moteur de rendu recalculait le chemin à chaque fois. */
@@ -13941,6 +13962,27 @@ function a26Demonter() {
   if (!root) return;
   root.style.display = 'none';
   root.remove();                    /* démonté : plus aucun noeud splash dans le DOM */
+}
+/* v3.2.18 spec — FILET ANTI-BLOCAGE (fonction globale, testable) :
+   démontage SYSTÉMATIQUE du splash4,5-5 s après la fin de la séquence s'il est
+   encore monté (rAF throttlé en arrière-plan, erreur runtime, animation figée) :
+   fade-out fluide350 ms, retrait complet du DOM, écran suivant immédiat.
+   Jamais d'écran noir, jamais de boucle infinie. */
+function a26Secours() {
+  try {
+    if (splashFinished) return;                    /* déjà terminé proprement */
+    var racine = document.getElementById('splash');
+    if (!racine) {                                 /* plus de splash : on affiche l'écran suivant */
+      try { if (state.screen === 'splash') afterSplash(); } catch (e) {}
+      return;
+    }
+    racine.style.transition = 'opacity 350ms ease-out';
+    racine.style.opacity = '0';
+    setTimeout(function () {
+      try { a26Demonter(); } catch (e) {}
+      try { if (state.screen === 'splash') afterSplash(); } catch (e) {}
+    }, 370);
+  } catch (e) {}
 }
 function stopSplash26() {
   a26Actif = false;
