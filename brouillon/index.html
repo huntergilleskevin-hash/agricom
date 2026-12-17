@@ -9497,6 +9497,27 @@ body.view-dash-simple{background:#050a07}
 }
 
 </style>
+<!-- v3.2.19 — anti-cache de livraison : si le navigateur sert un ancien shell
+     (cache HTTP GitHub Pages ou coquille SW antérieure), la version du sw.js
+     distant est comparée à celle embarquée ; une seule fois, un rechargement
+     busté (?maj=) force la dernière version. Garde sessionStorage : aucune boucle. -->
+<script>
+(function () {
+  try {
+    var mien = "v64";
+    fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/VERSION\s*=\s*['"]([^'"]+)['"]/);
+      if (!m) return;
+      if (m[1] !== mien && !sessionStorage.getItem("agricom_v")) {
+        sessionStorage.setItem("agricom_v", "1");
+        location.replace(location.pathname + "?maj=" + Date.now());
+      } else if (m[1] === mien) {
+        sessionStorage.removeItem("agricom_v");
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div id="root"></div>
