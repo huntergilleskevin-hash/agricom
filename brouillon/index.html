@@ -13500,31 +13500,30 @@ function a26DoitAfficher() {
 
 /* ---------- horloge de la séquence (ms) ---------- */
 const A26 = {
-  /* v3.2.2 — PAUSE DEMANDÉE : le 4ᵉ médaillon est complètement posé à
-     4 060 ms (photo 3 600 + fondu 460). On tient ce dernier petit cercle
-     ET sa dernière image pendant 800 ms avant que l'orbite ne se dissolve
-     vers « AGRICOM ». Toute la fin de séquence est décalée d'autant. */
-  total: 8300,
-  globeFin: 900,        /* halo + globe : 0 → 0,90 s                          */
-  photoK: 1200,         /* 1re photo ; puis 2,0 / 2,8 / 3,6 s                  */
-  photoPas: 800,
-  pauseT0: 4060,        /* dernier cercle + dernière image, pleinement posés  */
-  pauseMs: 800,         /* …tenus 800 ms (cahier des charges : 700–900)       */
-  orbiteDepart: 4860,   /* orbite + médaillons s'effacent : 4,86 → 5,41 s     */
-  orbiteFin: 5410,
-  rotaT0: 260,          /* rotation du globe : 0,26 → 4,75 s (241 images)    */
+  /* v3.2.18 INTERVENTION — minutage autonome imposé (indépendant du rAF,
+     du réseau, de Firebase/SW, exécuté une seule fois) :
+     t=0 affichage · t=2200 dernière sphère posée + pause800 · t=3000 révélation
+     du titre AGRICOM · t=4000 fondu de sortie350 ms · t=4350 démontage
+     INCONDITIONNEL de #splash puis écran suivant. */
+  total: 4350,
+  globeFin: 900,        /* halo + globe :0 →0,90 s (inchangé)                */
+  photoK: 540,          /* sphères :540 /940 /1340 /1740 + fondu460 →2200   */
+  photoPas: 400,
+  pauseT0: 2200,        /* dernière sphère posée (1740 + fondu460)           */
+  pauseMs: 800,         /* …pause nette de800 ms → titre à3000 (700–900)     */
+  orbiteDepart: 3000,   /* orbite + sphères s'effacent après la pause        */
+  orbiteFin: 3350,
+  rotaT0: 260,          /* rotation continue du globe (241 images)           */
   rotaDuree: 4490,
-  sphereDepart: 4810,   /* sphère + continents se dissolvent : 4,81 → 5,66 s  */
-  sphereFin: 5660,
-  morphT0: 5360,        /* tracés : Terre → lettres, 1900 ms chacun           */
-  morphDuree: 1900,
-  morphEcart: 70,       /* décalage progressif par tracé                      */
-  texteT0: 6260,        /* badge + sous-titre + barre : 6,26 → 7,26 s         */
-  texteFin: 7260,
-  /* v3.2.18 spec — fin de séquence : le titre (morphing des tracés) est
-     complet à7750, puis fondu de sortie350 ms et démontage immédiat. */
-  sortieT0: 7950,       /* fondu de sortie :7,95 →8,30 s (350 ms)            */
-  sortieFin: 8300
+  sphereDepart: 2150,   /* Terre → anneau vert (le « O » du titre)          */
+  sphereFin: 2850,
+  morphT0: 2200,        /* tracés Terre → lettres pendant la pause           */
+  morphDuree: 650,      /* dernier tracé :2200 +6×25 +650 =3000 pile        */
+  morphEcart: 25,
+  texteT0: 3000,        /* RÉVÉLATION titre AGRICOM (badge + sous-titre + barre) */
+  texteFin: 3400,
+  sortieT0: 4000,       /* fondu de sortie autonome (spec t=4000)            */
+  sortieFin: 4350       /* …350 ms → démontage inconditionnel (t=4350)       */
 };
 const A26_ORBITE = 0.48;   /* rad/s */
 const A26_DEFILE = 9;      /* unités/s : la sphère tourne lentement (rotation, pas défilement) */
@@ -13822,8 +13821,26 @@ function startSplash26() {
       }));
     }
   } catch (e) {}
-  /* v3.2.18 spec — SÉCURITÉ ANTI-BLOCAGE :4,5 s après la fin théorique de la
-     séquence, le filet a26Secours() s'exécute si le splash est encore monté. */
+  /* v3.2.18 INTERVENTION — MINUTAGE AUTONOME INCONDITIONNEL (spec) :
+     des setTimeout uniques planifiés à t=0, totalement indépendants du rAF,
+     du réseau, de Firebase et du service worker. */
+  setTimeout(function () {                                        /* t=4000 : fondu */
+    try {
+      var r = document.getElementById('splash');
+      if (r && !splashFinished) {
+        r.style.transition = 'opacity 350ms ease-out';
+        r.style.opacity = '0';
+      }
+    } catch (e) {}
+  }, 4000);
+  setTimeout(function () {                                        /* t=4350 : DÉMONTAGE INCONDITIONNEL */
+    try {
+      if (splashFinished) return;              /* déjà terminé proprement par la boucle */
+      try { a26Demonter(); } catch (e) {}
+      try { if (state.screen === 'splash') afterSplash(); } catch (e) {}   /* écran suivant */
+    } catch (e) {}
+  }, 4350);
+  /* filet de fond : si4350 n'a pas suffi (cas extrême), a26Secours() relance */
   setTimeout(function () { try { a26Secours(); } catch (e) {} }, A26.total + 4500);
   /* v2.86.0 — chaque attribut n'est écrit QUE s'il change vraiment.
      Avant, la boucle réécrivait ~35 attributs SVG/image frame : sur un téléphone
