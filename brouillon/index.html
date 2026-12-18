@@ -9598,16 +9598,17 @@ body.view-dash-simple{background:#050a07}
 .rc1-badge{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:#0b1611;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}
 .rc1-badge strong{font-size:13px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
 .rc1-badge span{font-size:9px;color:#74e82a;font-weight:700;line-height:1.15}
-.rc1-surfpill{position:absolute;right:14px;top:46px;background:rgba(255,255,255,.94);color:#0b120e;border-radius:999px;padding:6px 10px;font:800 11px/1 inherit;z-index:2;white-space:nowrap}
+.rc1-surfpill{position:absolute;right:18px;top:46px;background:rgba(255,255,255,.85);color:#08120d;border-radius:999px;padding:5px 9px;font-family:inherit;font-size:10.5px;font-weight:600;line-height:1;z-index:2;white-space:nowrap}
 .rc1-dialzone{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
-.rc1-dial{width:142px;height:80px;display:block}
+.rc1-dial{width:142px;height:66px;display:block}
 .rc1-saison{font-size:11px;color:rgba(234,246,238,.72);font-weight:600}
 .rc1-racc3{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:2px}
 .rc1-racc3 button{appearance:none;border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;color:#fff}
 .rc1-racc3 .r3-l,.rc1-racc3 .r3-d{width:44px;height:44px;background:rgba(255,255,255,.1)}
-.rc1-racc3 .r3-c{width:56px;height:56px;background:#13221a;border:2px solid #74e82a}
+.rc1-racc3 .r3-c{width:56px;height:56px;background:#1f3328;border:0;position:relative}
 .rc1-racc3 svg{width:18px;height:18px;position:static;margin:0}
-.rc1-racc3 .r3-c svg{width:22px;height:22px}
+.rc1-racc3 .r3-c svg:not(.r3-ring){width:22px;height:22px}
+.rc1-racc3 .r3-ring{position:absolute;inset:0;width:100%;height:100%}
 
 /* ============================================================
    PAGE 2/4 — Bilan Récoltes · crème, capsules pastel, zéro cadre
@@ -28527,6 +28528,8 @@ function recCarrouselHTML() {
         <button onclick="setDashMode('complet')">Détaillé</button>
       </span></div>`;
   const fmt = function (n) { return nbr(Math.round(n)); };
+  /* micro-finition : espace fine des milliers (U+202F) sur les grands nombres */
+  const fmtDevF = function (m) { return fmtDev(m).replace(/ /g, '\u202f'); };
   let kgVeg = 0, kgAni = 0;
   D.actifs.forEach(function (k) { const x = D.FS.secteurs[k]; if (!x) return; if (ftEstAnimal(k)) kgAni += x.kg || 0; else kgVeg += x.kg || 0; });
   const pctVeg = (kgVeg + kgAni) > 0 ? Math.round((kgVeg / (kgVeg + kgAni)) * 100) : 0;
@@ -28564,14 +28567,10 @@ function recCarrouselHTML() {
   const kgProd = cat1 === 'animal' ? kgAni : cat1 === 'vegetal' ? kgVeg : (kgVeg + kgAni);
   const prodTxt = fmt(kgProd);
   const prodLib = cat1 === 'animal' ? 'Animal' : cat1 === 'vegetal' ? 'Végétal' : (esc(D.libCult) + (ftEstAnimal(D.domPr) ? '' : ' Végétal'));
-  const arcLen = 157.08;
-  const arcOff = (arcLen * (100 - pctVeg) / 100).toFixed(1);
-  const ticks = [10, 20, 30, 40, 50, 60, 70, 80, 90].map(function (t) {
-    const a = Math.PI * (1 - t / 100);
-    const x1 = 60 + 50 * Math.cos(a), y1 = 60 - 50 * Math.sin(a);
-    const x2 = 60 + 43 * Math.cos(a), y2 = 60 - 43 * Math.sin(a);
-    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,.26)" stroke-width="1.4" stroke-linecap="round"/>`;
-  }).join('');
+  /* — micro-finition v5.1 : arche plate posée DANS la zone sombre — */
+  const arcF = Math.max(0, Math.min(100, pctVeg));
+  const arcPtX = (60 + 48 * Math.cos(Math.PI * (1 - arcF / 100))).toFixed(1);
+  const arcPtY = (48 - 16 * Math.sin(Math.PI * (1 - arcF / 100))).toFixed(1);
   const carte1 = `
     <article class="rc1">
       <div class="rc1-l1">
@@ -28592,11 +28591,11 @@ function recCarrouselHTML() {
         <i class="rc1-filet"></i>
         <div class="rc1-col">
           <span>Dépenses</span>
-          <strong>${fmtDev(D.totalDep)}</strong>
+          <strong>${fmtDevF(D.totalDep)}</strong>
           <small>${esc(D.depLabel)}</small>
         </div>
       </div>
-      <div class="rc1-marge">Marge nette · <b>${fmtDev(D.marge)}</b></div>
+      <div class="rc1-marge">Marge nette · <b>${fmtDevF(D.marge)}</b></div>
       <div class="rc1-mid">
         <svg class="rc1-arche" viewBox="0 0 390 260" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,45 Q195,-15 390,45 L390,145 Q195,95 0,145 Z" fill="#74e82a"/>
@@ -28609,15 +28608,15 @@ function recCarrouselHTML() {
         </div>
         <div class="rc1-surfpill">${D.haTxt}</div>
         <div class="rc1-dialzone">
-          <svg class="rc1-dial" viewBox="0 0 120 68" aria-hidden="true">
-            <path d="M10,60 A50,50 0 0,1110,60" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7" stroke-linecap="round"/>
-            <path d="M10,60 A50,50 0 0,1110,60" fill="none" stroke="#74e82a" stroke-width="7" stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${arcOff}"/>
-            ${ticks}
+          <svg class="rc1-dial" viewBox="0 0 120 56" aria-hidden="true">
+            <path d="M12,48 A48,16 0 0,1108,48" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="2 5.5"/>
+            <path d="M12,48 A48,16 0 0,1108,48" fill="none" stroke="#74e82a" stroke-width="5.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${arcF.toFixed(1)} ${(100 - arcF).toFixed(1)}"/>
+            <circle cx="${arcPtX}" cy="${arcPtY}" r="3.2" fill="#74e82a"/>
           </svg>
           <div class="rc1-saison">Saison ${D.saison} · ${D.haTxt}</div>
           <div class="rc1-racc3">
             <button class="r3-l" onclick="recCat1()" title="Filtrer Végétal / Animal">${ic(cat1 === 'animal' ? 'cow' : 'leaf', 'i15')}</button>
-            <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes">${ic('chart')}</button>
+            <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><svg class="r3-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="#1f3328" stroke-width="3"/><circle cx="28" cy="28" r="25" fill="none" stroke="#74e82a" stroke-width="3" stroke-linecap="round" stroke-dasharray="109.96 47.12" transform="rotate(-90 28 28)"/></svg>${ic('chart')}</button>
             <button class="r3-d" onclick="recGo(3)" title="Ouvrir Mes Récoltes">${ic('grid', 'i15')}</button>
           </div>
         </div>
