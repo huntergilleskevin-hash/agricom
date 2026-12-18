@@ -9496,6 +9496,149 @@ body.view-dash-simple{background:#050a07}
   .prof3-tit .m{display:none}
 }
 
+/* ============================================================
+   v3.2.19 — Récoltes & Finances · Mode Simplifié MOBILE :
+   carrousel swipable des4 cartes exactes (Récoltes & Finances,
+   Bilan Récoltes, Classement Filières, Mes Récoltes).
+   AUCUNE règle ci-dessous ne touche la navbar mobile, la version
+   Desktop de la page, ni aucune autre section.
+   ============================================================ */
+
+/* — bascule d'affichage : le carrousel ne vit que sur Mobile EN Mode Simplifié
+     (la grille Desktop reste telle quelle, et le Mode Détaillé mobile aussi) — */
+.rec-carrousel{display:none}
+@media (max-width:767.98px){
+  .rec-simple .rec-carrousel{display:block}
+  .rec-simple + .rec-modele{display:none}   /* frère suivant : le modèle reste en Desktop et en Mode Détaillé */
+}
+
+/* — conteneur : pb-28 (112px) au-dessus de la navbar mobile — */
+.rec-carrousel{padding:4px 0 112px;position:relative}
+
+/* — pilule [ Simple | Détaillé ] — */
+.rec-pil-mode{display:flex;justify-content:center;margin:2px 0 12px}
+.rec-pil-mode .grp{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;gap:2px}
+.rec-pil-mode button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.66);font:600 12px/1 inherit;letter-spacing:.02em;padding:8px 16px;border-radius:999px;cursor:pointer}
+.rec-pil-mode button.on{background:#fff;color:#0b120e}
+
+/* — carrousel : snap horizontal, zéro débordement — */
+.rec-scroll{display:flex;width:100%;height:clamp(360px,calc(100vh - 392px),640px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.rec-scroll::-webkit-scrollbar{display:none}
+.rec-slide{width:100%;flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 12px 6px;box-sizing:border-box;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.rec-slide::-webkit-scrollbar{display:none}
+.rec-slide>.rc1,.rec-slide>.rc2,.rec-slide>.rc3,.rec-slide>.rc4{min-height:0;height:100%}
+
+/* — indicateurs : pilule clignotante douce +4 points cliquables — */
+.rec-indic{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.rec-indic-pill{font:600 12.5px/1 inherit;color:#0b120e;background:#74e82a;border-radius:999px;padding:9px 16px;animation:recPulse 2.2s ease-in-out infinite}
+@keyframes recPulse{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.62;transform:translateY(-1px)}}
+.rec-dots{display:inline-flex;gap:9px;align-items:center}
+.rec-dots button{appearance:none;border:0;background:transparent;padding:4px 2px;cursor:pointer;color:rgba(255,255,255,.38);font-size:13px;line-height:1}
+.rec-dots button.on{color:#74e82a}
+
+/* ============================================================
+   CARTE 1/4 — Récoltes & Finances · synthèse instantanée
+   ============================================================ */
+.rc1{position:relative;background:#050a07;border-radius:28px;padding:18px 16px 0;overflow:hidden;color:#eaf6ee;border:1px solid rgba(116,232,42,.14);min-height:430px;display:flex;flex-direction:column}
+.rc1-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rc1-top h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.rc1-top p{margin:3px 0 0;font-size:11.5px;color:rgba(234,246,238,.6)}
+.rc1-btns{display:flex;gap:8px}
+.rc1-pill-w,.rc1-pill-d{appearance:none;border:0;cursor:pointer;font:700 12.5px/1 inherit;border-radius:999px;padding:10px 15px}
+.rc1-pill-w{background:#fff;color:#0b120e}
+.rc1-pill-d{background:rgba(255,255,255,.1);color:#eaf6ee;border:1px solid rgba(255,255,255,.2)}
+.rc1-cols{display:flex;align-items:stretch;gap:14px;margin-top:16px}
+.rc1-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rc1-col span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(234,246,238,.55)}
+.rc1-col strong{font-size:19px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rc1-col small{font-size:11.5px;color:#74e82a}
+.rc1-filet{width:1px;background:rgba(255,255,255,.16);align-self:stretch}
+.rc1-marge{margin-top:9px;font-size:11.5px;color:rgba(234,246,238,.66)}
+.rc1-marge b{color:#74e82a;font-weight:700}
+/* vague courbe vert lime — moitié inférieure */
+.rc1-wave{position:relative;margin:auto -16px 0;height:212px}
+.rc1-wave svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rc1-vign{position:absolute;left:18px;bottom:74px;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#0d261c}
+.rc1-cadran{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:118px;height:118px;border-radius:50%;background:rgba(5,10,7,.86);border:2px solid rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;gap:1px}
+.rc1-cadran strong{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.rc1-cadran span{font-size:10.5px;color:#74e82a;font-weight:700}
+.rc1-cadran small{font-size:10px;color:rgba(255,255,255,.72)}
+.rc1-racc{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:14px}
+.rc1-racc button{appearance:none;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(5,10,7,.9);border:1.5px solid rgba(255,255,255,.85);color:#0b120e;display:grid;place-items:center;font:800 14px/1 inherit;padding:0}
+.rc1-racc button.wide{width:auto;min-width:46px;height:46px;border-radius:999px;padding:0 14px;font-size:11px;gap:6px;display:inline-flex;align-items:center;color:#eaf6ee;border-color:rgba(255,255,255,.5);background:rgba(5,10,7,.72)}
+.rc1-racc svg{width:18px;height:18px}
+
+/* ============================================================
+   CARTE 2/4 — Bilan Récoltes · évolution & rendement
+   ============================================================ */
+.rc2{background:#f6f7f2;color:#0b120e;border-radius:32px;padding:18px 16px 16px;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(11,18,14,.06)}
+.rc2-pills{display:flex;gap:8px}
+.rc2-pill{flex:1;min-width:0;border-radius:20px;padding:11px 10px;display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#0b120e}
+.rc2-pill strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rc2-pill.lime{background:#74e82a}
+.rc2-pill.emera{background:#34d399}
+.rc2-pill.teal{background:#9ae3c4}
+.rc2-big{margin-top:16px;display:flex;flex-direction:column;gap:3px}
+.rc2-big strong{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.02}
+.rc2-big span{font-size:12.5px;color:rgba(11,18,14,.66)}
+.rc2-more{appearance:none;border:0;cursor:pointer;align-self:flex-start;margin-top:11px;background:#0b120e;color:#fff;font:700 12px/1 inherit;border-radius:999px;padding:11px 16px}
+.rc2-chart{position:relative;margin-top:auto;height:168px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#e7f7ea 0%,#d2f2db 100%)}
+.rc2-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.rc2-bulle{position:absolute;background:#0b120e;color:#fff;font:800 11px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-140%);white-space:nowrap}
+.rc2-surf{position:absolute;background:#fff;color:#0b120e;border:1px solid rgba(11,18,14,.14);font:700 10.5px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-50%);white-space:nowrap}
+.rc2-axis{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-between;padding:0 12px;font-size:10px;font-weight:700;color:rgba(11,18,14,.55)}
+
+/* ============================================================
+   CARTE 3/4 — Classement Filières & Dépenses
+   ============================================================ */
+.rc3{background:#0d261c;color:#eaf6ee;border-radius:28px;padding:18px 16px 16px;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(116,232,42,.16)}
+.rc3-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rc3-top h3{margin:0;font-size:16.5px;font-weight:700}
+.rc3-toggle{display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px}
+.rc3-toggle button{appearance:none;border:0;cursor:pointer;background:transparent;color:rgba(11,18,14,.6);font:700 11.5px/1 inherit;padding:8px 13px;border-radius:999px}
+.rc3-toggle button.on{background:#0b120e;color:#fff}
+.rc3-bars{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.rc3-bar{appearance:none;border:0;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;border-radius:18px;padding:13px 13px;text-align:left;color:#0b120e;font:700 13px/1.2 inherit;position:relative;overflow:hidden}
+.rc3-bar .ic{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;flex:0 0 auto}
+.rc3-bar .ic svg{width:16px;height:16px}
+.rc3-bar .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc3-bar .pc{background:rgba(255,255,255,.72);border-radius:999px;padding:6px 10px;font:800 11.5px/1 inherit;flex:0 0 auto}
+.rc3-bar.c1{background:#f4a4b8}
+.rc3-bar.c2{background:#9ae3c4}
+.rc3-bar.c3{background:#e5be58}
+.rc3-bar.c4{background:#b7e4c7}
+.rc3-dep{margin-top:auto;background:#f4a4b8;color:#0b120e;border-radius:22px;padding:14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rc3-dep .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rc3-dep .t span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.72}
+.rc3-dep .t strong{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.rc3-dep .t small{font-size:11.5px;opacity:.78}
+.rc3-dep button{appearance:none;border:0;cursor:pointer;background:#0b120e;color:#fff;font:700 12px/1 inherit;border-radius:999px;padding:11px 14px;white-space:nowrap}
+
+/* ============================================================
+   CARTE 4/4 — Mes Récoltes · registre & actions CRUD
+   ============================================================ */
+.rc4{background:#0b120e;color:#eaf6ee;border-radius:28px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08)}
+.rc4-head{background:#e5be58;color:#0b120e;padding:15px 15px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rc4-head .ag{width:34px;height:34px;border-radius:50%;background:rgba(11,18,14,.12);display:grid;place-items:center;flex:0 0 auto}
+.rc4-head .ag svg{width:19px;height:19px}
+.rc4-head h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:1;min-width:0}
+.rc4-head .rp{background:rgba(11,18,14,.14);border-radius:999px;padding:7px 11px;font:800 11px/1 inherit;white-space:nowrap}
+.rc4-filtres{display:flex;gap:8px;padding:13px 14px 4px;overflow-x:auto;scrollbar-width:none}
+.rc4-filtres::-webkit-scrollbar{display:none}
+.rc4-filtres button{appearance:none;border:0;cursor:pointer;background:rgba(255,255,255,.08);color:rgba(234,246,238,.8);font:700 11.5px/1 inherit;border-radius:999px;padding:9px 13px;white-space:nowrap}
+.rc4-filtres button.on{background:#74e82a;color:#0b120e}
+.rc4-list{display:flex;flex-direction:column;gap:10px;padding:11px 14px 4px}
+.rc4-item{background:#111513;border-radius:16px;padding:13px 13px;display:flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.07)}
+.rc4-item .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rc4-item .tx strong{font-size:13px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc4-item .tx small{font-size:11px;color:rgba(234,246,238,.62);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc4-item .th{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#1a2320}
+.rc4-arrow{appearance:none;border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;background:#fff;color:#0b120e;font:800 16px/1 inherit;display:grid;place-items:center;flex:0 0 auto}
+.rc4-adds{display:flex;gap:9px;padding:12px 14px 16px}
+.rc4-adds button{appearance:none;border:0;cursor:pointer;flex:1;border-radius:999px;padding:12px 10px;font:700 12px/1 inherit;background:rgba(255,255,255,.1);color:#eaf6ee;border:1px solid rgba(255,255,255,.18)}
+.rc4-adds button.pri{background:#74e82a;color:#0b120e;border-color:transparent}
+.rc4-vide{padding:8px 16px 4px;font-size:12px;color:rgba(234,246,238,.55)}
+
 </style>
 <!-- v3.2.19 — anti-cache de livraison : si le navigateur sert un ancien shell
      (cache HTTP GitHub Pages ou coquille SW antérieure), la version du sw.js
@@ -28093,7 +28236,7 @@ function viewRecoltes() {
     : `${fmt(totalKg)}<small> kg</small>`;
   const sousTitreRec = isDep ? TX('rec.cum') : isBilan ? TX('rec.net')
     : TX('rec.total') + (secteur ? ' · ' + esc(libelleSecteur) : cat ? ' · ' + (cat === 'animal' ? TX('rec.animal') : TX('rec.veg')) : '');
-  return `
+  const modeleHTML = `
   <div class="grid g-12">
     <div class="col-7 stack-gap">
     <section class="card stag">
@@ -28248,6 +28391,352 @@ function viewRecoltes() {
       </div>
     </section>
   ${secFoot()}</div>`;
+  return recModeleEtCarrousel(modeleHTML);
+}
+
+/* ============================================================
+   v3.2.19 — Récoltes & Finances · Mode Simplifié MOBILE :
+   carrousel swipable des4 cartes exactes (géométrie et couleurs
+   du visuel validé). Uniquement rendu si dashMode !== 'complet',
+   et uniquement visible < 768px (règles CSS dédiées).
+   100 % vraies données — aucune valeur fictive.
+   ============================================================ */
+function recModeleEtCarrousel(modeleHTML) {
+  const modele = '<div class="rec-modele">' + modeleHTML + '</div>';
+  if (!state || state.dashMode === 'complet') return modele;   /* Détaillé : vue inchangée */
+  setTimeout(function () { try { recCarrouselInit(); } catch (e) {} }, 0);
+  return '<div class="rec-simple"><div class="rec-carrousel">' + recCarrouselHTML() + '</div></div>' + modele;
+}
+
+function recCarrouselDonnees() {
+  const bilan = bilanCalc();
+  const FS = ftBilanSecteurs();
+  const actifs = domainesActifsParcelle();
+  const RV = totalRendement(rendementsReels({ animal: false }));
+  const recs = (state.recoltes || []);
+  const deps = (state.depenses || []);
+  let kgTot = 0;
+  actifs.forEach(function (k) { const x = (FS.secteurs || {})[k]; if (x) kgTot += x.kg || 0; });
+  /* culture dominante réelle */
+  const cultMap = {};
+  recs.forEach(function (r) { if (r.culture) cultMap[r.culture] = (cultMap[r.culture] || 0) + kgDe(r); });
+  let cultDom = '', cultKg = 0;
+  Object.keys(cultMap).forEach(function (c) { if (cultMap[c] > cultKg) { cultKg = cultMap[c]; cultDom = c; } });
+  const libCult = cultDom || (recs[0] && recs[0].culture) || '—';
+  /* photos du projet (meilleure qualité disponible) */
+  const domPr = actifs[0] || 'agriculture';
+  const photoDom = (typeof IMG !== 'undefined' && IMG['d_' + domPr]) ? IMG['d_' + domPr] : '';
+  const photoCult = (typeof IMG !== 'undefined' && IMG.maize) ? IMG.maize : photoDom;
+  /* poste de dépense dominant réel */
+  const depMap = {};
+  deps.forEach(function (d) { const l = d.label || d.cat || 'Dépense'; depMap[l] = (depMap[l] || 0) + (Number(d.montant) || 0); });
+  let depLabel = '—', depMax = 0;
+  Object.keys(depMap).forEach(function (l) { if (depMap[l] > depMax) { depMax = depMap[l]; depLabel = l; } });
+  const totalDep = deps.reduce(function (s, d) { return s + (Number(d.montant) || 0); }, 0);
+  const marge = (Number(bilan.recettes) || 0) - totalDep;
+  /* localisation & saison réelles */
+  let ville = '';
+  try { const L = wxLock(); ville = (L && L.label) || ''; } catch (e) {}
+  if (!ville) { try { const z = WX_ZONES[state.climat]; if (z && z.nom) ville = z.nom; } catch (e) {} }
+  if (!ville) ville = 'Garoua';
+  const saison = new Date().getFullYear();
+  const ha = RV.ha || 0;
+  const haTxt = ha > 0 ? (String(Math.round(ha * 10) / 10).replace('.', ',') + ' ha') : '—';
+  const rendTxt = RV.rendement != null ? nbr(Math.round(RV.rendement)) : '0';
+  const totalKgTxt = nbr(Math.round(kgTot));
+  return { bilan: bilan, FS: FS, actifs: actifs, RV: RV, recs: recs, deps: deps, kgTot: kgTot,
+    libCult: libCult, photoDom: photoDom, photoCult: photoCult, depLabel: depLabel,
+    totalDep: totalDep, marge: marge, ville: ville, saison: saison, haTxt: haTxt,
+    ha: ha, rendTxt: rendTxt, totalKgTxt: totalKgTxt, domPr: domPr };
+}
+
+function recCarrouselHTML() {
+  const D = recCarrouselDonnees();
+  const fmt = function (n) { return nbr(Math.round(n)); };
+  /* — période Carte3 : campagne (tout) ou mois courant — */
+  const periode = ui.recPeriodeC4 || 'campagne';
+  const moisCourant = new Date().getMonth(), anCourant = new Date().getFullYear();
+  const dansPeriode = function (r) {
+    if (periode === 'campagne') return true;
+    const t = tsDate(r.date) != null ? tsDate(r.date) : (r.at || null);
+    if (t == null) return false;
+    const d = new Date(t);
+    return d.getMonth() === moisCourant && d.getFullYear() === anCourant;
+  };
+  const recsP = D.recs.filter(dansPeriode), depsP = D.deps.filter(dansPeriode);
+  const FSp = periode === 'campagne' ? D.FS : (function () {
+    /* recalcul réel par période : kg/valeur/dépense des lignes du mois */
+    const o = { secteurs: {} };
+    const add = (k, kg, val, dep) => { if (!k) return; const x = o.secteurs[k] || (o.secteurs[k] = { kg: 0, valeur: 0, depense: 0 }); x.kg += kg; x.valeur += val; x.depense += dep; };
+    recsP.forEach(function (r) { const k = ftSecteurDeLigne(r); add(k, kgDe(r), valeurRecolte(r), 0); });
+    depsP.forEach(function (d) { add(ftSecteurDeLigne(d), 0, 0, Number(d.montant) || 0); });
+    return o;
+  })();
+  let kgP = 0;
+  D.actifs.forEach(function (k) { const x = FSp.secteurs[k]; if (x) kgP += x.kg || 0; });
+  const depP = depsP.reduce(function (s, d) { return s + (Number(d.montant) || 0); }, 0);
+  const posteP = (function () {
+    const m = {}; let lab = '—', mx = 0;
+    depsP.forEach(function (d) { const l = d.label || d.cat || 'Dépense'; m[l] = (m[l] || 0) + (Number(d.montant) || 0); });
+    Object.keys(m).forEach(function (l) { if (m[l] > mx) { mx = m[l]; lab = l; } });
+    return depsP.length ? lab : '—';
+  })();
+
+  /* ============ CARTE 1/4 — Récoltes & Finances ============ */
+  const carte1 = `
+    <article class="rc1">
+      <div class="rc1-top">
+        <div>
+          <h3>Récoltes &amp; Finances</h3>
+          <p>${esc(D.ville)} · Saison ${D.saison}</p>
+        </div>
+        <div class="rc1-btns">
+          <button class="rc1-pill-w" onclick="openSheetRecolte()">+ Récolte</button>
+          <button class="rc1-pill-d" onclick="openSheetDepense()">+ Dépense</button>
+        </div>
+      </div>
+      <div class="rc1-cols">
+        <div class="rc1-col">
+          <span>Production totale</span>
+          <strong>${D.totalKgTxt} kg</strong>
+          <small>${esc(D.libCult)}${ftEstAnimal(D.domPr) ? '' : ' Végétal'}</small>
+        </div>
+        <i class="rc1-filet"></i>
+        <div class="rc1-col">
+          <span>Dépenses</span>
+          <strong>${fmtDev(D.totalDep)}</strong>
+          <small>${esc(D.depLabel)}</small>
+        </div>
+      </div>
+      <div class="rc1-marge">Marge nette · <b>${fmtDev(D.marge)}</b></div>
+      <div class="rc1-wave">
+        <svg viewBox="0 0 360 212" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,74 C64,34 132,96 196,70 C258,45 312,84 360,58 L360,212 L0,212 Z" fill="#74e82a"/>
+          <path d="M0,74 C64,34 132,96 196,70 C258,45 312,84 360,58" fill="none" stroke="#9df45f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        ${D.photoCult ? `<img class="rc1-vign" src="${D.photoCult}" alt="${esc(D.libCult)}" decoding="async">` : ''}
+        <div class="rc1-cadran">
+          <strong>${D.rendTxt}</strong>
+          <span>kg/ha</span>
+          <small>${D.haTxt}</small>
+        </div>
+        <div class="rc1-racc">
+          <button class="wide" onclick="setTabRecoltes('vegetal');recGo(3)" title="Répartition Végétal / Animal">${ic('leaf', 'i15')} Végétal</button>
+          <button onclick="openSheetRecolte()" title="Ajout rapide">${ic('plus')}</button>
+          <button class="wide" onclick="recGo(3)" title="Registre">${ic('grid', 'i15')} Registre</button>
+        </div>
+      </div>
+    </article>`;
+
+  /* ============ CARTE 2/4 — Bilan Récoltes ============ */
+  const PM = recoltesParMois(6);
+  const slots = PM.slots || [];
+  const moisFR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const kgMax = Math.max(1, ...slots.map(function (s) { return s.kg; }));
+  const pic = slots.reduce(function (a, s, i) { return s.kg >= (slots[a] ? slots[a].kg : -1) ? i : a; }, 0);
+  const cw = 320, chh = 130, padX = 16, padT = 22;
+  const pts = slots.map(function (s, i) {
+    const x = padX + (slots.length > 1 ? (cw - padX * 2) * i / (slots.length - 1) : 0);
+    const y = padT + (chh - padT * 2) * (1 - s.kg / kgMax);
+    return [x, y];
+  });
+  const pathD = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+  const aireD = pathD + ` L${pts.length ? pts[pts.length - 1][0].toFixed(1) : padX} ${chh} L${padX} ${chh} Z`;
+  const picPt = pts[pic] || [cw / 2, 40];
+  const picVal = slots[pic] ? Math.round(slots[pic].kg) : 0;
+  const picTxt = picVal >= 1000 ? (Math.round(picVal / 1000) + 'k') : String(picVal);
+  const carte2 = `
+    <article class="rc2">
+      <div class="rc2-pills">
+        <span class="rc2-pill lime">Total<strong>${D.totalKgTxt} kg</strong></span>
+        <span class="rc2-pill emera">Rendement<strong>${D.rendTxt} /ha</strong></span>
+        <span class="rc2-pill teal">Engrais / Dépenses<strong>${fmtDev(D.totalDep)}</strong></span>
+      </div>
+      <div class="rc2-big">
+        <strong>${D.totalKgTxt} kg</strong>
+        <span>${esc(D.libCult)}</span>
+        <span>${D.rendTxt} kg/ha (${D.haTxt})</span>
+      </div>
+      <button class="rc2-more" onclick="recGo(3)">En savoir plus ↗</button>
+      <div class="rc2-chart">
+        <svg viewBox="0 0 ${cw} ${chh}" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="rc2g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#74e82a" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#74e82a" stop-opacity="0"/>
+          </linearGradient></defs>
+          <path d="${aireD}" fill="url(#rc2g)"/>
+          <path d="${pathD}" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          ${pts.map(function (p) { return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="#0b120e"/>`; }).join('')}
+        </svg>
+        <span class="rc2-bulle" style="left:${Math.max(12, Math.min(88, (picPt[0] / cw) * 100)).toFixed(1)}%;top:${Math.max(27, Math.min(72, (picPt[1] / chh) * 100)).toFixed(1)}%">${picTxt}</span>
+        <span class="rc2-surf" style="left:${Math.max(12, Math.min(88, (picPt[0] / cw) * 100)).toFixed(1)}%;top:${Math.max(44, Math.min(86, (picPt[1] / chh) * 100 + 24)).toFixed(1)}%">${D.haTxt}</span>
+        <div class="rc2-axis">${slots.map(function (s) { return '<span>' + moisFR[s.m] + '</span>'; }).join(' ')}</div>
+      </div>
+    </article>`;
+
+  /* ============ CARTE 3/4 — Classement Filières & Dépenses ============ */
+  const lignes3 = D.actifs.map(function (k) {
+    const x = FSp.secteurs[k] || { kg: 0 };
+    return { k: k, lab: (ACT[k] || {}).label || k, ic: (ACT[k] || {}).ic || 'leaf', kg: x.kg || 0 };
+  }).filter(function (l) { return l.kg > 0; })
+    .sort(function (a, b) { return b.kg - a.kg; });
+  const kgRef = lignes3.length ? lignes3[0].kg : 0;
+  const coul = ['#f4a4b8', '#9ae3c4', '#e5be58', '#b7e4c7'];
+  const carte3 = `
+    <article class="rc3">
+      <div class="rc3-top">
+        <h3>Classement Filières</h3>
+        <div class="rc3-toggle">
+          <button class="${periode === 'campagne' ? 'on' : ''}" onclick="recPeriodeC4('campagne')">Campagne</button>
+          <button class="${periode === 'mois' ? 'on' : ''}" onclick="recPeriodeC4('mois')">Mois</button>
+        </div>
+      </div>
+      <div class="rc3-bars">
+        ${lignes3.length ? lignes3.map(function (l, i) {
+          const pc = kgRef > 0 ? Math.round((l.kg / kgRef) * 100) : 0;
+          const part = kgP > 0 ? Math.round((l.kg / kgP) * 100) : 0;
+          return `<button class="rc3-bar c${(i % 4) + 1}" onclick="recFiltreC4('${l.k}')" title="Filtrer Mes Récoltes sur ${esc(l.lab)}">
+            <span class="ic">${ic(l.ic, 'i15')}</span>
+            <span class="nm">${esc(l.lab)}</span>
+            <span class="pc">${(periode === 'campagne' && kgP === 0) ? pc : part} %</span>
+          </button>`;
+        }).join('') : '<p class="rc4-vide">Aucune production sur cette période.</p>'}
+      </div>
+      <div class="rc3-dep">
+        <div class="t">
+          <span>Dépenses</span>
+          <strong>${fmtDev(depP)}</strong>
+          <small>${esc(posteP)}</small>
+        </div>
+        <button onclick="openSheetDepense()">+ Dépense</button>
+      </div>
+    </article>`;
+
+  /* ============ CARTE 4/4 — Mes Récoltes ============ */
+  const filtre4 = ui.recFiltreC4 || '';
+  const passe4 = function (r) { const k = ftSecteurDeLigne(r); return !filtre4 || k === filtre4; };
+  const recs4 = D.recs.filter(passe4), deps4 = D.deps.filter(passe4);
+  const carte4 = `
+    <article class="rc4">
+      <div class="rc4-head">
+        <span class="ag">${ic('wheat')}</span>
+        <h3>Mes Récoltes</h3>
+        <span class="rp">${D.actifs.length} Filière${D.actifs.length > 1 ? 's' : ''}</span>
+        <span class="rp">${D.recs.length} Récolte${D.recs.length > 1 ? 's' : ''} · ${D.deps.length} Dépense${D.deps.length > 1 ? 's' : ''} (${D.haTxt})</span>
+      </div>
+      <div class="rc4-filtres">
+        <button class="${filtre4 ? '' : 'on'}" onclick="recFiltreC4('')">Tous</button>
+        ${D.actifs.map(function (k) {
+          return `<button class="${filtre4 === k ? 'on' : ''}" onclick="recFiltreC4('${filtre4 === k ? '' : k}')">${esc((ACT[k] || {}).label || k)}</button>`;
+        }).join('')}
+      </div>
+      ${recs4.length || deps4.length ? `
+      <div class="rc4-list">
+        ${recs4.map(function (r) {
+          const cult = r.culture || 'Récolte';
+          const kg = Math.round(kgDe(r) * 10) / 10;
+          const k = ftSecteurDeLigne(r);
+          const ph = (typeof IMG !== 'undefined' && IMG['d_' + k]) ? IMG['d_' + k] : D.photoCult;
+          return `<div class="rc4-item">
+            ${ph ? `<img class="rc4-item-th th" src="${ph}" alt="" decoding="async">` : ''}
+            <span class="tx">
+              <strong>${esc(cult)} · ${nbr(kg)} kg</strong>
+              <small>${D.rendTxt} kg/ha · ${esc(D.ville)} ${D.saison}</small>
+            </span>
+            <button class="rc4-arrow" onclick="openRecolte('${r.id}')" title="Ouvrir, modifier ou supprimer">→</button>
+          </div>`;
+        }).join('')}
+        ${deps4.map(function (d) {
+          const k = ftSecteurDeLigne(d);
+          const ph = (typeof IMG !== 'undefined' && IMG['d_' + k]) ? IMG['d_' + k] : '';
+          return `<div class="rc4-item">
+            ${ph ? `<img class="rc4-item-th th" src="${ph}" alt="" decoding="async">` : ''}
+            <span class="tx">
+              <strong>${esc(d.label || 'Dépense')} · ${fmtDev(d.montant)}</strong>
+              <small>${esc(d.cat || 'Dépenses intrants')}</small>
+            </span>
+            <button class="rc4-arrow" onclick="openDepense('${d.id}')" title="Ouvrir, modifier ou supprimer">→</button>
+          </div>`;
+        }).join('')}
+      </div>` : '<p class="rc4-vide">Aucun enregistrement pour ce filtre.</p>'}
+      <div class="rc4-adds">
+        <button class="pri" onclick="openSheetRecolte()">+ Ajouter une récolte</button>
+        <button onclick="openSheetDepense()">+ Ajouter une dépense</button>
+      </div>
+    </article>`;
+
+  const idx = Math.min(3, Math.max(0, ui.recSlideCarr || 0));
+  const indic = idx === 0 ? 'Glisser à gauche →' : idx === 3 ? '← Glisser à droite' : '← Glisser →';
+  return `
+    <div class="rec-pil-mode">
+      <span class="grp">
+        <button class="on">Simple</button>
+        <button onclick="setDashMode('complet')">Détaillé</button>
+      </span>
+    </div>
+    <div class="rec-scroll" id="recScroll" role="list">
+      <div class="rec-slide" role="listitem">${carte1}</div>
+      <div class="rec-slide" role="listitem">${carte2}</div>
+      <div class="rec-slide" role="listitem">${carte3}</div>
+      <div class="rec-slide" role="listitem">${carte4}</div>
+    </div>
+    <div class="rec-indic">
+      <span class="rec-indic-pill" id="recIndicTxt">${indic}</span>
+      <span class="rec-dots" id="recDots">
+        ${[0, 1, 2, 3].map(function (i) {
+          return `<button class="${i === idx ? 'on' : ''}" data-i="${i}" onclick="recGo(${i})" aria-label="Carte ${i + 1}">${i === idx ? '●' : '○'}</button>`;
+        }).join('')}
+      </span>
+    </div>`;
+}
+
+function recCarrouselInit() {
+  const sc = document.getElementById('recScroll');
+  if (!sc) return;
+  const txt = document.getElementById('recIndicTxt');
+  const dots = Array.prototype.slice.call((document.getElementById('recDots') || { children: [] }).children || []);
+  const maj = function () {
+    const i = Math.min(3, Math.max(0, Math.round(sc.scrollLeft / Math.max(1, sc.clientWidth))));
+    ui.recSlideCarr = i;
+    if (txt) txt.textContent = i === 0 ? 'Glisser à gauche →' : i === 3 ? '← Glisser à droite' : '← Glisser →';
+    dots.forEach(function (d, j) {
+      const on = j === i;
+      if ((d.className.indexOf('on') >= 0) !== on) d.className = on ? 'on' : '';
+      d.textContent = on ? '●' : '○';
+    });
+  };
+  if (!sc.__recBind) {
+    sc.__recBind = true;
+    sc.addEventListener('scroll', function () {
+      clearTimeout(sc.__recT);
+      sc.__recT = setTimeout(maj, 70);
+    }, { passive: true });
+  }
+  /* restauration de la position après un re-render */
+  const idx = Math.min(3, Math.max(0, ui.recSlideCarr || 0));
+  if (idx > 0 && sc.scrollLeft === 0) sc.scrollLeft = idx * sc.clientWidth;
+  maj();
+}
+function recGo(i) {
+  const sc = document.getElementById('recScroll');
+  if (!sc) return;
+  ui.recSlideCarr = i;
+  sc.scrollTo({ left: i * sc.clientWidth, behavior: 'smooth' });
+  setTimeout(function () {
+    const txt = document.getElementById('recIndicTxt');
+    const dots = (document.getElementById('recDots') || { children: [] }).children;
+    if (txt) txt.textContent = i === 0 ? 'Glisser à gauche →' : i === 3 ? '← Glisser à droite' : '← Glisser →';
+    Array.prototype.forEach.call(dots, function (d, j) { d.className = j === i ? 'on' : ''; d.textContent = j === i ? '●' : '○'; });
+  }, 350);
+}
+function recFiltreC4(k) {
+  ui.recFiltreC4 = (ui.recFiltreC4 === k) ? '' : k;
+  render();
+  setTimeout(function () { recGo(3); }, 60);
+}
+function recPeriodeC4(p) {
+  ui.recPeriodeC4 = p;
+  render();
 }
 
 /* pluriel minimal : « 1 enregistrement » / « 2 enregistrements » */
