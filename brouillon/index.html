@@ -9513,7 +9513,10 @@ body.view-dash-simple{background:#050a07}
 }
 
 /* — conteneur : pb-28 (112px) au-dessus de la navbar mobile — */
-.rec-carrousel{padding:4px 0 112px;position:relative}
+.rec-carrousel{padding:4px 0 128px;position:relative;background:#050a07}
+/* — marges : mx-3 (12px) effectifs — le wrap de la vue a déjà18px de
+     padding, on compense de -6px pour un total exact de12px — */
+.rec-simple{margin:0 -6px}
 
 /* — pilule [ Simple | Détaillé ] — */
 .rec-pil-mode{display:flex;justify-content:center;margin:2px 0 12px}
@@ -9522,9 +9525,9 @@ body.view-dash-simple{background:#050a07}
 .rec-pil-mode button.on{background:#fff;color:#0b120e}
 
 /* — carrousel : snap horizontal, zéro débordement — */
-.rec-scroll{display:flex;width:100%;height:clamp(360px,calc(100vh - 392px),640px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.rec-scroll{display:flex;width:100%;height:clamp(360px,calc(100vh - 400px),640px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;touch-action:pan-x;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
 .rec-scroll::-webkit-scrollbar{display:none}
-.rec-slide{width:100%;flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 12px 6px;box-sizing:border-box;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.rec-slide{width:100%;flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 0 6px;box-sizing:border-box;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 .rec-slide::-webkit-scrollbar{display:none}
 .rec-slide>.rc1,.rec-slide>.rc2,.rec-slide>.rc3,.rec-slide>.rc4{min-height:0;height:100%}
 
@@ -9539,7 +9542,7 @@ body.view-dash-simple{background:#050a07}
 /* ============================================================
    CARTE 1/4 — Récoltes & Finances · synthèse instantanée
    ============================================================ */
-.rc1{position:relative;background:#050a07;border-radius:28px;padding:18px 16px 0;overflow:hidden;color:#eaf6ee;border:1px solid rgba(116,232,42,.14);min-height:430px;display:flex;flex-direction:column}
+.rc1{position:relative;background:#050a07;border-radius:32px;padding:18px 16px 0;overflow:hidden;color:#eaf6ee;border:1px solid rgba(116,232,42,.14);min-height:430px;display:flex;flex-direction:column}
 .rc1-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rc1-top h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
 .rc1-top p{margin:3px 0 0;font-size:11.5px;color:rgba(234,246,238,.6)}
@@ -9556,17 +9559,19 @@ body.view-dash-simple{background:#050a07}
 .rc1-marge{margin-top:9px;font-size:11.5px;color:rgba(234,246,238,.66)}
 .rc1-marge b{color:#74e82a;font-weight:700}
 /* vague courbe vert lime — moitié inférieure */
-.rc1-wave{position:relative;margin:auto -16px 0;height:212px}
+.rc1-wave{position:relative;margin:auto -16px 0;height:224px;flex:0 0 224px}
 .rc1-wave svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.rc1-vign{position:absolute;left:18px;bottom:74px;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#0d261c}
-.rc1-cadran{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:118px;height:118px;border-radius:50%;background:rgba(5,10,7,.86);border:2px solid rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;gap:1px}
-.rc1-cadran strong{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-.rc1-cadran span{font-size:10.5px;color:#74e82a;font-weight:700}
-.rc1-cadran small{font-size:10px;color:rgba(255,255,255,.72)}
-.rc1-racc{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:14px}
-.rc1-racc button{appearance:none;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(5,10,7,.9);border:1.5px solid rgba(255,255,255,.85);color:#0b120e;display:grid;place-items:center;font:800 14px/1 inherit;padding:0}
-.rc1-racc button.wide{width:auto;min-width:46px;height:46px;border-radius:999px;padding:0 14px;font-size:11px;gap:6px;display:inline-flex;align-items:center;color:#eaf6ee;border-color:rgba(255,255,255,.5);background:rgba(5,10,7,.72)}
-.rc1-racc svg{width:18px;height:18px}
+.rc1-vign{position:absolute;left:16px;bottom:78px;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#0d261c;z-index:2}
+.rc1-cadran{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:80px;height:80px;border-radius:50%;background:#0c1610;border:2px solid #74e82a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;gap:0;z-index:2}
+.rc1-cadran strong{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.rc1-cadran span{font-size:9.5px;color:#74e82a;font-weight:700;line-height:1.15}
+.rc1-cadran small{font-size:9px;color:rgba(255,255,255,.72);line-height:1.15}
+.rc1-racc{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:2}
+.rc1-racc button{appearance:none;border:0;cursor:pointer;height:44px;border-radius:999px;background:#0c1610;border:1.5px solid rgba(116,232,42,.55);color:#eaf6ee;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 11.5px/1 inherit;padding:0 13px}
+.rc1-racc button.circ{width:48px;height:48px;min-width:48px;border-radius:50%;padding:0;background:#0c1610;color:#74e82a;border:2px solid #74e82a;font-size:0}
+.rc1-racc button.circ svg{width:20px;height:20px;margin:0}
+.rc1-racc svg{width:16px;height:16px;flex:0 0 auto;position:static;margin:0}
+.rc1-racc button.circ svg{position:static}
 
 /* ============================================================
    CARTE 2/4 — Bilan Récoltes · évolution & rendement
@@ -9591,7 +9596,7 @@ body.view-dash-simple{background:#050a07}
 /* ============================================================
    CARTE 3/4 — Classement Filières & Dépenses
    ============================================================ */
-.rc3{background:#0d261c;color:#eaf6ee;border-radius:28px;padding:18px 16px 16px;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(116,232,42,.16)}
+.rc3{background:#0d261c;color:#eaf6ee;border-radius:32px;padding:18px 16px 16px;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(116,232,42,.16)}
 .rc3-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rc3-top h3{margin:0;font-size:16.5px;font-weight:700}
 .rc3-toggle{display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px}
@@ -9617,7 +9622,7 @@ body.view-dash-simple{background:#050a07}
 /* ============================================================
    CARTE 4/4 — Mes Récoltes · registre & actions CRUD
    ============================================================ */
-.rc4{background:#0b120e;color:#eaf6ee;border-radius:28px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08)}
+.rc4{background:#0b120e;color:#eaf6ee;border-radius:32px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08)}
 .rc4-head{background:#e5be58;color:#0b120e;padding:15px 15px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rc4-head .ag{width:34px;height:34px;border-radius:50%;background:rgba(11,18,14,.12);display:grid;place-items:center;flex:0 0 auto}
 .rc4-head .ag svg{width:19px;height:19px}
@@ -28453,6 +28458,9 @@ function recCarrouselDonnees() {
 function recCarrouselHTML() {
   const D = recCarrouselDonnees();
   const fmt = function (n) { return nbr(Math.round(n)); };
+  let kgVeg = 0, kgAni = 0;
+  D.actifs.forEach(function (k) { const x = D.FS.secteurs[k]; if (!x) return; if (ftEstAnimal(k)) kgAni += x.kg || 0; else kgVeg += x.kg || 0; });
+  const pctVeg = (kgVeg + kgAni) > 0 ? Math.round((kgVeg / (kgVeg + kgAni)) * 100) : 0;
   /* — période Carte3 : campagne (tout) ou mois courant — */
   const periode = ui.recPeriodeC4 || 'campagne';
   const moisCourant = new Date().getMonth(), anCourant = new Date().getFullYear();
@@ -28510,9 +28518,9 @@ function recCarrouselHTML() {
       </div>
       <div class="rc1-marge">Marge nette · <b>${fmtDev(D.marge)}</b></div>
       <div class="rc1-wave">
-        <svg viewBox="0 0 360 212" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,74 C64,34 132,96 196,70 C258,45 312,84 360,58 L360,212 L0,212 Z" fill="#74e82a"/>
-          <path d="M0,74 C64,34 132,96 196,70 C258,45 312,84 360,58" fill="none" stroke="#9df45f" stroke-width="3" stroke-linecap="round"/>
+        <svg viewBox="0 0 360 224" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,120 C70,112 140,98 210,76 C270,57 320,44 360,36 L360,224 L0,224 Z" fill="#74e82a"/>
+          <path d="M0,120 C70,112 140,98 210,76 C270,57 320,44 360,36" fill="none" stroke="#9df45f" stroke-width="3" stroke-linecap="round"/>
         </svg>
         ${D.photoCult ? `<img class="rc1-vign" src="${D.photoCult}" alt="${esc(D.libCult)}" decoding="async">` : ''}
         <div class="rc1-cadran">
@@ -28521,9 +28529,9 @@ function recCarrouselHTML() {
           <small>${D.haTxt}</small>
         </div>
         <div class="rc1-racc">
-          <button class="wide" onclick="setTabRecoltes('vegetal');recGo(3)" title="Répartition Végétal / Animal">${ic('leaf', 'i15')} Végétal</button>
-          <button onclick="openSheetRecolte()" title="Ajout rapide">${ic('plus')}</button>
-          <button class="wide" onclick="recGo(3)" title="Registre">${ic('grid', 'i15')} Registre</button>
+          <button onclick="recGo(3)" title="Répartition Végétal / Animal">${pctVeg} % Végétal</button>
+          <button class="circ" onclick="recGo(1)" title="Bilan Récoltes">${ic('chart')}</button>
+          <button onclick="recGo(3)" title="Registre">${ic('grid', 'i15')} Registre</button>
         </div>
       </div>
     </article>`;
@@ -28578,8 +28586,8 @@ function recCarrouselHTML() {
   const lignes3 = D.actifs.map(function (k) {
     const x = FSp.secteurs[k] || { kg: 0 };
     return { k: k, lab: (ACT[k] || {}).label || k, ic: (ACT[k] || {}).ic || 'leaf', kg: x.kg || 0 };
-  }).filter(function (l) { return l.kg > 0; })
-    .sort(function (a, b) { return b.kg - a.kg; });
+  }).sort(function (a, b) { return b.kg - a.kg; })
+    .slice(0, 3);
   const kgRef = lignes3.length ? lignes3[0].kg : 0;
   const coul = ['#f4a4b8', '#9ae3c4', '#e5be58', '#b7e4c7'];
   const carte3 = `
