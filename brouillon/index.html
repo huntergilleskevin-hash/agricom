@@ -9497,56 +9497,68 @@ body.view-dash-simple{background:#050a07}
 }
 
 /* ============================================================
-   v3.2.19 — Récoltes & Finances · Mode Simplifié MOBILE :
-   carrousel swipable des4 cartes exactes (Récoltes & Finances,
-   Bilan Récoltes, Classement Filières, Mes Récoltes).
+   v3.3.0 — Récoltes & Finances · Mode Simplifié MOBILE :
+   4 PAGES pleine largeur et pleine hauteur, bord à bord, SANS
+   bordure ni carte encadrée. La bannière d'en-tête disparaît et
+   la bascule [ Simple | Détaillé ] est intégrée en haut de chaque
+   page (aucune section au-dessus qui pousserait la page).
    AUCUNE règle ci-dessous ne touche la navbar mobile, la version
-   Desktop de la page, ni aucune autre section.
+   Desktop de la page, ni le Mode Détaillé mobile.
    ============================================================ */
 
-/* — bascule d'affichage : le carrousel ne vit que sur Mobile EN Mode Simplifié
-     (la grille Desktop reste telle quelle, et le Mode Détaillé mobile aussi) — */
-.rec-carrousel{display:none}
+/* — plein écran : topbar (bannière titre+status) masquée, #view perd
+     son padding et ses coins arrondis — UNEMENT Mobile + Mode Simplifié — */
 @media (max-width:767.98px){
+  body:has(.rec-simple) #topbar{display:none}
+  body:has(.rec-simple) #view{padding:0;border-radius:0}
+  body:has(.rec-simple) .main{padding-bottom:0}
   .rec-simple .rec-carrousel{display:block}
   .rec-simple + .rec-modele{display:none}   /* frère suivant : le modèle reste en Desktop et en Mode Détaillé */
 }
 
-/* — conteneur : pb-28 (112px) au-dessus de la navbar mobile — */
-.rec-carrousel{padding:4px 0 128px;position:relative;background:#050a07}
-/* — marges : mx-3 (12px) effectifs — le wrap de la vue a déjà18px de
-     padding, on compense de -6px pour un total exact de12px — */
-.rec-simple{margin:0 -6px}
+/* — conteneur : zéro marge, zéro padding — le pb-28 (112px) est porté
+     par CHAQUE page au-dessus de la navbar flottante — */
+.rec-carrousel{padding:0;position:relative;background:#050a07}
 
-/* — pilule [ Simple | Détaillé ] — */
-.rec-pil-mode{display:flex;justify-content:center;margin:2px 0 12px}
-.rec-pil-mode .grp{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;gap:2px}
-.rec-pil-mode button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.66);font:600 12px/1 inherit;letter-spacing:.02em;padding:8px 16px;border-radius:999px;cursor:pointer}
-.rec-pil-mode button.on{background:#fff;color:#0b120e}
-
-/* — carrousel : snap horizontal, zéro débordement — */
-.rec-scroll{display:flex;width:100%;height:clamp(360px,calc(100vh - 400px),640px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;touch-action:pan-x;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+/* — carrousel :4 pages snap, pleine hauteur d'écran, zéro bordure — */
+.rec-scroll{display:flex;width:100%;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;touch-action:pan-x;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
 .rec-scroll::-webkit-scrollbar{display:none}
-.rec-slide{width:100%;flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 0 6px;box-sizing:border-box;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.rec-slide{width:100%;flex:0 0 100%;min-width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 .rec-slide::-webkit-scrollbar{display:none}
 .rec-slide>.rc1,.rec-slide>.rc2,.rec-slide>.rc3,.rec-slide>.rc4{min-height:0;height:100%}
 
-/* — indicateurs : pilule clignotante douce +4 points cliquables — */
-.rec-indic{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
-.rec-indic-pill{font:600 12.5px/1 inherit;color:#0b120e;background:#74e82a;border-radius:999px;padding:9px 16px;animation:recPulse 2.2s ease-in-out infinite}
+/* — indicateur : FIXE juste au-dessus de la navbar (14+62=76px du bas),
+     termine à111px = pile au-dessus du pb-28 des pages → ni superposition
+     avec la navbar, ni avec le contenu — */
+.rec-indic{position:fixed;left:0;right:0;bottom:80px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:55}
+.rec-indic-pill{font:600 12.5px/1 inherit;color:#0b120e;background:#74e82a;border-radius:999px;padding:9px 16px;animation:recPulse2.2s ease-in-out infinite;box-shadow:0 8px 22px -10px rgba(0,0,0,.7)}
 @keyframes recPulse{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.62;transform:translateY(-1px)}}
 .rec-dots{display:inline-flex;gap:9px;align-items:center}
-.rec-dots button{appearance:none;border:0;background:transparent;padding:4px 2px;cursor:pointer;color:rgba(255,255,255,.38);font-size:13px;line-height:1}
+.rec-dots button{appearance:none;border:0;background:transparent;padding:4px 2px;cursor:pointer;color:rgba(255,255,255,.38);font-size:13px;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .rec-dots button.on{color:#74e82a}
 
+/* — bascule compacte [ Simple | Détaillé ] en haut de chaque page — */
+.rec-tog{display:flex;justify-content:flex-end;flex:0 0 auto}
+.rec-tog .grp{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(8px)}
+.rec-tog button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.7);font:600 12px/1 inherit;letter-spacing:.02em;padding:8px 15px;border-radius:999px;cursor:pointer}
+.rec-tog button.on{background:#fff;color:#0b120e}
+/* adaptation sur fond claire (page2 crème) et en-tête ocre (page4) */
+.rc2 .rec-tog .grp{background:rgba(11,18,14,.05);border-color:rgba(11,18,14,.16)}
+.rc2 .rec-tog button{color:rgba(11,18,14,.62)}
+.rc2 .rec-tog button.on{background:#0b120e;color:#fff}
+.rc4-head .rec-tog{position:absolute;top:9px;right:9px;z-index:3}
+.rc4-head .rec-tog .grp{background:rgba(11,18,14,.08);border-color:rgba(11,18,14,.22)}
+.rc4-head .rec-tog button{color:rgba(11,18,14,.62)}
+.rc4-head .rec-tog button.on{background:#0b120e;color:#fff}
+
 /* ============================================================
-   CARTE 1/4 — Récoltes & Finances · synthèse instantanée
+   PAGE 1/4 — Récoltes & Finances · fond #050a07 bord à bord
    ============================================================ */
-.rc1{position:relative;background:#050a07;border-radius:32px;padding:18px 16px 0;overflow:hidden;color:#eaf6ee;border:1px solid rgba(116,232,42,.14);min-height:430px;display:flex;flex-direction:column}
-.rc1-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rc1{position:relative;background:#050a07;border-radius:0;border:0;padding:14px 16px 112px;overflow:hidden;color:#eaf6ee;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.rc1-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .rc1-top h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
 .rc1-top p{margin:3px 0 0;font-size:11.5px;color:rgba(234,246,238,.6)}
-.rc1-btns{display:flex;gap:8px}
+.rc1-btns{display:flex;gap:8px;margin-top:12px}
 .rc1-pill-w,.rc1-pill-d{appearance:none;border:0;cursor:pointer;font:700 12.5px/1 inherit;border-radius:999px;padding:10px 15px}
 .rc1-pill-w{background:#fff;color:#0b120e}
 .rc1-pill-d{background:rgba(255,255,255,.1);color:#eaf6ee;border:1px solid rgba(255,255,255,.2)}
@@ -9558,7 +9570,7 @@ body.view-dash-simple{background:#050a07}
 .rc1-filet{width:1px;background:rgba(255,255,255,.16);align-self:stretch}
 .rc1-marge{margin-top:9px;font-size:11.5px;color:rgba(234,246,238,.66)}
 .rc1-marge b{color:#74e82a;font-weight:700}
-/* vague courbe vert lime — moitié inférieure */
+/* vague vert lime pleine largeur en bas */
 .rc1-wave{position:relative;margin:auto -16px 0;height:224px;flex:0 0 224px}
 .rc1-wave svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rc1-vign{position:absolute;left:16px;bottom:78px;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);background:#0d261c;z-index:2}
@@ -9569,15 +9581,14 @@ body.view-dash-simple{background:#050a07}
 .rc1-racc{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:2}
 .rc1-racc button{appearance:none;border:0;cursor:pointer;height:44px;border-radius:999px;background:#0c1610;border:1.5px solid rgba(116,232,42,.55);color:#eaf6ee;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 11.5px/1 inherit;padding:0 13px}
 .rc1-racc button.circ{width:48px;height:48px;min-width:48px;border-radius:50%;padding:0;background:#0c1610;color:#74e82a;border:2px solid #74e82a;font-size:0}
-.rc1-racc button.circ svg{width:20px;height:20px;margin:0}
 .rc1-racc svg{width:16px;height:16px;flex:0 0 auto;position:static;margin:0}
-.rc1-racc button.circ svg{position:static}
+.rc1-racc button.circ svg{width:20px;height:20px;position:static;margin:0}
 
 /* ============================================================
-   CARTE 2/4 — Bilan Récoltes · évolution & rendement
+   PAGE 2/4 — Bilan Récoltes · fond crème #f6f7f2 bord à bord
    ============================================================ */
-.rc2{background:#f6f7f2;color:#0b120e;border-radius:32px;padding:18px 16px 16px;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(11,18,14,.06)}
-.rc2-pills{display:flex;gap:8px}
+.rc2{background:#f6f7f2;color:#0b120e;border-radius:0;border:0;padding:14px 16px 112px;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.rc2-pills{display:flex;gap:8px;margin-top:12px}
 .rc2-pill{flex:1;min-width:0;border-radius:20px;padding:11px 10px;display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#0b120e}
 .rc2-pill strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .rc2-pill.lime{background:#74e82a}
@@ -9587,26 +9598,31 @@ body.view-dash-simple{background:#050a07}
 .rc2-big strong{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.02}
 .rc2-big span{font-size:12.5px;color:rgba(11,18,14,.66)}
 .rc2-more{appearance:none;border:0;cursor:pointer;align-self:flex-start;margin-top:11px;background:#0b120e;color:#fff;font:700 12px/1 inherit;border-radius:999px;padding:11px 16px}
-.rc2-chart{position:relative;margin-top:auto;height:168px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#e7f7ea 0%,#d2f2db 100%)}
-.rc2-chart svg{position:absolute;inset:0;width:100%;height:100%}
-.rc2-bulle{position:absolute;background:#0b120e;color:#fff;font:800 11px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-140%);white-space:nowrap}
-.rc2-surf{position:absolute;background:#fff;color:#0b120e;border:1px solid rgba(11,18,14,.14);font:700 10.5px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-50%);white-space:nowrap}
-.rc2-axis{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-between;padding:0 12px;font-size:10px;font-weight:700;color:rgba(11,18,14,.55)}
+/* graphique pleine largeur : pt-6 (24px) AU-DESSUS pour la bulle noire,
+   AUCUN clip sur le conteneur → la bulle n'est jamais rognée */
+.rc2-chart{position:relative;margin-top:auto;padding-top:24px;height:194px;box-sizing:border-box}
+.rc2-chart::before{content:'';position:absolute;left:0;right:0;top:24px;bottom:0;border-radius:22px;background:linear-gradient(180deg,#e7f7ea 0%,#d2f2db 100%)}
+.rc2-chart svg{position:absolute;left:0;right:0;top:24px;bottom:0;width:100%;height:calc(100% - 24px);border-radius:22px}
+.rc2-bulle{position:absolute;background:#0b120e;color:#fff;font:800 11px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-140%);white-space:nowrap;z-index:3;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.rc2-surf{position:absolute;background:#fff;color:#0b120e;border:1px solid rgba(11,18,14,.14);font:700 10.5px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-50%);white-space:nowrap;z-index:3}
+.rc2-axis{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-between;padding:0 12px;font-size:10px;font-weight:700;color:rgba(11,18,14,.55);z-index:2}
 
 /* ============================================================
-   CARTE 3/4 — Classement Filières & Dépenses
+   PAGE 3/4 — Classement Filières & Dépenses · fond #0d261c bord à bord
    ============================================================ */
-.rc3{background:#0d261c;color:#eaf6ee;border-radius:32px;padding:18px 16px 16px;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(116,232,42,.16)}
-.rc3-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rc3{background:#0d261c;color:#eaf6ee;border-radius:0;border:0;padding:14px 16px 112px;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.rc3-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .rc3-top h3{margin:0;font-size:16.5px;font-weight:700}
 .rc3-toggle{display:inline-flex;background:#fff;border-radius:999px;padding:3px;gap:2px}
 .rc3-toggle button{appearance:none;border:0;cursor:pointer;background:transparent;color:rgba(11,18,14,.6);font:700 11.5px/1 inherit;padding:8px 13px;border-radius:999px}
 .rc3-toggle button.on{background:#0b120e;color:#fff}
 .rc3-bars{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.rc3-bar{appearance:none;border:0;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;border-radius:18px;padding:13px 13px;text-align:left;color:#0b120e;font:700 13px/1.2 inherit;position:relative;overflow:hidden}
+.rc3-bar{appearance:none;border:0;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;border-radius:18px;padding:12px 13px;text-align:left;color:#0b120e;font:700 13px/1.2 inherit;position:relative;overflow:hidden}
+.rc3-bar .rk{font:800 11px/1 inherit;opacity:.55;flex:0 0 auto;width:20px}
 .rc3-bar .ic{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;flex:0 0 auto}
 .rc3-bar .ic svg{width:16px;height:16px}
-.rc3-bar .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc3-bar .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc3-bar .nm small{font-size:10.5px;font-weight:600;opacity:.72}
 .rc3-bar .pc{background:rgba(255,255,255,.72);border-radius:999px;padding:6px 10px;font:800 11.5px/1 inherit;flex:0 0 auto}
 .rc3-bar.c1{background:#f4a4b8}
 .rc3-bar.c2{background:#9ae3c4}
@@ -9620,29 +9636,30 @@ body.view-dash-simple{background:#050a07}
 .rc3-dep button{appearance:none;border:0;cursor:pointer;background:#0b120e;color:#fff;font:700 12px/1 inherit;border-radius:999px;padding:11px 14px;white-space:nowrap}
 
 /* ============================================================
-   CARTE 4/4 — Mes Récoltes · registre & actions CRUD
+   PAGE 4/4 — Mes Récoltes · en-tête ocre bord à bord + fond crème
    ============================================================ */
-.rc4{background:#0b120e;color:#eaf6ee;border-radius:32px;overflow:hidden;min-height:430px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08)}
-.rc4-head{background:#e5be58;color:#0b120e;padding:15px 15px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rc4{background:#f6f7f2;color:#0b120e;border-radius:0;border:0;overflow:hidden;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:112px}
+.rc4-head{position:relative;background:#e5be58;color:#0b120e;padding:14px 15px 13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:130px}
 .rc4-head .ag{width:34px;height:34px;border-radius:50%;background:rgba(11,18,14,.12);display:grid;place-items:center;flex:0 0 auto}
 .rc4-head .ag svg{width:19px;height:19px}
 .rc4-head h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;flex:1;min-width:0}
 .rc4-head .rp{background:rgba(11,18,14,.14);border-radius:999px;padding:7px 11px;font:800 11px/1 inherit;white-space:nowrap}
 .rc4-filtres{display:flex;gap:8px;padding:13px 14px 4px;overflow-x:auto;scrollbar-width:none}
 .rc4-filtres::-webkit-scrollbar{display:none}
-.rc4-filtres button{appearance:none;border:0;cursor:pointer;background:rgba(255,255,255,.08);color:rgba(234,246,238,.8);font:700 11.5px/1 inherit;border-radius:999px;padding:9px 13px;white-space:nowrap}
+.rc4-filtres button{appearance:none;border:0;cursor:pointer;background:rgba(11,18,14,.06);color:rgba(11,18,14,.72);font:700 11.5px/1 inherit;border-radius:999px;padding:9px 13px;white-space:nowrap}
 .rc4-filtres button.on{background:#74e82a;color:#0b120e}
-.rc4-list{display:flex;flex-direction:column;gap:10px;padding:11px 14px 4px}
-.rc4-item{background:#111513;border-radius:16px;padding:13px 13px;display:flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.07)}
+.rc4-list{display:flex;flex-direction:column;gap:10px;padding:11px 14px 4px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+.rc4-list::-webkit-scrollbar{display:none}
+.rc4-item{background:#fff;border-radius:16px;padding:13px 13px;display:flex;align-items:center;gap:11px;border:1px solid rgba(11,18,14,.08)}
 .rc4-item .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.rc4-item .tx strong{font-size:13px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rc4-item .tx small{font-size:11px;color:rgba(234,246,238,.62);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rc4-item .th{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#1a2320}
-.rc4-arrow{appearance:none;border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;background:#fff;color:#0b120e;font:800 16px/1 inherit;display:grid;place-items:center;flex:0 0 auto}
+.rc4-item .tx strong{font-size:13px;font-weight:700;letter-spacing:-.01em;color:#0b120e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc4-item .tx small{font-size:11px;color:rgba(11,18,14,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc4-item .th{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#e7eae6}
+.rc4-arrow{appearance:none;border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;background:#0b120e;color:#fff;font:800 16px/1 inherit;display:grid;place-items:center;flex:0 0 auto}
 .rc4-adds{display:flex;gap:9px;padding:12px 14px 16px}
-.rc4-adds button{appearance:none;border:0;cursor:pointer;flex:1;border-radius:999px;padding:12px 10px;font:700 12px/1 inherit;background:rgba(255,255,255,.1);color:#eaf6ee;border:1px solid rgba(255,255,255,.18)}
+.rc4-adds button{appearance:none;border:0;cursor:pointer;flex:1;border-radius:999px;padding:12px 10px;font:700 12px/1 inherit;background:rgba(11,18,14,.06);color:#0b120e;border:1px solid rgba(11,18,14,.14)}
 .rc4-adds button.pri{background:#74e82a;color:#0b120e;border-color:transparent}
-.rc4-vide{padding:8px 16px 4px;font-size:12px;color:rgba(234,246,238,.55)}
+.rc4-vide{padding:8px 16px 4px;font-size:12px;color:rgba(11,18,14,.55)}
 
 </style>
 <!-- v3.2.19 — anti-cache de livraison : si le navigateur sert un ancien shell
@@ -28457,6 +28474,12 @@ function recCarrouselDonnees() {
 
 function recCarrouselHTML() {
   const D = recCarrouselDonnees();
+  /* bascule compacte [ Simple | Détaillé ] intégrée en haut de CHAQUE page
+     (elle ne pousse plus la page : plus de section au-dessus du carrousel) */
+  const togMini = `<div class="rec-tog"><span class="grp">
+        <button class="on">Simple</button>
+        <button onclick="setDashMode('complet')">Détaillé</button>
+      </span></div>`;
   const fmt = function (n) { return nbr(Math.round(n)); };
   let kgVeg = 0, kgAni = 0;
   D.actifs.forEach(function (k) { const x = D.FS.secteurs[k]; if (!x) return; if (ftEstAnimal(k)) kgAni += x.kg || 0; else kgVeg += x.kg || 0; });
@@ -28498,10 +28521,11 @@ function recCarrouselHTML() {
           <h3>Récoltes &amp; Finances</h3>
           <p>${esc(D.ville)} · Saison ${D.saison}</p>
         </div>
-        <div class="rc1-btns">
-          <button class="rc1-pill-w" onclick="openSheetRecolte()">+ Récolte</button>
-          <button class="rc1-pill-d" onclick="openSheetDepense()">+ Dépense</button>
-        </div>
+        ${togMini}
+      </div>
+      <div class="rc1-btns">
+        <button class="rc1-pill-w" onclick="openSheetRecolte()">+ Récolte</button>
+        <button class="rc1-pill-d" onclick="openSheetDepense()">+ Dépense</button>
       </div>
       <div class="rc1-cols">
         <div class="rc1-col">
@@ -28555,6 +28579,7 @@ function recCarrouselHTML() {
   const picTxt = picVal >= 1000 ? (Math.round(picVal / 1000) + 'k') : String(picVal);
   const carte2 = `
     <article class="rc2">
+      ${togMini}
       <div class="rc2-pills">
         <span class="rc2-pill lime">Total<strong>${D.totalKgTxt} kg</strong></span>
         <span class="rc2-pill emera">Rendement<strong>${D.rendTxt} /ha</strong></span>
@@ -28586,12 +28611,12 @@ function recCarrouselHTML() {
   const lignes3 = D.actifs.map(function (k) {
     const x = FSp.secteurs[k] || { kg: 0 };
     return { k: k, lab: (ACT[k] || {}).label || k, ic: (ACT[k] || {}).ic || 'leaf', kg: x.kg || 0 };
-  }).sort(function (a, b) { return b.kg - a.kg; })
-    .slice(0, 3);
+  }).sort(function (a, b) { return b.kg - a.kg; });   /* toutes les filières actives, triées par volume réel */
   const kgRef = lignes3.length ? lignes3[0].kg : 0;
   const coul = ['#f4a4b8', '#9ae3c4', '#e5be58', '#b7e4c7'];
   const carte3 = `
     <article class="rc3">
+      ${togMini}
       <div class="rc3-top">
         <h3>Classement Filières</h3>
         <div class="rc3-toggle">
@@ -28603,9 +28628,11 @@ function recCarrouselHTML() {
         ${lignes3.length ? lignes3.map(function (l, i) {
           const pc = kgRef > 0 ? Math.round((l.kg / kgRef) * 100) : 0;
           const part = kgP > 0 ? Math.round((l.kg / kgP) * 100) : 0;
+          const kgTxt = fmt(l.kg);
           return `<button class="rc3-bar c${(i % 4) + 1}" onclick="recFiltreC4('${l.k}')" title="Filtrer Mes Récoltes sur ${esc(l.lab)}">
+            <span class="rk">#${i + 1}</span>
             <span class="ic">${ic(l.ic, 'i15')}</span>
-            <span class="nm">${esc(l.lab)}</span>
+            <span class="nm">${esc(l.lab)}<small>${kgTxt} kg</small></span>
             <span class="pc">${(periode === 'campagne' && kgP === 0) ? pc : part} %</span>
           </button>`;
         }).join('') : '<p class="rc4-vide">Aucune production sur cette période.</p>'}
@@ -28631,6 +28658,7 @@ function recCarrouselHTML() {
         <h3>Mes Récoltes</h3>
         <span class="rp">${D.actifs.length} Filière${D.actifs.length > 1 ? 's' : ''}</span>
         <span class="rp">${D.recs.length} Récolte${D.recs.length > 1 ? 's' : ''} · ${D.deps.length} Dépense${D.deps.length > 1 ? 's' : ''} (${D.haTxt})</span>
+        ${togMini}
       </div>
       <div class="rc4-filtres">
         <button class="${filtre4 ? '' : 'on'}" onclick="recFiltreC4('')">Tous</button>
@@ -28676,12 +28704,6 @@ function recCarrouselHTML() {
   const idx = Math.min(3, Math.max(0, ui.recSlideCarr || 0));
   const indic = idx === 0 ? 'Glisser à gauche →' : idx === 3 ? '← Glisser à droite' : '← Glisser →';
   return `
-    <div class="rec-pil-mode">
-      <span class="grp">
-        <button class="on">Simple</button>
-        <button onclick="setDashMode('complet')">Détaillé</button>
-      </span>
-    </div>
     <div class="rec-scroll" id="recScroll" role="list">
       <div class="rec-slide" role="listitem">${carte1}</div>
       <div class="rec-slide" role="listitem">${carte2}</div>
