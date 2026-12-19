@@ -20702,13 +20702,9 @@ function nomDepuisCompte(s, user) {
   s.nomGoogle = complet;                  /* nom du compte : informatif seulement */
 }
 /* ============================================================
-   Anti-données-de-test : un espace RÉEL ne contient jamais l'espace de
-   démonstration (4 parcelles « Parcelle Nord / A / Étable Sud / Étang C »,
-   4 tâches, 4 récoltes, 5 dépenses, 4 stocks, 3 matériels, 4 membres,
-   4 formations, 5 saisons, 3 notifications, « Harris Nkodo »).
-   filetDemo() détecte cette empreinte, vide les listes concernées et
-   prévient une seule fois. Il s'applique avant CHAQUE rendu de l'espace
-   réel : aucune donnée de test ne peut revenir, d'où qu'elle vienne.
+   Protection des données : un identifiant seul ne permet pas d'établir
+   qu'une ligne provient de la démonstration. Aucune suppression automatique.
+   Les comptes réels neufs sont initialisés sans données par blankState().
    ============================================================ */
 const DEMO_IDS = {
   parcelles: ['p1', 'p2', 'p3', 'p4'], taches: ['t1', 't2', 't3', 't4'],
@@ -20719,27 +20715,13 @@ const DEMO_IDS = {
 };
 let demoTouche = false;
 function filetDemo() {
-  if (!state || !state.authed || state.demo || fb.mode !== 'real') return false;
-  let sale = false;
-  /* DEMO_IDS contient des identifiants (chaînes) ; on accepte aussi des objets */
-  const ids = arr => new Set((arr || []).map(x => (x && typeof x === 'object') ? x.id : x));
-  for (const k in DEMO_IDS) {
-    const liste = state[k];
-    if (!Array.isArray(liste) || !liste.length) continue;
-    const ref = ids(DEMO_IDS[k]);
-    const restant = liste.filter(x => !(x && ref.has(x.id)));
-    if (restant.length !== liste.length) { state[k] = restant; sale = true; }
-  }
-  const chatDemo = (state.chat || []).length === 1 && /assistant AGRICOM/i.test(state.chat[0] && state.chat[0].txt || '');
-  if (chatDemo) { state.chat = []; sale = true; }
-  if (sale) state.donneesDemo = false;
-  if (sale && !demoTouche) {
-    demoTouche = true;
-    try { save(); } catch (e) {}
-    try { toast('Données de démonstration retirées : votre espace ne contient que vos propres données.'); } catch (e) {}
-  }
-  return sale;
+  /* Un identifiant court (p1, r1, d1…) ne prouve pas qu'une ligne est
+     fictive. Ne jamais supprimer ni synchroniser automatiquement des données
+     de compte sur cette seule base. L'espace réel neuf reste initialisé vide
+     par blankState() ; toute donnée existante est conservée. */
+  return false;
 }
+
 /* ============================================================
    Discussions IA multiples (03/12/2026)
    state.aiChats = [{ id, titre, at, msgs: [{ who, txt, img }] }]
