@@ -9780,7 +9780,7 @@ body.route-recoltes-mobile .rec-persistent-switch:not([hidden]){position:fixed;z
 <script>
 (function () {
   try {
-    var mien = "v78";
+    var mien = "v79";
     fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/VERSION\s*=\s*['"]([^'"]+)['"]/);
       if (!m) return;
@@ -33424,7 +33424,11 @@ window.addEventListener('DOMContentLoaded', () => {
         if (reg.waiting) { reg.waiting.postMessage('skip-waiting'); setTimeout(relancer, 600); }
       }).catch(() => {});
     }
+    /* La première prise de contrôle n'est pas une mise à jour : recharger à ce
+       moment rejoue inutilement le fond sombre et le globe sur une installation neuve. */
+    let swDejaControle = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
     navigator.serviceWorker && navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!swDejaControle) { swDejaControle = true; return; }
       if (sessionStorage.getItem('agricom_sw_reloaded')) return;
       sessionStorage.setItem('agricom_sw_reloaded', '1');
       location.reload();
