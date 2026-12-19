@@ -28640,7 +28640,7 @@ function recCarrouselHTML() {
     jTirets += `<line data-fraction="${fraction.toFixed(5)}" x1="${(jcx+(jrx-4)*c).toFixed(2)}" y1="${(jcy-(jry-4)*sn).toFixed(2)}" x2="${(jcx+(jrx+4)*c).toFixed(2)}" y2="${(jcy-(jry+4)*sn).toFixed(2)}" stroke="#2a3c31" stroke-width="5" stroke-linecap="round"/>`;
   }
   const arcActif = progression > 0 ? `<path d="M36,84 A124,72 0 0,1 ${gx.toFixed(2)},${gy.toFixed(2)}" fill="none" stroke="#74e82a" stroke-width="7" stroke-linecap="round"/>` : '';
-  const imagesActives = D.actifs.map(function(k) { return { k:k, src: (typeof IMG !== 'undefined' && IMG['d_' + k]) || '' }; }).filter(function(x) { return !!x.src; });
+  const imagesActives = D.actifs.filter(function(k) { return Array.isArray(state.activities) && state.activities.indexOf(k) >= 0; }).map(function(k) { return { k:k, src: (typeof IMG !== 'undefined' && IMG['d_' + k]) || '' }; }).filter(function(x) { return !!x.src; });
   const nomCompte = ((state.user && state.user.name) || state.nomSaisi || state.prenom || '').trim();
   const pastilles4 = function(k) { const lab = (ACT[k] || {}).label || k || 'Activité';
     return `<span class="rc4-pastilles" aria-label="${esc(lab)}${nomCompte ? ' · ' + esc(nomCompte) : ''}"><i>${ic((ACT[k] || {}).ic || 'leaf', 'i12')}</i>${nomCompte ? `<i>${esc(Array.from(nomCompte)[0].toUpperCase())}</i>` : ''}</span>`; };
@@ -28668,7 +28668,7 @@ function recCarrouselHTML() {
       </div>
       <div class="rc1-mid">
         <svg class="rc1-arche" viewBox="0 0 390 170" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,34 Q195,-18 390,34 L390,148 Q295,112 240,108 C220,106 208,82 195,74 C182,82 170,106 150,108 Q95,112 0,148 Z" fill="#74e82a"/>
+          <path d="M0,34 Q195,-18 390,34 L390,148 Q295,112 240,108 C220,106 208,82 195,74 C182,82 170,106 150,108 Q95,162 0,170 Z" fill="#74e82a"/>
         </svg>
         ${imagesActives.length ? `<div class="rc1-photo" onclick="${photoAct}" role="button" tabindex="0" title="Ouvrir la fiche récolte">${imagesActives.map(function(im, i) { return `<img class="rc1-photo-frame" src="${im.src}" alt="${esc((ACT[im.k] || {}).label || im.k)}" style="animation-duration:${imagesActives.length * 5}s;animation-delay:${i * 5}s">`; }).join('')}</div>` : ''}
         <button class="rc1-badge" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><strong>${D.rendTxt}</strong><span>kg/ha</span></button>
@@ -28684,7 +28684,7 @@ function recCarrouselHTML() {
       </div>
       <div class="rc1-racc3">
         <button class="r3-l" onclick="recBilanVocal()" title="Lire ou mettre en pause le bilan" aria-label="Lire ou mettre en pause le bilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4ZM16 9c2 2 2 4 0 6M18 6c4 4 4 8 0 12"/></svg></button>
-        <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><svg class="r3-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" opacity=".2"/><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${(progression*100).toFixed(2)} 100" transform="rotate(-90 38 38)"/></svg><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button>
+        <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes" aria-label="Ouvrir Bilan Récoltes${tachesSaison.length ? ' · progression réelle des tâches : ' + Math.round(progression * 100) + ' %' : ' · progression indisponible'}"><svg class="r3-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" opacity=".2"/><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.min(96, progression*100).toFixed(2)} 100" transform="rotate(-90 38 38)"/></svg><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button>
         <button class="r3-d" onclick="recResumeSaison()" title="Résumé et export de la saison" aria-label="Résumé et export de la saison">${ic('share', 'i15')}</button>
       </div>
     </article>`;
@@ -28767,8 +28767,12 @@ function recCarrouselHTML() {
   }).sort(function (a, b) { return b.kg - a.kg; }).slice(0, 3);
   const kgRef = top3.length ? top3[0].kg : 0;
   const nFiliares = ACT_PARCELLE.length;
-  const depTxtP3 = depDom ? String(depDom.label || '') : '';   /* majuscule conservée : « Engrais NPK » */
-  const depOnclickP3 = depDom ? `openDepense('${depDom.id}')` : 'openSheetDepense()';
+  /* La fiche et le libellé correspondent bien à la période sélectionnée. */
+  const depDomP3 = depsP.reduce(function(a,b) { return !a || (Number(b.montant)||0) > (Number(a.montant)||0) ? b : a; }, null);
+  const depTxtP3 = depDomP3 ? String(depDomP3.label || '') : '';
+  const depP3K = depDomP3 ? ftSecteurDeLigne(depDomP3) : null;
+  const depP3Fil = depP3K ? ((ACT[depP3K] || {}).label || '') : '';
+  const depOnclickP3 = depDomP3 ? `recFicheDepenseP3('${depDomP3.id}')` : 'openSheetDepense()';
   const carte3 = `
     <article class="rc3">
       <div class="rc3-l1">
@@ -28805,8 +28809,8 @@ function recCarrouselHTML() {
           <span class="rd-go" aria-hidden="true">↗</span>
         </div>
         <div class="rd-b">
-          <i class="rd-ic">${ic((depDom && depDom.ic) || 'bag', 'i15')}</i>
-          <span class="rd-tx"><strong>${depLab}</strong><small>${esc(depFil)}</small></span>
+          <i class="rd-ic">${ic((depDomP3 && depDomP3.ic) || 'bag', 'i15')}</i>
+          <span class="rd-tx"><strong>${depDomP3 ? esc(depDomP3.label || 'Dépense') : '—'}</strong><small>${esc(depP3Fil)}</small></span>
         </div>
       </div>
     </article>`;
@@ -28907,13 +28911,28 @@ function recTexteBilan() {
   const dep = ds.reduce(function(n, r) { return n + (Number(r.montant) || 0); }, 0);
   return `Bilan ${d.saison} des enregistrements datés : ${nbr(Math.round(kg))} kg récoltés, ${fmtDev(dep)} de dépenses. ${d.ha > 0 ? 'Surface : ' + d.haTxt + '.' : ''}`;
 }
+function recVocalIndisponible() {
+  openSheet('Lecture vocale indisponible', `<p>La voix n’est pas disponible sur cet appareil. Voici votre bilan :</p><p>${esc(recTexteBilan())}</p><div class="sh-actions"><button class="btn-lime" onclick="closeSheet()">Fermer</button></div>`);
+}
 function recBilanVocal() {
-  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { toast('Lecture vocale indisponible sur cet appareil.'); return; }
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { recVocalIndisponible(); return; }
   const synth = window.speechSynthesis;
   if (synth.speaking && !synth.paused) { synth.pause(); return; }
   if (synth.paused) { synth.resume(); return; }
-  const u = new SpeechSynthesisUtterance(recTexteBilan()); u.lang = 'fr-FR';
-  u.onerror = function() { toast('Lecture vocale indisponible.'); }; synth.speak(u);
+  try {
+    const u = new SpeechSynthesisUtterance(recTexteBilan()); u.lang = 'fr-FR';
+    u.onerror = function(e) { if (!e || (e.error !== 'canceled' && e.error !== 'interrupted')) recVocalIndisponible(); };
+    synth.speak(u);
+  } catch (e) { recVocalIndisponible(); }
+}
+/* Fiche locale à la carte rose : aucune date ni campagne inventée. */
+function recFicheDepenseP3(id) {
+  const d = (state.depenses || []).find(function(x) { return String(x.id) === String(id); });
+  if (!d) { toast('Dépense introuvable.'); return; }
+  const date = tsDate(d.date) || tsDate(d.at);
+  const cat = d.cat ? `<p>Catégorie : ${esc(d.cat)}</p>` : '';
+  const dateHTML = date ? `<p>Date : ${esc(dateCourte(date))}</p>` : '<p>Date non renseignée</p>';
+  openSheet(esc(d.label || 'Dépense'), `<p><strong>${esc(fmtDev(d.montant))}</strong></p>${cat}${dateHTML}<div class="sh-actions"><button class="btn-lime" onclick="closeSheet()">Fermer</button></div>`);
 }
 function recResumeSaison() {
   const texte = recTexteBilan();
