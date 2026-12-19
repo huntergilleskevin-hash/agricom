@@ -9780,7 +9780,7 @@ body.route-recoltes-mobile .rec-persistent-switch:not([hidden]){position:fixed;z
 <script>
 (function () {
   try {
-    var mien = "v64";
+    var mien = "v78";
     fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/VERSION\s*=\s*['"]([^'"]+)['"]/);
       if (!m) return;
@@ -13956,26 +13956,24 @@ let a26Raf = null, a26T0 = 0, a26Actif = false;
 
 function startSplash26() {
   if (a26DejaJoue()) return;                      /* jamais deux fois */
-  splashBooted = true;
-  try { window.__agricomSplashPlayed = true; } catch (e) {}   /* verrou global */
-  /* « complete » = le document était déjà entièrement chargé quand la boucle a
-     été posée (rejeu d'événement, retour depuis le cache) : on ne rejoue pas
-     une seconde fois la séquence. */
-  if (document.readyState === 'complete') { afterSplash(); return; }
-  const root = $('#splash'); if (!root) return;
-  /* v2.87.0 — le document est encore en train d'être lu (les 12 Mo de scripts).
-     Si la séquence partait maintenant, son horloge brûlerait pendant le parse et
-     les photos naîtraient au milieu d'une grosse tâche : on la décale d'un souffle,
-     ce qui découpe le travail en deux tâches au lieu d'une. */
-  if (document.readyState === 'loading' && !A26.reporte) {
-    A26.reporte = true;
-    const relancer = () => { try { startSplash26(); } catch (e) {} };
-    setTimeout(() => {
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relancer, { once: true });
-      else relancer();
-    }, 0);
+  /* Ne verrouiller qu'au démarrage effectif : sinon le rappel différé
+     se heurte à son propre verrou et le globe ne démarre jamais. */
+  if (document.readyState === 'loading') {
+    if (!A26.reporte) {
+      A26.reporte = true;
+      const relancer = () => { try { startSplash26(); } catch (e) {} };
+      setTimeout(() => {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', relancer, { once: true });
+        else relancer();
+      }, 0);
+    }
     return;
   }
+  splashBooted = true;
+  try { window.__agricomSplashPlayed = true; } catch (e) {}
+  /* Sur document déjà complet, ne pas rejouer la séquence. */
+  if (document.readyState === 'complete') { afterSplash(); return; }
+  const root = $('#splash'); if (!root) { afterSplash(); return; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $1 = s => $(s, root);
 
