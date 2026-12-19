@@ -9515,7 +9515,7 @@ body.view-dash-simple{background:#050a07}
 .rec-slide::-webkit-scrollbar{display:none}
 .rec-slide>.rc1,.rec-slide>.rc2,.rec-slide>.rc3,.rec-slide>.rc4{min-height:0;flex:1 1 auto}
 /* fond de la page = fond de la slide (zone d'indicateur comprise) */
-.rec-slide:nth-child(1){background:#08120c}
+.rec-slide:nth-child(1){background:#07100a}
 .rec-slide:nth-child(2){background:#f6f7f0}
 .rec-slide:nth-child(3){background:#0b1d15}
 .rec-slide:nth-child(4){background:#f8f8f3}
@@ -9549,8 +9549,8 @@ body.view-dash-simple{background:#050a07}
 /* ============================================================
    PLANCHE1 — Récoltes & Finances (fond #08120c)
    ============================================================ */
-.rc1{position:relative;background:#08120c;border-radius:0;border:0;padding:12px 16px 0;overflow:hidden;color:#eaf6ee;box-sizing:border-box;display:flex;flex-direction:column}
-.rc1-bar{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.rc1{position:relative;background:#07100a;border-radius:0;border:0;padding:12px 16px 0;overflow:hidden;color:#eaf6ee;box-sizing:border-box;display:flex;flex-direction:column}
+.rc1-bar{display:flex;align-items:center;gap:9px;flex:0 0 auto;background:#12241a;border-radius:0 0 28px 28px;margin:-12px -16px 0;padding:12px 16px 16px}
 .rc1-back,.rc1-add,.rc1-det{appearance:none;border:0;cursor:pointer;font-family:inherit}
 .rc1-back{width:38px;height:38px;border-radius:50%;background:#16211b;color:#eaf6ee;display:grid;place-items:center;flex:0 0 auto}
 .rc1-back svg{width:16px;height:16px}
@@ -9558,32 +9558,32 @@ body.view-dash-simple{background:#050a07}
 .rc1-spacer{flex:1}
 .rc1-det{display:inline-flex;align-items:center;gap:5px;background:#16211b;color:rgba(234,246,238,.85);font:700 12px/1 inherit;border-radius:999px;padding:10px 13px;border:1px solid rgba(255,255,255,.1)}
 .rc1-det svg{width:13px;height:13px;opacity:.75}
-.rc1-titre{margin-top:12px;font-size:19px;font-weight:800;letter-spacing:-.01em;flex:0 0 auto;text-align:left}
+.rc1-titre{margin-top:12px;font-size:26px;font-weight:800;letter-spacing:-.01em;flex:0 0 auto;text-align:left}
 .rc1-kpis{display:flex;align-items:stretch;gap:14px;margin-top:8px;flex:0 0 auto}
 .rc1-kpi{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .rc1-kpi strong{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
 .rc1-kpi strong u{text-decoration:none;font-size:12px;font-weight:700;opacity:.75;margin-left:3px}
 .rc1-kpi span{font-size:11.5px;color:rgba(234,246,238,.66);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rc1-filet{width:1px;background:rgba(255,255,255,.16);align-self:stretch}
+.rc1-filet{width:1px;background:rgba(255,255,255,.12);align-self:stretch}
 /* ruban unique (viewBox140) : sous le ruban = fond de page, AUCUN bloc noir */
-.rc1-mid{position:relative;flex:0 0 auto;height:140px;margin:10px -16px 0}
+.rc1-mid{position:relative;flex:0 0 auto;height:170px;margin:12px -16px 0}
 .rc1-arche{position:absolute;inset:0;width:100%;height:100%;display:block}
-.rc1-photo{position:absolute;left:14px;top:26px;width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35);background:#0d261c;z-index:2;cursor:pointer}
-.rc1-badge{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:74px;height:74px;border-radius:50%;background:#08120c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.3);border:0;cursor:pointer;font-family:inherit;padding:0}
+.rc1-photo{position:absolute;left:18px;top:32px;width:106px;height:106px;border-radius:50%;object-fit:cover;border:3.5px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.35);background:#0d261c;z-index:2;cursor:pointer}
+.rc1-badge{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:#07100a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.3);border:0;cursor:pointer;font-family:inherit;padding:0}
 .rc1-badge strong{font-size:16px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
 .rc1-badge span{font-size:10px;color:#74e82a;font-weight:700;line-height:1.2}
-.rc1-star{position:absolute;right:14px;top:34px;width:56px;height:56px;border-radius:50%;background:rgba(168,245,106,.42);color:#0b120e;display:grid;place-items:center;z-index:2;border:0;cursor:pointer;font-family:inherit;padding:0}
-.rc1-star.on{background:rgba(168,245,106,.92)}
+.rc1-star{position:absolute;right:24px;top:52px;width:58px;height:58px;border-radius:50%;background:#a8f56a;color:#0b120e;display:grid;place-items:center;z-index:2;border:0;cursor:pointer;font-family:inherit;padding:0}
+.rc1-star.on{background:#a8f56a;box-shadow:inset 0 0 0 2.5px rgba(11,18,14,.45)}
 .rc1-star svg{width:20px;height:20px}
 /* jauge graduée ~85 % de la largeur */
-.rc1-jauge{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;margin-top:8px;cursor:pointer}
-.rc1-jauge svg{display:block;width:85%;height:auto}
-.rc1-saison{position:absolute;top:47px;left:0;right:0;text-align:center;font-size:11.5px;color:rgba(234,246,238,.8);font-weight:600;pointer-events:none}
+.rc1-jauge{position:relative;flex:0 0 auto;width:320px;max-width:90%;height:96px;margin:-24px auto 0;cursor:pointer}
+.rc1-jauge svg{display:block;width:100%;height:auto}
+.rc1-saison{position:absolute;left:0;right:0;bottom:10px;top:auto;text-align:center;font-size:12px;color:rgba(255,255,255,.65);font-weight:600;pointer-events:none}
 /*3 boutons lecteur :56 /74 anneau /56 */
-.rc1-racc3{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:10px;padding-bottom:4px;flex:0 0 auto}
+.rc1-racc3{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:auto;padding-bottom:4px;flex:0 0 auto}
 .rc1-racc3 button{appearance:none;border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;color:#fff}
-.rc1-racc3 .r3-l,.rc1-racc3 .r3-d{width:54px;height:54px;background:#18261e}
-.rc1-racc3 .r3-c{width:74px;height:74px;background:#18261e;position:relative}
+.rc1-racc3 .r3-l,.rc1-racc3 .r3-d{width:56px;height:56px;background:#18261e}
+.rc1-racc3 .r3-c{width:76px;height:76px;background:#18261e;position:relative}
 .rc1-racc3 svg{width:20px;height:20px;position:static;margin:0}
 .rc1-racc3 .r3-c svg:not(.r3-ring){width:26px;height:26px}
 .rc1-racc3 .r3-ring{position:absolute;inset:0;width:100%;height:100%}
@@ -9600,7 +9600,7 @@ body.view-dash-simple{background:#050a07}
 /*3 capsules verticales étroites, label EN BAS */
 .rc2-caps{display:flex;gap:9px;margin-top:14px;justify-content:center;flex:0 0 auto}
 .rc2-caps .rc2-cap{border:0;cursor:pointer;font-family:inherit}
-.rc2-cap{flex:1;max-width:96px;min-width:0;padding:14px 8px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#0b120e}
+.rc2-cap{flex:1;max-width:96px;min-width:0;height:142px;box-sizing:border-box;justify-content:center;padding:14px 8px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#0b120e}
 .rc2-cap .ci{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
 .rc2-cap .ci svg{width:17px;height:17px}
 .rc2-cap strong{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
@@ -9617,14 +9617,14 @@ body.view-dash-simple{background:#050a07}
 .rc2-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
 .rc2-icon{appearance:none;border:0;cursor:pointer;background:#e5f5d8;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:#0b120e}
 .rc2-icon svg{width:16px;height:16px}
-.rc2-more{appearance:none;border:0;cursor:pointer;background:transparent;color:rgba(11,18,14,.72);font:700 12px/1 inherit;padding:2px}
+.rc2-more{appearance:none;border:0;cursor:pointer;background:transparent;color:rgba(11,18,14,.72);font:700 12px/1 inherit;padding:2px;text-decoration:none}
 /* graphique BORD À BORD réel : déborde des marges crème (w+2rem -mx-4) */
-.rc2-chart{position:relative;margin-top:16px;margin-left:-16px;margin-right:-16px;width:calc(100% + 32px);padding-top:30px;height:190px;box-sizing:border-box;flex:0 0 auto;border-radius:0;
-  background:linear-gradient(180deg,#e5f9cd 0%,#f6f7f0 100%)}
+.rc2-chart{position:relative;margin-top:16px;margin-left:-16px;margin-right:-16px;width:calc(100% + 32px);padding-top:30px;height:220px;box-sizing:border-box;flex:0 0 auto;border-radius:0;
+  background:linear-gradient(180deg,#e5f9cd 0%,#f1fbe5 72%,#f6f7f0 100%)}
 .rc2-chart svg{position:absolute;left:0;right:0;top:30px;bottom:24px;width:100%;height:calc(100% - 54px)}
-.rc2-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#0a0f0c;box-shadow:0 0 0 4px #fff,0 1px 3px rgba(0,0,0,.25);transform:translate(-50%,-50%);z-index:4}
-.rc2-bulle{position:absolute;background:#0b120e;color:#fff;font:800 11px/1 inherit;border-radius:999px;padding:6px 9px;transform:translate(-50%,-150%);white-space:nowrap;z-index:3}
-.rc2-surf{position:absolute;background:#fff;color:#0b120e;border:1px solid rgba(11,18,14,.14);font:700 10.5px/1 inherit;border-radius:999px;padding:5px 9px;transform:translate(-50%,-50%);white-space:nowrap;z-index:3}
+.rc2-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#0a0f0c;box-shadow:0 0 0 4px #fff,0 1px 3px rgba(0,0,0,.25);transform:none;z-index:4}
+.rc2-bulle{position:absolute;background:#0b120e;color:#fff;font:800 11px/1 inherit;border-radius:999px;padding:6px 9px;transform:none;white-space:nowrap;z-index:3}
+.rc2-surf{position:absolute;background:#fff;color:#0b120e;border:1px solid rgba(11,18,14,.14);font:700 10.5px/1 inherit;border-radius:999px;padding:5px 9px;transform:none;white-space:nowrap;z-index:3}
 .rc2-axis{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:space-between;padding:0 20px;font-size:10px;font-weight:700;color:rgba(11,18,14,.55);z-index:2}
 .rc2-axis span{cursor:pointer;padding:3px 2px}
 .rc2-fiche{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:11px 14px;border-radius:14px;background:#e5f9cd;border:1px solid rgba(29,107,56,.18);font-size:12.5px;color:#0b120e;flex:0 0 auto}
@@ -9647,10 +9647,10 @@ body.view-dash-simple{background:#050a07}
 .rb-l{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:9px 10px 9px 12px;color:#0b120e}
 .rb-t{width:22px;height:22px;flex:0 0 auto;display:grid;place-items:center}
 .rb-t svg{width:18px;height:18px}
-.rb-rk{font:800 13px/1 inherit;flex:0 0 auto}
+.rb-rk{font-weight:800;font-size:18px;line-height:1;color:#0d1611;flex:0 0 auto}
 .rb-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font:700 13px/1.15 inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rb-nm small{font-size:10.5px;font-weight:600;opacity:.7}
-.rb-r{width:134px;flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 8px;justify-content:flex-start;
+.rb-r{width:50%;flex:0 0 50%;display:flex;align-items:center;gap:8px;padding:0 8px;justify-content:flex-start;
   background:repeating-linear-gradient(45deg, #61d31d 0 2px, transparent 2px 6px), #74e82a}
 .rb-pc{background:#fff;color:#0b120e;font:800 11.5px/1 inherit;border-radius:999px;padding:6px 10px;flex:0 0 auto}
 .rb-ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.55);color:#0b120e;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
@@ -9683,9 +9683,9 @@ body.view-dash-simple{background:#050a07}
 .rc4-back svg{width:16px;height:16px}
 .rc4-sparkles{position:absolute;left:66px;top:12px;width:130px;height:64px;z-index:1;pointer-events:none}
 .rc4-chap{position:absolute;right:0;top:0;width:56%;height:auto;z-index:2;object-fit:cover;object-position:center;
-  -webkit-mask-image:linear-gradient(to left,#000 54%,rgba(0,0,0,0) 97%),linear-gradient(to top,#000 74%,rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(to left,#000 35%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,#000 72%,rgba(0,0,0,0) 100%);
   -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to left,#000 54%,rgba(0,0,0,0) 97%),linear-gradient(to top,#000 74%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to left,#000 35%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,#000 72%,rgba(0,0,0,0) 100%);
   mask-composite:intersect}
 .rc4-h2{position:relative;z-index:2;margin-top:44px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.04;display:flex;flex-direction:column}
 .rc4-h3{position:relative;z-index:2;display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -9709,12 +9709,12 @@ body.view-dash-simple{background:#050a07}
 .rc4-card .th-ic svg{width:18px;height:18px}
 .rc4-card .th-ic.rec{background:rgba(116,232,42,.16);color:#74e82a}
 .rc4-card .th-ic.dep{background:rgba(244,164,184,.18);color:#f4a4b8}
-.rc4-open{position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);font:700 14px/1 inherit;display:grid;place-items:center;cursor:pointer;z-index:2}
+.rc4-open{position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);font:700 14px/1 inherit;display:grid;place-items:center;cursor:pointer;z-index:3}
 .rc4-txt{position:relative;z-index:2;padding-top:46px;padding-right:56px;display:flex;flex-direction:column;gap:5px}
 .rc4-txt strong{font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc4-txt small{font-size:11.5px;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc4-go{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:#0e1b14;font:800 17px/1 inherit;border:0;cursor:pointer;display:grid;place-items:center;z-index:2}
-.rc4-adds{display:flex;gap:9px;padding:12px 0 0;flex:0 0 auto}
+.rc4-adds{display:flex;gap:9px;padding:16px 0 4px;flex:0 0 auto}
 .rc4-adds button{appearance:none;border:0;cursor:pointer;flex:1;border-radius:999px;padding:12px 10px;font:700 12px/1 inherit;background:rgba(11,18,14,.07);color:#0b120e}
 .rc4-adds button.pri{background:#74e82a;color:#0b120e}
 .rc4-vide{padding:8px 0 4px;font-size:12px;color:rgba(11,18,14,.55)}
@@ -28581,15 +28581,18 @@ function recCarrouselHTML() {
   const favC1 = (function () { try { return localStorage.getItem('agricom_fav_campagne') === '1'; } catch (e) { return false; } })();
   /* — jauge graduée APLATIE (-35 %) : trait plein + point blanc lumineux,
      ~15 tirets arrondis #2a3d32 à droite — */
-  const jcx = 195, jrx = 166, jry = 53, jcy = 96;
+  /* v74 — jauge circulaire réelle : centre (160,84) rx124 ry72 → sommet (160,12) ;
+     arc GAUCHE plein #74e82a (stroke 7, round), 15 tirets inclinés #2a3c31 à droite,
+     point blanc lumineux au sommet. Jamais de preserveAspectRatio="none". */
+  const jcx = 160, jrx = 124, jry = 72, jcy = 84;
   const jSeg = `M${jcx - jrx},${jcy} A${jrx},${jry} 0 0,1 ${jcx},${jcy - jry}`;
   let jTirets = '';
   for (let t = 0; t <= 14; t++) {
     const th = (Math.PI / 2) * (1 - t / 14);
     const c = Math.cos(th), s = Math.sin(th);
-    const x1 = jcx + (jrx - 9) * c, y1 = jcy - (jry - 9) * s;
+    const x1 = jcx + (jrx - 10) * c, y1 = jcy - (jry - 10) * s;
     const x2 = jcx + (jrx + 1) * c, y2 = jcy - (jry + 1) * s;
-    jTirets += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2a3d32" stroke-width="5" stroke-linecap="round"/>`;
+    jTirets += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2a3c31" stroke-width="5" stroke-linecap="round"/>`;
   }
   const icTrophy = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 5H5a3 3 0 0 0 3 3M16 5h3a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20.5h6"/></svg>`;
   const photoAct = (D.recs && D.recs.length) ? `openRecolte('${D.recs[0].id}')` : 'recGo(3)';
@@ -28614,24 +28617,24 @@ function recCarrouselHTML() {
         </div>
       </div>
       <div class="rc1-mid">
-        <svg class="rc1-arche" viewBox="0 0 390 140" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,36 Q195,-14 390,36 L390,118 Q295,86 235,84 C216,84 206,68 195,62 C184,68 174,84 155,84 Q95,86 0,118 Z" fill="#74e82a"/>
+        <svg class="rc1-arche" viewBox="0 0 390 170" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,34 Q195,-18 390,34 L390,148 Q295,112 240,108 C220,106 208,82 195,74 C182,82 170,106 150,108 Q95,112 0,148 Z" fill="#74e82a"/>
         </svg>
         ${D.photoCult ? `<img class="rc1-photo" src="${D.photoCult}" alt="${esc(D.libCult)}" decoding="async" onclick="${photoAct}" title="Ouvrir la fiche récolte">` : ''}
         <button class="rc1-badge" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><strong>${D.rendTxt}</strong><span>kg/ha</span></button>
         <button class="rc1-star${favC1 ? ' on' : ''}" onclick="recFavC1()" aria-pressed="${favC1}" title="Favori campagne (sauvegardé)">${ic('star', 'i16')}</button>
       </div>
       <div class="rc1-jauge" onclick="go('taches')" title="Étapes réelles de la saison" role="button" tabindex="0">
-        <svg viewBox="0 0 390 108" aria-hidden="true">
+        <svg viewBox="0 0 320 96" aria-hidden="true">
           ${jTirets}
-          <path d="${jSeg}" fill="none" stroke="#74e82a" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="${jcx}" cy="${jcy - jry}" r="7" fill="#ffffff" stroke="#74e82a" stroke-width="3"/>
+          <path d="${jSeg}" fill="none" stroke="#74e82a" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="160" cy="12" r="7.5" fill="#ffffff" stroke="#74e82a" stroke-width="3"/>
         </svg>
         <div class="rc1-saison">Saison ${D.saison} · ${D.haTxt}</div>
       </div>
       <div class="rc1-racc3">
         <button class="r3-l" onclick="recCat1()" title="Filtrer Végétal / Animal">${ic(cat1 === 'animal' ? 'cow' : 'leaf', 'i15')}</button>
-        <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><svg class="r3-ring" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34" fill="none" stroke="#18261e" stroke-width="5"/><circle cx="37" cy="37" r="34" fill="none" stroke="#74e82a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="138.8 74.5" transform="rotate(-90 37 37)"/></svg>${ic('chart')}</button>
+        <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><svg class="r3-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" opacity="0.65"/></svg><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button>
         <button class="r3-d" onclick="recGo(3)" title="Ouvrir Mes Récoltes">${ic('grid', 'i15')}</button>
       </div>
     </article>`;
@@ -28642,7 +28645,7 @@ function recCarrouselHTML() {
   const moisFR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const kgMax = Math.max(1, ...slots.map(function (s) { return s.kg; }));
   const pic = slots.reduce(function (a, s, i) { return s.kg >= (slots[a] ? slots[a].kg : -1) ? i : a; }, 0);
-  const cw = 320, chh = 130, padX = 16, padT = 26;
+  const cw = 320, chh = 130, padX = 35, padT = 44;   /* v74 : pic déc. coïncide avec le point actif (right 9% / top 36%) */
   const pts = slots.map(function (s, i) {
     const x = padX + (slots.length > 1 ? (cw - padX * 2) * i / (slots.length - 1) : 0);
     const y = padT + (chh - padT * 2) * (1 - s.kg / kgMax);
@@ -28674,7 +28677,7 @@ function recCarrouselHTML() {
       </div>
       <div class="rc2-titre">Bilan Récoltes</div>
       <div class="rc2-caps">
-        <button class="rc2-cap c1" onclick="recGo(3)" title="Voir toutes les récoltes"><i class="ci">${ic('wheat', 'i16')}</i><strong>${D.totalKgTxt}</strong><small>kg</small><em>Total</em></button>
+        <button class="rc2-cap c1" onclick="recGo(3)" title="Voir toutes les récoltes"><i class="ci">${ic('wheat', 'i16')}</i><strong>${D.kgTot >= 1000 ? Math.round(D.kgTot / 1000) + 'k' : fmt(D.kgTot)}</strong><small>kg</small><em>Total</em></button>
         <button class="rc2-cap c2" onclick="recFicheC2('calc')" title="Mini-fiche rendement"><i class="ci">${ic('chart', 'i16')}</i><strong>${D.rendTxt}</strong><small>/ha</small><em>Rendement</em></button>
         <button class="rc2-cap c3" onclick="recGo(2)" title="Voir la carte Dépenses"><i class="ci">${ic('bag', 'i16')}</i><strong>${fmt(Math.round(D.totalDep))}</strong><small>FCFA</small><em>Engrais</em></button>
       </div>
@@ -28698,9 +28701,9 @@ function recCarrouselHTML() {
           <path d="${aireD}" fill="url(#rc2g)"/>
           <path d="${pathD}" fill="none" stroke="#1d6b38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="rc2-dot" style="left:${dotX}%;top:${dotY}%" aria-hidden="true"></span>
-        <span class="rc2-bulle" style="left:${dotX}%;top:${Math.max(16, dotY - 14)}%">${picTxt}</span>
-        <span class="rc2-surf" style="left:${dotX}%;top:${Math.min(92, Number(dotY) + 12)}%">${D.haTxt}</span>
+        <span class="rc2-dot" style="right:9%;top:36%" aria-hidden="true"></span>
+        <span class="rc2-bulle" style="right:3%;top:14%">${picTxt}</span>
+        <span class="rc2-surf" style="right:19%;top:44%">${D.haTxt}</span>
         <div class="rc2-axis">${slots.map(function (s, i) { return `<span onclick="recFicheC2('mois', ${i})" title="Détail du mois">${moisFR[s.m]}</span>`; }).join('')}</div>
       </div>
     </article>`;
@@ -28791,7 +28794,7 @@ function recCarrouselHTML() {
           ${recs4.map(function (r) {
             const cult = r.culture || 'Récolte';
             const kg = Math.round(kgDe(r) * 10) / 10;
-            return `<div class="rc4-card">
+            return `<div class="rc4-card" style="cursor:pointer" onclick="if(event.target.closest('button'))return;openRecolte('${r.id}')">
               <svg class="rc4-motif" viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true"><path d="M170,124 Q230,74 300,60 M210,124 Q260,88 300,84" fill="none" stroke="#16281f" stroke-width="10" stroke-linecap="round"/></svg>
               <span class="th-ic rec">${ic('wheat', 'i15')}</span>
               <button class="rc4-open" onclick="openRecolte('${r.id}')" title="Ouvrir, modifier ou supprimer">↗</button>
@@ -28804,7 +28807,7 @@ function recCarrouselHTML() {
           }).join('')}
           ${deps4.map(function (d) {
             const k = ftSecteurDeLigne(d);
-            return `<div class="rc4-card">
+            return `<div class="rc4-card" style="cursor:pointer" onclick="if(event.target.closest('button'))return;openDepense('${d.id}')">
               <svg class="rc4-motif" viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true"><path d="M170,124 Q230,74 300,60 M210,124 Q260,88 300,84" fill="none" stroke="#16281f" stroke-width="10" stroke-linecap="round"/></svg>
               <span class="th-ic dep">${ic(d.ic || 'bag', 'i15')}</span>
               <button class="rc4-open" onclick="openDepense('${d.id}')" title="Ouvrir, modifier ou supprimer">↗</button>

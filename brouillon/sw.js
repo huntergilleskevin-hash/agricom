@@ -7,7 +7,7 @@
    · hors ligne-> la derniere coquille telechargee est servie
    · VERSION   -> a incrementer a chaque livraison : purge les anciens caches
 */
-const VERSION = 'v73';
+const VERSION = 'v74';
 const SHELL = 'agricom-shell-' + VERSION;
 
 self.addEventListener('install', (e) => {
