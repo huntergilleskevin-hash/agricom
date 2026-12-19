@@ -9719,6 +9719,59 @@ body.view-dash-simple{background:#050a07}
 .rc4-adds button.pri{background:#74e82a;color:#0b120e}
 .rc4-vide{padding:8px 0 4px;font-size:12px;color:rgba(11,18,14,.55)}
 
+/* v75 — finitions propres au carrousel mobile, sans modification du modèle PC */
+@media(max-width:767px){
+.rec-simple{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden}
+.rec-simple :is(.rc1-titre,.rc2-titre,.rc3-titre,.rc4-h2){letter-spacing:-.02em}
+.rec-simple .rc1-bar{position:relative;background:linear-gradient(155deg,#12241a 20%,#102319 68%,#07100a 100%);border-radius:0 0 48% 20%;padding-bottom:19px}
+.rec-simple .rc1-mid{height:148px}
+.rec-simple .rc1-photo{overflow:hidden;border:3px solid white}
+.rec-simple .rc1-photo-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation-name:recActivityFade;animation-timing-function:linear;animation-iteration-count:infinite}
+.rec-simple .rc1-photo-frame:only-child{opacity:1;animation:none}
+@keyframes recActivityFade{0%{opacity:0}5%,27%{opacity:1}33%,100%{opacity:0}}
+.rec-simple .rc1-jauge{width:100%;max-width:none;height:96px;margin:-12px auto 0}
+.rec-simple .rc1-jauge svg{width:100%;height:96px}
+.rec-simple .rc2-point{position:absolute;width:20px;height:20px;transform:translate(-50%,-50%);border:3px solid #fff;background:#1d6b38;border-radius:50%;padding:0;z-index:2;cursor:pointer}
+.rec-simple .rc2-bulle{right:auto!important;transform:translateX(-50%)}
+.rec-simple .rc3{background-color:#0b1d15;background-image:radial-gradient(ellipse at 10% 35%,transparent 0 22px,rgba(174,230,172,.045) 23px 24px,transparent 25px),repeating-radial-gradient(ellipse at 90% 65%,transparent 0 20px,rgba(174,230,172,.035) 21px 22px,transparent 23px 37px);background-size:180px 220px,230px 260px}
+.rec-simple .rb-r{border-radius:22px;min-height:56px}
+.rec-simple .rc3-dep{background-image:radial-gradient(ellipse at 85% 0%,rgba(222,255,156,.23),transparent 45%),repeating-radial-gradient(ellipse at 105% 100%,transparent 0 24px,rgba(205,255,130,.15) 25px 26px,transparent 27px 38px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.rec-simple .rd-go{background:rgba(11,29,21,.7);color:#eaffdd;border:1px solid rgba(255,255,255,.35)}
+.rec-simple .rc4-head{padding-bottom:32px}
+.rec-simple .rc4-zone{position:relative;z-index:3;margin-top:-20px;border-radius:32px 32px 0 0;padding-top:15px}
+.rec-simple .rc4-card{min-height:140px}
+.rec-simple .rc4-pastilles{position:relative;z-index:2;display:flex;align-items:center;margin-top:8px;padding-left:0}
+.rec-simple .rc4-pastilles i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#a5dba7;color:#0b1d15;border:2px solid #0e1b14;font-size:10px;font-weight:800;font-style:normal}
+.rec-simple .rc4-pastilles i+i{margin-left:-7px;background:#e9c777}
+.rec-simple .rc4-pastilles svg{width:12px;height:12px}
+}
+@media(max-width:767px){
+.rec-simple .rc1-jauge{touch-action:pan-y}
+.rec-simple .rc2-zero{position:absolute;left:10px;top:35%;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.88);color:#1d6b38;font-size:10px;font-weight:700;z-index:2}
+.rec-simple .rc4-card{height:132px;min-height:132px;padding:10px 16px}
+.rec-simple .rc4-card .th-ic{top:10px;width:34px;height:34px}
+.rec-simple .rc4-txt{padding-top:38px;gap:3px}
+.rec-simple .rc4-pastilles{margin-top:4px}
+.rec-simple .rc4-open{top:10px}
+.rec-simple .rc3{background-color:#0b1d15;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23c9f8b7' stroke-width='1.2' opacity='.065' stroke-linecap='round'%3E%3Cpath d='M12 50Q18 17 44 16Q45 40 12 50M13 49l21-21M115 44c8-9 16-9 24 0s16 9 24 0M115 53c8-9 16-9 24 0s16 9 24 0M32 121v31m0-22q-13-2-13-12 12 0 13 12m0 9q13-2 13-12-12 0-13 12m0-18q-6-4-5-12 9 2 5 12M125 120l9-5 9 5v11l-9 5-9-5zM134 115v-7m-13 33h26'/%3E%3C/g%3E%3C/svg%3E");background-size:180px 180px}
+}
+@media(max-width:767px){.rec-simple .rc1-photo-frame{animation:none;transition:opacity 1s ease}.rec-simple .rc1-photo-frame:first-child{opacity:1}@media(prefers-reduced-motion:reduce){.rec-simple .rc1-photo-frame{transition:none}}}
+
+/* v75 — une seule bascule persistante, uniquement dans Récoltes mobile */
+.rec-persistent-switch{display:none}
+@media(max-width:767px){
+body.route-recoltes-mobile #topbar{display:none}
+body.route-recoltes-mobile:not(:has(.rec-simple)) #view{padding-top:68px}
+body.route-recoltes-mobile .rec-persistent-switch:not([hidden]){position:fixed;z-index:90;top:12px;right:16px;display:flex;gap:2px;padding:3px;border-radius:999px;background:#22352a;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 9px rgba(0,0,0,.12)}
+.rec-persistent-switch button{border:0;border-radius:999px;padding:8px 13px;background:transparent;color:#eaf6ee;font:600 12px/1 inherit;cursor:pointer}
+.rec-persistent-switch button.on{background:#fff;color:#0b120e}
+.rec-simple .rc1-mid{height:158px}
+.rec-simple .rc1-kpi strong u{margin-left:0}
+.rec-simple .rc3 ~ .rec-indic{padding-top:22px}
+.rec-simple .rb-r{gap:10px}
+}
+@media(max-width:767px){.rec-simple .rc3-l1{min-height:41px}}
+
 </style>
 <!-- v3.2.19 — anti-cache de livraison : si le navigateur sert un ancien shell
      (cache HTTP GitHub Pages ou coquille SW antérieure), la version du sw.js
@@ -26103,6 +26156,10 @@ function shellHTML() {
       <div class="halo"></div>
       <div class="wrap">
         <header class="topbar hdr b" id="topbar"></header>
+        <div id="rec-persistent-switch" class="rec-persistent-switch" hidden role="group" aria-label="Mode Récoltes">
+          <button type="button" data-mode="simple" onclick="setDashMode('simple')">Simple</button>
+          <button type="button" data-mode="complet" onclick="setDashMode('complet')">Détaillé</button>
+        </div>
         <div id="view"></div>
         <div class="wrap-tail" style="height:18px"></div>
       </div>
@@ -28512,12 +28569,12 @@ function recCarrouselDonnees() {
   let ville = '';
   try { const L = wxLock(); ville = (L && L.label) || ''; } catch (e) {}
   if (!ville) { try { const z = WX_ZONES[state.climat]; if (z && z.nom) ville = z.nom; } catch (e) {} }
-  if (!ville) ville = 'Garoua';
+  /* Sans localisation déclarée, ne pas inventer de ville. */
   const saison = new Date().getFullYear();
   const ha = RV.ha || 0;
   const haTxt = ha > 0 ? (String(Math.round(ha * 10) / 10).replace('.', ',') + ' ha') : '—';
-  const rendTxt = RV.rendement != null ? nbr(Math.round(RV.rendement)) : '0';
-  const totalKgTxt = nbr(Math.round(kgTot));
+  const rendTxt = RV.rendement != null ? nbr(Math.round(RV.rendement)).replace(/\u202f/g, '\u00a0') : '0';
+  const totalKgTxt = nbr(Math.round(kgTot)).replace(/\u202f/g, '\u00a0');
   return { bilan: bilan, FS: FS, actifs: actifs, RV: RV, recs: recs, deps: deps, kgTot: kgTot,
     libCult: libCult, photoDom: photoDom, photoCult: photoCult, depLabel: depLabel,
     totalDep: totalDep, marge: marge, ville: ville, saison: saison, haTxt: haTxt,
@@ -28528,13 +28585,11 @@ function recCarrouselHTML() {
   const D = recCarrouselDonnees();
   /* bascule compacte [ Simple | Détaillé ] intégrée en haut de CHAQUE page
      (elle ne pousse plus la page : plus de section au-dessus du carrousel) */
-  const togMini = `<div class="rec-tog"><span class="grp">
-        <button class="on">Simple</button>
-        <button onclick="setDashMode('complet')">Détaillé</button>
-      </span></div>`;
-  const fmt = function (n) { return nbr(Math.round(n)); };
+  /* La bascule est un nœud persistant du shell, partagé par les deux modes. */
+  const togMini = '';
+  const fmt = function (n) { return nbr(Math.round(n)).replace(/\u202f/g, '\u00a0'); };
   /* micro-finition : espace fine des milliers (U+202F) sur les grands nombres */
-  const fmtDevF = function (m) { return fmtDev(m).replace(/ /g, '\u202f'); };
+  const fmtDevF = function (m) { return fmtDev(m); };
   let kgVeg = 0, kgAni = 0;
   D.actifs.forEach(function (k) { const x = D.FS.secteurs[k]; if (!x) return; if (ftEstAnimal(k)) kgAni += x.kg || 0; else kgVeg += x.kg || 0; });
   const pctVeg = (kgVeg + kgAni) > 0 ? Math.round((kgVeg / (kgVeg + kgAni)) * 100) : 0;
@@ -28585,15 +28640,28 @@ function recCarrouselHTML() {
      arc GAUCHE plein #74e82a (stroke 7, round), 15 tirets inclinés #2a3c31 à droite,
      point blanc lumineux au sommet. Jamais de preserveAspectRatio="none". */
   const jcx = 160, jrx = 124, jry = 72, jcy = 84;
-  const jSeg = `M${jcx - jrx},${jcy} A${jrx},${jry} 0 0,1 ${jcx},${jcy - jry}`;
+  /* Avancement uniquement à partir des tâches réellement datées de l'année. */
+  const tachesSaison = (state.taches || []).filter(function(t) {
+    const v = tsDate(t.date) || (typeof t.at === 'number' ? t.at : null);
+    return v && new Date(v).getFullYear() === D.saison;
+  });
+  const tachesFaites = tachesSaison.filter(function(t) { return !!t.done; }).length;
+  const progression = tachesSaison.length ? tachesFaites / tachesSaison.length : 0;
+  const theta = Math.PI * (1 - progression);
+  const gx = jcx + jrx * Math.cos(theta), gy = jcy - jry * Math.sin(theta);
+  /* Les traits commencent au point courant, quelle que soit la progression. */
   let jTirets = '';
-  for (let t = 0; t <= 14; t++) {
-    const th = (Math.PI / 2) * (1 - t / 14);
-    const c = Math.cos(th), s = Math.sin(th);
-    const x1 = jcx + (jrx - 10) * c, y1 = jcy - (jry - 10) * s;
-    const x2 = jcx + (jrx + 1) * c, y2 = jcy - (jry + 1) * s;
-    jTirets += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2a3c31" stroke-width="5" stroke-linecap="round"/>`;
+  const count = Math.ceil((1 - progression) * 28);
+  for (let i = 0; i <= count && count > 0; i++) {
+    const fraction = progression + (1 - progression) * i / count;
+    const a = Math.PI * (1 - fraction), c = Math.cos(a), sn = Math.sin(a);
+    jTirets += `<line data-fraction="${fraction.toFixed(5)}" x1="${(jcx+(jrx-4)*c).toFixed(2)}" y1="${(jcy-(jry-4)*sn).toFixed(2)}" x2="${(jcx+(jrx+4)*c).toFixed(2)}" y2="${(jcy-(jry+4)*sn).toFixed(2)}" stroke="#2a3c31" stroke-width="5" stroke-linecap="round"/>`;
   }
+  const arcActif = progression > 0 ? `<path d="M36,84 A124,72 0 0,1 ${gx.toFixed(2)},${gy.toFixed(2)}" fill="none" stroke="#74e82a" stroke-width="7" stroke-linecap="round"/>` : '';
+  const imagesActives = D.actifs.map(function(k) { return { k:k, src: (typeof IMG !== 'undefined' && IMG['d_' + k]) || '' }; }).filter(function(x) { return !!x.src; });
+  const nomCompte = ((state.user && state.user.name) || state.nomSaisi || state.prenom || '').trim();
+  const pastilles4 = function(k) { const lab = (ACT[k] || {}).label || k || 'Activité';
+    return `<span class="rc4-pastilles" aria-label="${esc(lab)}${nomCompte ? ' · ' + esc(nomCompte) : ''}"><i>${ic((ACT[k] || {}).ic || 'leaf', 'i12')}</i>${nomCompte ? `<i>${esc(Array.from(nomCompte)[0].toUpperCase())}</i>` : ''}</span>`; };
   const icTrophy = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 5H5a3 3 0 0 0 3 3M16 5h3a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20.5h6"/></svg>`;
   const photoAct = (D.recs && D.recs.length) ? `openRecolte('${D.recs[0].id}')` : 'recGo(3)';
   const carte1 = `
@@ -28602,17 +28670,17 @@ function recCarrouselHTML() {
         <button class="rc1-back" onclick="recQuitter()" aria-label="Retour à l'accueil">${ic('left', 'i15')}</button>
         <button class="rc1-add" onclick="openSheetRecolte()">+ Récolte</button>
         <span class="rc1-spacer"></span>
-        <button class="rc1-det" onclick="setDashMode('complet')">Détails</button>
+
       </div>
       <div class="rc1-titre">Récoltes &amp; Finances</div>
       <div class="rc1-kpis">
         <div class="rc1-kpi">
-          <strong>${prodTxt}<u>kg</u></strong>
+          <strong>${prodTxt} <u>kg</u></strong>
           <span>${prodLib}</span>
         </div>
         <i class="rc1-filet"></i>
         <div class="rc1-kpi">
-          <strong>${depNum}<u>FCFA</u></strong>
+          <strong>${depNum} <u>FCFA</u></strong>
           <span>${depLab}</span>
         </div>
       </div>
@@ -28620,22 +28688,22 @@ function recCarrouselHTML() {
         <svg class="rc1-arche" viewBox="0 0 390 170" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,34 Q195,-18 390,34 L390,148 Q295,112 240,108 C220,106 208,82 195,74 C182,82 170,106 150,108 Q95,112 0,148 Z" fill="#74e82a"/>
         </svg>
-        ${D.photoCult ? `<img class="rc1-photo" src="${D.photoCult}" alt="${esc(D.libCult)}" decoding="async" onclick="${photoAct}" title="Ouvrir la fiche récolte">` : ''}
+        ${imagesActives.length ? `<div class="rc1-photo" onclick="${photoAct}" role="button" tabindex="0" title="Ouvrir la fiche récolte">${imagesActives.map(function(im, i) { return `<img class="rc1-photo-frame" src="${im.src}" alt="${esc((ACT[im.k] || {}).label || im.k)}" style="animation-duration:${imagesActives.length * 5}s;animation-delay:${i * 5}s">`; }).join('')}</div>` : ''}
         <button class="rc1-badge" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><strong>${D.rendTxt}</strong><span>kg/ha</span></button>
         <button class="rc1-star${favC1 ? ' on' : ''}" onclick="recFavC1()" aria-pressed="${favC1}" title="Favori campagne (sauvegardé)">${ic('star', 'i16')}</button>
       </div>
-      <div class="rc1-jauge" onclick="go('taches')" title="Étapes réelles de la saison" role="button" tabindex="0">
+      <div class="rc1-jauge" onclick="go('taches')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('taches')}" onpointerdown="this.dataset.startX=event.clientX" onpointerup="if(Math.abs(event.clientX-Number(this.dataset.startX))>15){go('taches')}" title="Tâches réelles de l’année" role="button" tabindex="0">
         <svg viewBox="0 0 320 96" aria-hidden="true">
           ${jTirets}
-          <path d="${jSeg}" fill="none" stroke="#74e82a" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="160" cy="12" r="7.5" fill="#ffffff" stroke="#74e82a" stroke-width="3"/>
+          ${arcActif}
+          ${tachesSaison.length ? `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="7.5" fill="#ffffff" stroke="#74e82a" stroke-width="3"/>` : ''}
         </svg>
-        <div class="rc1-saison">Saison ${D.saison} · ${D.haTxt}</div>
+        <div class="rc1-saison">${tachesSaison.length ? `Tâches ${D.saison} : ${tachesFaites}/${tachesSaison.length}` : `Aucune tâche datée en ${D.saison}`}</div>
       </div>
       <div class="rc1-racc3">
-        <button class="r3-l" onclick="recCat1()" title="Filtrer Végétal / Animal">${ic(cat1 === 'animal' ? 'cow' : 'leaf', 'i15')}</button>
-        <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><svg class="r3-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" opacity="0.65"/></svg><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button>
-        <button class="r3-d" onclick="recGo(3)" title="Ouvrir Mes Récoltes">${ic('grid', 'i15')}</button>
+        <button class="r3-l" onclick="recBilanVocal()" title="Lire ou mettre en pause le bilan" aria-label="Lire ou mettre en pause le bilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4ZM16 9c2 2 2 4 0 6M18 6c4 4 4 8 0 12"/></svg></button>
+        <button class="r3-c" onclick="recGo(1)" title="Ouvrir Bilan Récoltes"><svg class="r3-ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" opacity=".2"/><circle cx="38" cy="38" r="35" fill="none" stroke="#74e82a" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${(progression*100).toFixed(2)} 100" transform="rotate(-90 38 38)"/></svg><svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z"/></svg></button>
+        <button class="r3-d" onclick="recResumeSaison()" title="Résumé et export de la saison" aria-label="Résumé et export de la saison">${ic('share', 'i15')}</button>
       </div>
     </article>`;
 
@@ -28671,7 +28739,7 @@ function recCarrouselHTML() {
       <div class="rc2-head">
         <div class="rc2-hg">
           <strong>Bilan Récoltes</strong>
-          <span>${esc(D.ville)}, Cameroun</span>
+          <span>${D.ville ? esc(D.ville) : 'Localisation non renseignée'}</span>
         </div>
         ${togMini}
       </div>
@@ -28698,12 +28766,14 @@ function recCarrouselHTML() {
             <stop offset="0" stop-color="#74e82a" stop-opacity=".32"/>
             <stop offset="1" stop-color="#74e82a" stop-opacity="0"/>
           </linearGradient></defs>
+          ${[0.25,0.5,0.75].map(function(y){return `<line x1="0" y1="${chh*y}" x2="${cw}" y2="${chh*y}" stroke="#1d6b38" opacity=".16" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>`;}).join('')}
           <path d="${aireD}" fill="url(#rc2g)"/>
           <path d="${pathD}" fill="none" stroke="#1d6b38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="rc2-dot" style="right:9%;top:36%" aria-hidden="true"></span>
-        <span class="rc2-bulle" style="right:3%;top:14%">${picTxt}</span>
+        ${pts.map(function(pt,i){ return `<button class="rc2-point" style="left:${(pt[0]/cw*100).toFixed(2)}%;top:calc(30px + (100% - 54px) * ${(pt[1]/chh).toFixed(4)})" onclick="recFicheC2('mois', ${i})" aria-label="${moisFR[slots[i].m]} : ${fmt(slots[i].kg)} kg"></button>`; }).join('')}
+        <span class="rc2-bulle" style="left:clamp(28px, ${dotX}%, calc(100% - 28px));top:3%">${picTxt}</span>
         <span class="rc2-surf" style="right:19%;top:44%">${D.haTxt}</span>
+        ${slots.some(function(s){return s.kg === 0;}) ? '<span class="rc2-zero">0 kg</span>' : ''}
         <div class="rc2-axis">${slots.map(function (s, i) { return `<span onclick="recFicheC2('mois', ${i})" title="Détail du mois">${moisFR[s.m]}</span>`; }).join('')}</div>
       </div>
     </article>`;
@@ -28799,9 +28869,10 @@ function recCarrouselHTML() {
               <span class="th-ic rec">${ic('wheat', 'i15')}</span>
               <button class="rc4-open" onclick="openRecolte('${r.id}')" title="Ouvrir, modifier ou supprimer">↗</button>
               <div class="rc4-txt">
-                <strong>${esc(cult)} · ${nbr(kg)} kg</strong>
-                <small>${D.rendTxt} kg/ha · ${esc(D.ville)} ${D.saison}</small>
+                <strong>${esc(cult)} · ${nbr(kg).replace(/\u202f/g, '\u00a0')} kg</strong>
+                <small>${D.rendTxt} kg/ha${D.ville ? ' · ' + esc(D.ville) : ''} · ${D.saison}</small>
               </div>
+              ${pastilles4(ftSecteurDeLigne(r))}
               <button class="rc4-go" onclick="openRecolte('${r.id}')" title="Ouvrir, modifier ou supprimer">→</button>
             </div>`;
           }).join('')}
@@ -28815,6 +28886,7 @@ function recCarrouselHTML() {
                 <strong>${esc(d.label || 'Dépense')} · ${fmtDevF(d.montant)}</strong>
                 <small>${esc((ACT[k] || {}).label || d.cat || 'Divers')}</small>
               </div>
+              ${pastilles4(k)}
               <button class="rc4-go" onclick="openDepense('${d.id}')" title="Ouvrir, modifier ou supprimer">→</button>
             </div>`;
           }).join('')}
@@ -28845,6 +28917,34 @@ function recCarrouselHTML() {
     </div>`;
 }
 
+function recTexteBilan() {
+  const d = recCarrouselDonnees();
+  const dansAnnee = function(r) { const v = tsDate(r.date) || (typeof r.at === 'number' ? r.at : null); return v && new Date(v).getFullYear() === d.saison; };
+  const rs = d.recs.filter(dansAnnee), ds = d.deps.filter(dansAnnee);
+  const kg = rs.reduce(function(n, r) { return n + kgDe(r); }, 0);
+  const dep = ds.reduce(function(n, r) { return n + (Number(r.montant) || 0); }, 0);
+  return `Bilan ${d.saison} des enregistrements datés : ${nbr(Math.round(kg))} kg récoltés, ${fmtDev(dep)} de dépenses. ${d.ha > 0 ? 'Surface : ' + d.haTxt + '.' : ''}`;
+}
+function recBilanVocal() {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { toast('Lecture vocale indisponible sur cet appareil.'); return; }
+  const synth = window.speechSynthesis;
+  if (synth.speaking && !synth.paused) { synth.pause(); return; }
+  if (synth.paused) { synth.resume(); return; }
+  const u = new SpeechSynthesisUtterance(recTexteBilan()); u.lang = 'fr-FR';
+  u.onerror = function() { toast('Lecture vocale indisponible.'); }; synth.speak(u);
+}
+function recResumeSaison() {
+  const texte = recTexteBilan();
+  openSheet('Résumé & Export de la saison', `<p>${esc(texte)}</p><div class="sh-actions"><button class="btn-lime" onclick="recPartagerBilan()">Partager ou copier</button><button class="glass-btn" onclick="closeSheet();openSheetDepense()">Ajouter une dépense</button></div>`);
+}
+async function recPartagerBilan() {
+  const text = recTexteBilan();
+  try { if (navigator.share) { await navigator.share({title:'Bilan de la saison', text:text}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); toast('Bilan copié'); return; }
+    toast('Copie indisponible sur cet appareil.');
+  } catch(e) { if (e.name !== 'AbortError') toast('Partage indisponible.'); }
+}
+
 /* modale « toutes les filières » — sheet overlay, ne pousse rien dans la page */
 function recToutesFiliares() {
   try {
@@ -28861,6 +28961,16 @@ function recToutesFiliares() {
 function recCarrouselInit() {
   const sc = document.getElementById('recScroll');
   if (!sc) return;
+  if (window.__recPhotoTimer) clearInterval(window.__recPhotoTimer);
+  const frames = Array.from(sc.querySelectorAll('.rc1-photo-frame'));
+  frames.forEach(function(el, i) { el.style.opacity = i === 0 ? '1' : '0'; });
+  if (frames.length > 1) {
+    let n = 0;
+    window.__recPhotoTimer = setInterval(function() {
+      if (!sc.isConnected) { clearInterval(window.__recPhotoTimer); window.__recPhotoTimer = null; return; }
+      frames[n].style.opacity = '0'; n = (n + 1) % frames.length; frames[n].style.opacity = '1';
+    }, 5000);
+  }
   /* restauration de la position après un re-render (indicateurs statiques par page) */
   const idx = Math.min(3, Math.max(0, ui.recSlideCarr || 0));
   if (idx > 0 && sc.scrollLeft === 0) sc.scrollLeft = idx * sc.clientWidth;
@@ -33059,6 +33169,15 @@ function paintView(route, { skeleton = false } = {}) {
      Simplifié : on le referme dès que l'utilisateur quitte la vue. */
   if (route !== 'accueil' && typeof dashPoleOverlayDetach === 'function') dashPoleOverlayDetach();
   paintTopbar(route);
+  document.body.classList.toggle('route-recoltes-mobile', route === 'recoltes');
+  const recSwitch = document.getElementById('rec-persistent-switch');
+  if (recSwitch) {
+    recSwitch.hidden = route !== 'recoltes';
+    recSwitch.querySelectorAll('button').forEach(function(b) {
+      const selected = (b.dataset.mode === (state.dashMode === 'complet' ? 'complet' : 'simple'));
+      b.classList.toggle('on', selected); b.setAttribute('aria-pressed', String(selected));
+    });
+  }
   if (typeof dashAjuste === 'function') { requestAnimationFrame(dashAjuste); setTimeout(dashAjuste, 260); }
   // marqueur de vue : permet de cibler le tableau de bord sans toucher aux autres sections
   v.classList.toggle('route-dash', route === 'accueil');
